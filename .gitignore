@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local recordings and generated artifacts
+/data/raw/*
+!/data/raw/manifest.csv
+/outputs/*
+!/outputs/.gitkeep

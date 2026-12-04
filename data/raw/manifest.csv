@@ -1,0 +1,3 @@
+id,condicao,fps_captura_informado,fps_arquivo,duracao_s,resolucao,origem,observacoes
+sintetico-vibracao,sintetico_vibracao,,120.0,4.0,192x128,outputs/synthetic/vibracao.avi,Gerado a 5 Hz e amplitude de 0.7 px. FPS sintético configurado=120; ruído σ=2; semente=0.
+sintetico-controle,sintetico_controle,,120.0,4.0,192x128,outputs/synthetic/controle.avi,Amplitude de 0 px; controle estático. FPS sintético configurado=120; ruído σ=2; semente=0.

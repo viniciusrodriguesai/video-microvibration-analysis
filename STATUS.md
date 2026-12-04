@@ -1,0 +1,32 @@
+# Status do projeto
+
+## 2026-12-04 · Inspeção e validação sintética inicial
+
+Etapa aprovada com vídeos sintéticos. A aquisição e a validação experimental estão bloqueadas até a disponibilização das gravações reais. No início, `main` estava limpa e alinhada à referência local `origin/main`, no commit `565b0bd`. `README.md`, `LICENSE` e `.gitignore` foram revisados. Este é o primeiro `STATUS.md`.
+
+### Comandos e resultados
+
+| Comando | Resultado |
+| --- | --- |
+| `git status --short --branch`, `git remote -v`, `git branch --show-current`, `python --version` | Repositório existente, remoto `origin` conferido e Python 3.11.0 identificado. |
+| `python -m venv .venv` e `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` | Ambiente isolado criado e dependências instaladas. |
+| `.\.venv\Scripts\python.exe -c "import sys, cv2, numpy, scipy, matplotlib, pytest; print(sys.version); print([(m.__name__, m.__version__) for m in (cv2, numpy, scipy, matplotlib, pytest)])"` | Imports aprovados. Versões verificadas no ambiente: OpenCV 4.14.0, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.11.2 e pytest 9.2.0. |
+| `.\.venv\Scripts\python.exe -m pip check` | Sem dependências incompatíveis. |
+| `.\.venv\Scripts\python.exe -m pytest --basetemp=outputs/pytest-etapa-1` | 9 testes aprovados em 38,16 s, zero falhas. Inclui vídeo ausente, inválido e sintético curto, FPS de captura independente, preservação do original, recuperação da frequência, controle estático e parâmetros inválidos. |
+| `.\.venv\Scripts\python.exe -m src generate outputs/synthetic --frequency-hz 5 --amplitude-px 0.7 --fps 120 --duration-s 4 --noise-std 2 --seed 0` | Par gerado em AVI/FFV1 com 480 frames por vídeo e resolução de 192×128. |
+| `.\.venv\Scripts\python.exe -m src validate outputs/synthetic outputs/validation` | Frequência configurada e recuperada de 5,00 Hz, passo espectral de 0,25 Hz e controle aprovado. |
+
+### Evidências e arquivos
+
+- `src/video.py`, `src/synthetic.py`, `src/validation.py` e `src/__main__.py` implementam inspeção, geração, validação e comandos. `tests/test_video.py` cobre os fluxos desta etapa.
+- `data/raw/manifest.csv` registra as duas amostras geradas. Cada arquivo reportou 120 FPS, 480 frames e duração nominal de 4,0 s. O FPS de captura ficou vazio nos dois registros.
+- `outputs/synthetic/` contém os dois vídeos e `config.json`. `outputs/validation/` contém o manifesto gerado, `validacao.json`, a inspeção e os PNGs dos frames 0, 240 e 479 de cada vídeo.
+- As sobreposições `rois.png` foram revisadas para os dois vídeos. A ROI de borda ficou em `(72, 32, 48, 64)` e a de fundo em `(24, 80, 24, 32)`, na ordem `x, y, largura, altura`.
+- O desvio RMS do deslocamento estimado foi de 0,4968 px na vibração e de 0,0511 px no controle. O controle foi gerado com movimento zero. O valor medido reflete a resposta do estimador sob o ruído configurado.
+- `README.md` e `docs/inspecao.md` descrevem a execução e o protocolo. `.gitignore` exclui o ambiente, os vídeos brutos e os produtos em `outputs/`. O diretório de saída tem um marcador versionado.
+
+### Limitações e próximo passo
+
+A duração nominal usa a contagem efetivamente decodificada e o FPS reportado, com precisão limitada em gravações de cadência variável. As ROIs são sugestões automáticas e precisam de revisão em imagens reais. A medição desta etapa usa a cadência conhecida do gerador e uma borda vertical simulada.
+
+Quando houver gravações, registrar origem, condição e evidência da taxa de captura, preservar os originais e repetir a inspeção das tomadas de vibração e de controle. Confirmar a relação entre a taxa física e a sequência de frames do arquivo antes de estimar frequência física.
