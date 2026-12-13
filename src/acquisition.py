@@ -16,6 +16,8 @@ from .video import save_png, timed_frames, write_json
 
 
 def budget_check(initial, available, peak):
+    if not all(math.isfinite(x) and x >= 0 for x in (initial, available, peak)):
+        raise MemoryError("Leitura de memória inválida ou capacidade insuficiente")
     cap = min(768, .45 * initial)
     if available < 512 or peak > cap:
         raise MemoryError("Orçamento de memória excedido")
@@ -24,7 +26,7 @@ def budget_check(initial, available, peak):
 
 def memory():
     """Windows x64 MEMORYSTATUSEX and PROCESS_MEMORY_COUNTERS_EX, in MiB."""
-    if ctypes.sizeof(ctypes.c_void_p) != 8:
+    if ctypes.sizeof(ctypes.c_void_p) != 8 or not hasattr(ctypes, "windll"):
         raise OSError("Telemetria requer Windows x64")
     system = (ctypes.c_uint64 * 8)(64)
     process = (ctypes.c_uint64 * 10)(80)

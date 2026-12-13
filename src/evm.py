@@ -1,6 +1,7 @@
 """Linear Eulerian magnification of normalized luminance crops."""
 
 from math import isfinite, prod
+from operator import index
 from time import perf_counter
 
 import cv2
@@ -29,7 +30,11 @@ def configuration(shape, fps, band, alpha, weights, pad, batch):
 
 def work_bytes(shape, depth, pad, batch=DEFAULT_BATCH):
     """Conservative float32 working allocation, excluding process and video backends."""
-    n, h, w = shape
+    # Convert fixed-width integer dimensions before multiplying byte counts.
+    n, h, w = map(index, shape)
+    pad, batch = index(pad), index(batch)
+    if not 0 <= pad < n or batch < 1:
+        raise ValueError("Margem temporal ou lote inválido")
     sizes = shapes((h, w), depth)
     pyramid = sum(n*prod(size)*4 for size in sizes)
     samples = n+2*pad
@@ -39,6 +44,9 @@ def work_bytes(shape, depth, pad, batch=DEFAULT_BATCH):
 
 def check_capacity(shape, depth, pad, *, initial, available, rss, reserve=32):
     """Budget in MiB, with extra headroom for the decoder or encoder."""
+    budget_check(initial, available, rss)
+    if not isfinite(reserve) or reserve < 0:
+        raise ValueError("Reserva de memória inválida")
     additional = work_bytes(shape, depth, pad)/2**20 + reserve
     return budget_check(initial, available-additional, rss+additional)
 
@@ -158,7 +166,8 @@ def linearity(displacement, alpha, wavelength):
 
 def clipping(video):
     """Count out-of-range pixels before any saturation or quantization."""
-    if np.ma.is_masked(video) or video.ndim != 3 or not video.size:
+    if (np.ma.is_masked(video) or video.ndim != 3 or not video.size
+            or video.dtype.kind not in "iuf"):
         raise ValueError("Pilha de luminância inválida")
     below = above = 0
     minimum, maximum = np.inf, -np.inf
