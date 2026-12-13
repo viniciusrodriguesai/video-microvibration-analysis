@@ -3,16 +3,17 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
-Inspeção de metadados e frames, sugestão de regiões de interesse (ROIs) e validação inicial com um par sintético. A aquisição de vídeos reais e a validação experimental continuam pendentes. Consulte o [registro da etapa](STATUS.md).
+Inspeção, validação com um par sintético e triagem de gravações por integridade, cadência e visibilidade das bordas. A escala física continua bloqueada. Consulte o [registro da etapa](STATUS.md) e o [protocolo de ingestão](docs/ingestao.md). O projeto ainda não implementa EVM.
 
 ## Executar no Windows com PowerShell
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m src generate outputs/synthetic --frequency-hz 5 --amplitude-px 0.7 --fps 120 --duration-s 4 --noise-std 2 --seed 0
-.\.venv\Scripts\python.exe -m src validate outputs/synthetic outputs/validation
-.\.venv\Scripts\python.exe -m pytest --basetemp=outputs/pytest-etapa-1
+$run = "outputs/" + [guid]::NewGuid().ToString("N")
+.\.venv\Scripts\python.exe -m src generate "$run/synthetic" --frequency-hz 5 --amplitude-px 0.7 --fps 120 --duration-s 4 --noise-std 2 --seed 0
+.\.venv\Scripts\python.exe -m src validate "$run/synthetic" "$run/validation"
+.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider -o addopts= --rootdir=. -v tests
 ```
 
 Use diretórios novos em `generate`, `inspect` e `validate`. O par acima usa 4 segundos a 120 FPS, com 20 ciclos de 5 Hz e amplitude de 0,7 pixel. O controle mantém a borda estática e recebe a mesma sequência de ruído com desvio padrão de 2 níveis de luminosidade. `validate` grava os frames selecionados, a imagem com ROIs, o manifesto e `validacao.json`.

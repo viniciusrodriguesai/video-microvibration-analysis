@@ -28,12 +28,13 @@ class VideoInfo:
 
 
 @contextmanager
-def open_video(path: Path):
+def open_video(path: Path, *, sequential=False):
     if not path.exists():
         raise FileNotFoundError(f"Arquivo ausente: {path}")
     if not path.is_file():
         raise ValueError(f"O caminho não é um arquivo de vídeo: {path}")
-    capture = cv2.VideoCapture(str(path))
+    capture = (cv2.VideoCapture(str(path), cv2.CAP_FFMPEG, [cv2.CAP_PROP_N_THREADS, 4])
+               if sequential else cv2.VideoCapture(str(path)))
     try:
         if not capture.isOpened():
             raise ValueError(f"Não foi possível abrir o vídeo: {path}")
@@ -42,8 +43,38 @@ def open_video(path: Path):
         capture.release()
 
 
-def positive_metadata(value: float) -> float | None:
-    return value if math.isfinite(value) and value > 0 else None
+def positive_metadata(value: float | None) -> float | None:
+    return value if value is not None and math.isfinite(value) and value > 0 else None
+
+
+def timed_frames(path, pts, size, metadata=None):
+    """Strict T01 reader. PTS in 1/2400 s, in presentation order."""
+    with open_video(path, sequential=True) as capture:
+        fps = positive_metadata(capture.get(cv2.CAP_PROP_FPS))
+        count = capture.get(cv2.CAP_PROP_FRAME_COUNT)
+        if fps is None or count != len(pts) or not pts:
+            raise ValueError("FPS ausente ou contagem incompatível com PTS")
+        if metadata is not None:
+            metadata.update(fps_file=fps, reported=int(count), backend=capture.getBackendName(),
+                            rotation=capture.get(cv2.CAP_PROP_ORIENTATION_META),
+                            codec=int(capture.get(cv2.CAP_PROP_FOURCC)).to_bytes(4, "little").decode("ascii"))
+        previous = None
+        for i, expected in enumerate(pts):
+            ok, frame = capture.read()
+            if not ok or frame.shape[:2][::-1] != size:
+                raise ValueError(f"Contagem ou dimensões divergentes no PTS {i}")
+            tick = capture.get(cv2.CAP_PROP_POS_MSEC) * 2.4
+            # Allow only floating-point roundoff, much less than a tick.
+            if not math.isclose(tick, expected, rel_tol=0, abs_tol=1e-6):
+                raise ValueError(f"PTS divergente em {i}: {tick} vs {expected}")
+            # A different pixel rules out equality. Confirm all pixels on any match.
+            duplicate = (previous is not None and
+                         np.array_equal(frame[::32, ::32], previous[::32, ::32]) and
+                         np.array_equal(frame, previous))
+            yield i, frame, duplicate
+            previous = frame
+        if capture.read()[0]:
+            raise ValueError("Mais quadros que PTS")
 
 
 def read_samples(path: Path) -> tuple[VideoInfo, dict[int, np.ndarray]]:

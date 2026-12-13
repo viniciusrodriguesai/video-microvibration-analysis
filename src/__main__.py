@@ -8,7 +8,6 @@ from pathlib import Path
 import cv2
 
 from .synthetic import SyntheticConfig, generate_pair
-from .validation import validate_pair
 from .video import inspection_output, manifest_row, positive_metadata, write_manifest
 
 
@@ -39,6 +38,14 @@ def main() -> int:
     validate.add_argument("source", type=Path)
     validate.add_argument("output", type=Path)
 
+    ingest = commands.add_parser("ingest", help="confere originais e PTS de referência em lote")
+    for name in ("raw", "reference", "config", "output"):
+        ingest.add_argument(name, type=Path)
+    ingest.add_argument("--reuse", type=Path, action="append", default=[])
+    review = commands.add_parser("survey", help="avalia janela, cadência e visibilidade nas ROIs")
+    for name in ("raw", "reference", "config", "cache", "plan", "output"):
+        review.add_argument(name, type=Path)
+
     args = parser.parse_args()
     try:
         if args.command == "generate":
@@ -53,7 +60,14 @@ def main() -> int:
             origin = args.origin or Path(os.path.relpath(args.video)).as_posix()
             row = manifest_row(args.id, args.condition, info, origin, args.notes, args.capture_fps)
             write_manifest(args.output / "manifest.csv", [row])
+        elif args.command == "ingest":
+            from .acquisition import acquire
+            acquire(args.raw, args.reference, args.config, args.output, args.reuse)
+        elif args.command == "survey":
+            from .survey import survey
+            survey(args.raw, args.reference, args.config, args.cache, args.plan, args.output)
         else:
+            from .validation import validate_pair
             report = validate_pair(args.source, args.output)
             print(json.dumps(report, indent=2))
             return 0 if report["aprovado"] else 1

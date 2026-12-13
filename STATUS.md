@@ -1,5 +1,15 @@
 # Status do projeto
 
+## 2026-12-13 · CP01 · Ingestão e qualificação
+
+**Parecer técnico APROVADO COM RESSALVAS, aguardando aprovação do aluno.** A disponibilidade das gravações supera o bloqueio de aquisição descrito no histórico abaixo. A validação física permanece aberta.
+
+- Base local `814576a`. Quinze documentos anteriores mantidos fora do índice. [Adendo de rastreabilidade e portões](docs/cp01.md) e [protocolo executável](docs/ingestao.md).
+- T00 e T01 com Python 3.11.0, OpenCV 4.14.0, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.11.2 e pytest 9.2.0. Todos os 65 testes passaram, incluindo os nove originais. A réplica sintética recuperou 5 Hz e RMS de 0,496762 e 0,051144 px.
+- Dez originais locais com SHA-256 conferido. 32.533 quadros alinhados aos PTS de apresentação. Trinta amostras relidas em separado coincidiram pixel a pixel. Um par da régua qualificado para triagem exploratória. Relógio de aquisição, imobilidade do controle e detecção física não demonstrados.
+- Execução privada `outputs/fortaleza_01/`. Ver `qualificacao.md`, `triagem_final/manifesto.csv`, `auditoria/`, `recursos.csv` e `logs/`. Cinco lotes interrompidos pelo piso de RAM. A sexta tentativa recompôs o conjunto com seis leituras previamente concluídas e conferidas.
+- Sem estimador definitivo, espectro real, EVM ou entrega acadêmica nesta fase. A próxima etapa requer autorização.
+
 ## 2026-12-04 · Inspeção e validação sintética inicial
 
 Etapa aprovada com vídeos sintéticos. A aquisição e a validação experimental estão bloqueadas até a disponibilização das gravações reais. No início, `main` estava limpa e alinhada à referência local `origin/main`, no commit `565b0bd`. `README.md`, `LICENSE` e `.gitignore` foram revisados. Este é o primeiro `STATUS.md`.

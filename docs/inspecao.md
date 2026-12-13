@@ -2,11 +2,11 @@
 
 ## Inspeção e aquisição
 
-1. Guarde os originais de aquisição em `data/raw/`. Registre a condição, a origem e a evidência disponível do FPS de captura, como o modo de gravação documentado pela câmera. Use IDs que identifiquem cada tomada.
+1. Mantenha os originais privados fora do repositório. Registre a condição, a origem e a evidência disponível do FPS de captura, como o modo de gravação documentado pela câmera. Use IDs que identifiquem cada tomada. Para qualificar um lote, siga o [protocolo de ingestão](ingestao.md). A inspeção avulsa não garante continuidade.
 2. Execute `python -m src inspect CAMINHO_DO_VIDEO outputs/ID --id ID --condition CONDICAO` a partir da raiz do repositório e com o ambiente virtual ativo. Use `--capture-fps`, `--origin` e `--notes` quando houver informação a registrar. Use um diretório novo para cada inspeção.
 3. Confira em `inspecao.json` a resolução, a contagem reportada pelo backend e a contagem efetivamente decodificada. A duração nominal em segundos corresponde aos frames decodificados divididos pelo FPS reportado do arquivo. Para vídeo com taxa de frames variável, a duração nominal é uma aproximação e não substitui a leitura dos timestamps. Quando o FPS do arquivo está indisponível, a duração fica vazia.
 4. Revise os PNGs do primeiro frame, do frame intermediário baseado na contagem reportada quando disponível e do último frame decodificado. Em `rois.png`, a caixa amarela sugere uma borda predominantemente vertical de alto contraste e a caixa ciano indica uma área candidata de fundo com pouco gradiente. As coordenadas no JSON seguem a ordem `x, y, largura, altura`, com origem no canto superior esquerdo. Confirme ao longo dos frames se a borda acompanha o objeto e se a área de fundo permanece estável.
-5. Após revisar as informações, incorpore a linha do `manifest.csv` da inspeção ao manifesto versionado em `data/raw/manifest.csv`. Evite incluir credenciais ou caminhos sensíveis nos campos livres. Os vídeos e os produtos de análise ficam em diretórios ignorados pelo Git.
+5. Mantenha o manifesto real com as evidências privadas em `outputs/`. Reserve o manifesto versionado em `data/raw/manifest.csv` aos casos sintéticos. Evite incluir credenciais ou caminhos sensíveis nos campos livres.
 
 `fps_arquivo` vem dos metadados que o OpenCV lê. Em câmera lenta, esse valor pode indicar a cadência de reprodução. Deixe `fps_captura_informado` vazio se a taxa física ainda estiver pendente e confirme a relação entre a captura e os frames do arquivo antes de estimar uma frequência física. Cortes, duplicação de frames, transcodificação e variação da cadência podem afetar essa relação.
 
