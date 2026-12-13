@@ -43,6 +43,8 @@ def analyze(values, timing):
                    peak=asdict(p) if p else None, cycles_per_frame=p.k/len(values) if p else None,
                    peak_amplitude=float(s.amplitude[p.k]) if p else None,
                    linear_rms=linear.rms, linear_peak_hz=alt.frequency if alt else None)
+    if p:
+        del summary["peak"]["interpolated"]
     return summary, s
 
 
@@ -184,5 +186,5 @@ def run_pair(ref, cp, seal, out):
                 monitor.record(ident+"_"+name, True)
             del channels
         pairs = _comparisons(results, spectra)
-        write_json(out/"results.json", dict(cp01=seal, clips=results, comparisons=pairs))
         monitor.record("end", True)
+        write_json(out/"results.json", dict(cp01=seal, clips=results, comparisons=pairs))

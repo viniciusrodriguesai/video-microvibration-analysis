@@ -33,6 +33,8 @@ CASES = (
     Case("S2", frequency=5.2, fs=240, angle=90, sign=-1, noise=1),
     Case("static", amplitude=0),
     *(Case(f"noise_{s}", amplitude=0, noise=2, seed=s) for s in (0, 7, 19)),
+    *(Case(f"held_out_{s}", amplitude=0, noise=2, seed=s) for s in (23, 31, 47)),
+    *(Case(f"control_{fs}", amplitude=0, noise=2, seed=fs+41, fs=fs) for fs in (120, 240)),
     Case("S3", amplitude=0, noise=2, flicker=5),
     Case("S4", amplitude=0, camera=.7, noise=1),
     Case("independent", camera=.7, frequency=8, noise=1),
@@ -78,7 +80,8 @@ def simulate(case: Case, monitor=None):
             pixels = np.clip(np.rint(gray+rng.normal(0, case.noise, z.shape)), 0, 255)
             m = locate(pixels.astype(np.uint8), n, case.sign, (-16, -16))
             observed.append(m.position if m.valid else np.nan)
-        rows.append([t[i], relative[i], *observed, common[i], pixels.mean()])
+        # Sample the fixed, homogeneous side of the background, away from the edge.
+        rows.append([t[i], relative[i], *observed, common[i], pixels[coordinate < -10].mean()])
     return np.array(rows)
 
 
@@ -92,32 +95,39 @@ def trajectory(case, data):
     return compensate(a, b, n, n, translation_verified=True)
 
 
-def evaluate(case, data, floor):
+def evaluate(case, data, floor, *, control):
     valid = np.isfinite(data).all(axis=1)
     result = dict(valid_fraction=float(valid.mean()), passed=False, detected=False)
     if not valid.all():
         return result
-    _, truth, raw, ref, _, light = data.T
+    _, truth, raw, ref, common, light = data.T
     trace = trajectory(case, data)
     error = trace-truth
     centered = error-error.mean()
     s = spectrum(trace, case.fs)
     p = dominant(s, 30)
     ref_band = band_rms(spectrum(ref, case.fs), p.k) if p else None
-    detected = bool(p and separated(p.rms_band, ref_band, floor, floor))
+    if len(control) != len(trace):
+        raise ValueError("Controle com duração incompatível")
+    control_band = band_rms(spectrum(control, case.fs), p.k) if p else None
+    detected = bool(p and separated(p.rms_band, ref_band, control_band, floor))
     light_peak = dominant(spectrum(light, case.fs), 30)
-    amplitude_error = abs(s.amplitude[p.k]-case.amplitude) if p and case.amplitude else None
+    expected = (spectrum(truth, case.fs).amplitude[p.k]
+                if p and (case.decay or case.drift) else case.amplitude)
+    amplitude_error = abs(s.amplitude[p.k]-expected) if p and case.amplitude else None
     frequency_error = abs(p.frequency-case.frequency) if p and case.amplitude else None
     result.update(
         bias_px=float(error.mean()), mae_px=float(np.mean(abs(error))),
         max_abs_px=float(abs(error).max()), rmse_px=float(np.sqrt(np.mean(centered**2))),
         rms_px=s.rms, raw_rms_px=float(raw.std()), reference_rms_px=float(ref.std()),
         rms_error_px=abs(s.rms-float(truth.std())), detected=detected,
-        peak=asdict(p) if p else None, ref_band_px=ref_band,
+        peak=asdict(p) if p else None, ref_band_px=ref_band, control_band_px=control_band,
+        raw_rmse_px=float((raw-common-truth).std()), ref_rmse_px=float((ref-common).std()),
         amplitude_error_px=amplitude_error, frequency_error_hz=frequency_error,
         light_peak_hz=light_peak.frequency if light_peak else None,
     )
     ok = result["rmse_px"] <= .10 and (case.noise > 0 or result["rms_error_px"] <= .05)
+    ok = ok and max(result["raw_rmse_px"], result["ref_rmse_px"]) <= .10
     if case.amplitude:
         ok = ok and detected and frequency_error <= s.df/2
         if not case.decay and not case.drift and case.frequency % s.df == 0:
@@ -152,8 +162,9 @@ def run_trials(out, monitor):
     metrics = {}
     for case in CASES:
         d = records[case.name]
-        metrics[case.name] = evaluate(case, d, floor)
-        header = "time_s,truth_px,raw_px,ref_px,common_px,mean_gray"
+        control = records[f"control_{case.fs}"][:, 2]
+        metrics[case.name] = evaluate(case, d, floor, control=control)
+        header = "time_s,truth_px,raw_px,ref_px,common_px,light_gray"
         if np.isfinite(d).all():
             x = trajectory(case, d)
             s = spectrum(x, case.fs)
@@ -164,11 +175,14 @@ def run_trials(out, monitor):
                 header += ",corrected_px"
         np.savetxt(out/f"{case.name}.csv", d, delimiter=",", header=header, comments="")
     negatives = negative_checks()
-    positive = [metrics[c.name]["detected"] for c in CASES if c.amplitude]
-    controls = [metrics[c.name]["detected"] for c in CASES if not c.amplitude]
+    positive = [metrics[c.name]["passed"] for c in CASES if c.amplitude]
+    challenges = [c.name for c in CASES if not c.amplitude
+                  and not c.name.startswith(("noise_", "control_"))]
+    controls = [metrics[name]["detected"] for name in challenges]
     report = dict(conditions=metrics, rejection=negatives, noise_floor_px=floor,
                   hits=sum(positive), positives=len(positive), false_positives=sum(controls),
-                  controls=len(controls), frame_pairs=sum(map(len, records.values())),
+                  controls=len(controls), challenges=challenges, frame_pairs=sum(map(len, records.values())),
                   passed=all(negatives.values()) and all(m["passed"] for m in metrics.values()))
+    monitor.record("end", True)
     write_json(out/"results.json", report)
     return report

@@ -71,3 +71,12 @@ temporal dos estáticos ruidosos, conservador para a banda estreita. Separar con
 de realizações e de quadros. Não generalizar o piso para vídeos comprimidos.
 - Limite operacional do CP01, menor entre 768 MiB e 45% da RAM livre inicial,
 piso livre de 512 MiB. Processar recortes em sequência, sem filhos nem nova decodificação.
+
+### Adendo após revisão, antes da repetição
+
+Manter todos os limites. Reservar 0, 7 e 19 para o piso. Usar controles de comparação
+com semente fs+41 e a mesma malha. Contar como desafios o estático limpo, S3, S4
+e três novos estáticos com sementes 23, 31 e 47. S3 reutiliza a semente 7 com
+cintilação adicional. Comparar o sinal amortecido e a deriva com a amplitude da
+verdade submetida à mesma janela. Verificar separadamente alvo bruto e fundo contra
+as trajetórias impostas. Medir brilho em patamar fixo da referência.

@@ -19,6 +19,7 @@ def test_no_gap_filling_and_no_fft_on_failed_clock():
     t = interval_timing(pts, 0, 240, [])
     x = np.cos(np.arange(240)*np.pi/8)
     assert analyze(x, t["30"])[0]["peak"]["frequency"] == 15
+    assert "interpolated" not in analyze(x, t["30"])[0]["peak"]
     x[47] = np.nan
     assert analyze(x, t["30"])[1] is None
     pts[100] += 10

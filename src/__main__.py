@@ -81,7 +81,6 @@ def main() -> int:
             with (args.output/"memory.csv").open("x", newline="") as f:
                 monitor = Monitor(f)
                 report = run_trials(args.output/"synthetic", monitor)
-                monitor.record("end", True)
             return 0 if report["passed"] else 1
         elif args.command == "measure":
             from .experiment import run_pair
