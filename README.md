@@ -3,10 +3,11 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
-O [CP02](docs/cp02.md) acrescenta medição subpixel normal à borda, análise espectral,
-controles sintéticos e comparação exploratória da régua. Veja os [contratos](docs/contratos_cp02.md),
-o [estado dos portões](STATUS.md) e o [protocolo de ingestão](docs/ingestao.md).
-A escala física continua bloqueada. O projeto ainda não implementa EVM.
+O [CP03](docs/cp03.md) implementa amplificação Euleriana linear em recortes de luminância,
+com pirâmide Laplaciana, passa-faixa temporal e exportação verificada. Os portões sintéticos
+passaram. A régua permanece exploratória, com exportação amplificada bloqueada pela sensibilidade
+às guardas temporais. A escala física permanece bloqueada. Veja os [resultados do CP02](docs/cp02.md)
+e o [estado dos portões](STATUS.md).
 
 ## Executar no Windows com PowerShell
 
@@ -16,11 +17,18 @@ python -m venv .venv
 $run = "outputs/" + [guid]::NewGuid().ToString("N")
 .\.venv\Scripts\python.exe -m src generate "$run/synthetic" --frequency-hz 5 --amplitude-px 0.7 --fps 120 --duration-s 4 --noise-std 2 --seed 0
 .\.venv\Scripts\python.exe -m src validate "$run/synthetic" "$run/validation"
+.\.venv\Scripts\python.exe -m src evm "$run/synthetic/vibracao.avi" "$run/evm" --roi 64 16 64 96 --frames 0 480 --keep 120 360 --band 4 6 --transition 0.5 --pad 60 --trim 12 --weights 0 0.5 --alpha 0 1 2
 .\.venv\Scripts\python.exe -B -m src trials "$run/cp02"
 .\.venv\Scripts\python.exe -m pytest -p no:cacheprovider -o addopts= --rootdir=. -v tests
 ```
 
 Use diretórios novos em `generate`, `inspect` e `validate`. O par acima usa 4 segundos a 120 FPS, com 20 ciclos de 5 Hz e amplitude de 0,7 pixel. O controle mantém a borda estática e recebe a mesma sequência de ruído com desvio padrão de 2 níveis de luminosidade. `validate` grava os frames selecionados, a imagem com ROIs, o manifesto e `validacao.json`.
+
+`evm` requer diretório novo, ROI em `x y largura altura` e índices iniciados em zero
+com fim exclusivo. `--frames` seleciona o contexto do filtro, `--keep` seleciona o
+intervalo exportado e `--trim` retira uma margem espacial após a síntese. As frequências
+da CLI usam o relógio do arquivo. O comando grava AVIs em cinza, clipping pré-quantização
+e telemetria. A validação de ganho e os comandos dos ensaios estão no [CP03](docs/cp03.md).
 
 Para inspecionar um arquivo avulso, informe o caminho, um ID estável e a condição. Veja os parâmetros com `python -m src inspect --help`. Registre `--capture-fps` apenas quando houver confirmação independente da taxa de aquisição.
 

@@ -1,5 +1,16 @@
 # Status do projeto
 
+## 2026-12-13 · CP03 · EVM sintética implementada, aprovação pendente
+
+- G4 e G5 aprovados no escopo sintético inicial. A implementação usa pirâmide Laplaciana,
+  FFT temporal em faixas espaciais e exportação FFV1 de luminância com releitura.
+- A régua passou na verificação de cadência de arquivo e rastreio das janelas planejadas.
+  As quatro comparações de guardas ultrapassaram 1% de diferença RMS. A demonstração
+  amplificada real e G6 seguem bloqueados. Permanecem as ressalvas de G1 físico e G3.
+- [CP03](docs/cp03.md) registra tolerâncias, ganhos, regressão, rubrica e pré-requisitos
+  do Prompt 04. A regressão passou com 166 testes. Evidências locais em
+  `outputs/fortaleza_03/final/`. Diagnóstico de prontidão de 67,25/100.
+
 ## 2026-12-13 · CP02 · Núcleo matemático aprovado com ressalvas
 
 **O aluno aprovou o Prompt 02 em 13/12/2026**, referente ao checkpoint `3a63549`. Permanecem as ressalvas experimentais e o bloqueio da escala física.

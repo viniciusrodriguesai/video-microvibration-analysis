@@ -1,0 +1,1050 @@
+{
+  "python": "3.11.0",
+  "synthetic": {
+    "g4": true,
+    "g5": true,
+    "filters": {
+      "reconstruction": {
+        "128x192_flat": {
+          "error": 0.0,
+          "detail_min": 0.0,
+          "detail_max": 0.0
+        },
+        "128x192_ramp": {
+          "error": 4.656612873077393e-10,
+          "detail_min": -0.005562826991081238,
+          "detail_max": 0.005890071392059326
+        },
+        "128x192_noise": {
+          "error": 5.960464477539063e-08,
+          "detail_min": -0.6287124156951904,
+          "detail_max": 0.5980554819107056
+        },
+        "128x192_impulse": {
+          "error": 0.0,
+          "detail_min": -0.06494140625,
+          "detail_max": 0.911865234375
+        },
+        "127x191_flat": {
+          "error": 0.0,
+          "detail_min": 0.0,
+          "detail_max": 0.0
+        },
+        "127x191_ramp": {
+          "error": 4.656612873077393e-10,
+          "detail_min": -0.005592105444520712,
+          "detail_max": 0.004769742488861084
+        },
+        "127x191_noise": {
+          "error": 5.960464477539063e-08,
+          "detail_min": -0.624367356300354,
+          "detail_max": 0.6361896991729736
+        },
+        "127x191_impulse": {
+          "error": 0.0,
+          "detail_min": -0.06494140625,
+          "detail_max": 0.911865234375
+        }
+      },
+      "responses": [
+        {
+          "n": 480,
+          "gain_5_hz": 1.0001549806227312,
+          "phase_error_rad": 0.0005008277837563079,
+          "gain_15_hz": 0.004370681963881382,
+          "constant_error": 0.0
+        },
+        {
+          "n": 481,
+          "gain_5_hz": 1.000293396835961,
+          "phase_error_rad": 0.0014609998298898137,
+          "gain_15_hz": 0.004971352748595129,
+          "constant_error": 2.6022281218729404e-08
+        }
+      ],
+      "burst_guard_relative_rms": 0.00046780204636366927,
+      "batch_max_abs": 0.0,
+      "float32_max_abs": 2.408406440945754e-07,
+      "fft_dtype": "complex64"
+    },
+    "uniform": [
+      {
+        "wavelength_px": 32,
+        "input_peak_px": 0.2,
+        "alpha": 0,
+        "ideal_total": 1,
+        "alpha_levels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ideal_levels": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "apparent_gain": 1.0,
+        "input_rms_bin_px": 0.14142132904522073,
+        "output_rms_bin_px": 0.14142132904522073,
+        "output_peak_hz": 5.0,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.20000000298023224,
+          "maximum": 0.800000011920929
+        },
+        "luminance_change_rms": 0.0,
+        "max_abs_change": 0.0,
+        "export": {
+          "source_size": [
+            128,
+            9
+          ],
+          "encoded_size": [
+            128,
+            10
+          ],
+          "frames": 480,
+          "file_fps": 120.0,
+          "codec": "FFV1",
+          "clipping": {
+            "below": 0,
+            "above": 0,
+            "total": 552960,
+            "fraction": 0.0,
+            "minimum": 0.20000000298023224,
+            "maximum": 0.800000011920929
+          },
+          "write_s": 0.29126580000229296,
+          "reread_s": 0.5626448000002711
+        }
+      },
+      {
+        "wavelength_px": 32,
+        "input_peak_px": 0.2,
+        "alpha": 1,
+        "ideal_total": 2,
+        "alpha_levels": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "ideal_levels": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "apparent_gain": 1.9578620628242849,
+        "input_rms_bin_px": 0.14142132904522073,
+        "output_rms_bin_px": 0.2768834550118278,
+        "output_peak_hz": 5.0,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.1988288015127182,
+          "maximum": 0.8042783737182617
+        },
+        "luminance_change_rms": 0.005717424276967153,
+        "max_abs_change": 0.012142956256866455,
+        "pyramid_s": 0.15028460000030464,
+        "fft_s": 0.053553900001134025,
+        "reconstruction_s": 0.11553579999599606,
+        "export": {
+          "source_size": [
+            128,
+            9
+          ],
+          "encoded_size": [
+            128,
+            10
+          ],
+          "frames": 480,
+          "file_fps": 120.0,
+          "codec": "FFV1",
+          "clipping": {
+            "below": 0,
+            "above": 0,
+            "total": 552960,
+            "fraction": 0.0,
+            "minimum": 0.1988288015127182,
+            "maximum": 0.8042783737182617
+          },
+          "write_s": 0.25819290000072215,
+          "reread_s": 0.7131864000002679
+        }
+      },
+      {
+        "wavelength_px": 32,
+        "input_peak_px": 0.2,
+        "alpha": 2,
+        "ideal_total": 3,
+        "alpha_levels": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "ideal_levels": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "apparent_gain": 2.9115877207683107,
+        "input_rms_bin_px": 0.14142132904522073,
+        "output_rms_bin_px": 0.4117606051027995,
+        "output_peak_hz": 5.0,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.196678027510643,
+          "maximum": 0.8087880611419678
+        },
+        "luminance_change_rms": 0.011434848801346091,
+        "max_abs_change": 0.024285882711410522,
+        "pyramid_s": 0.250622999999905,
+        "fft_s": 0.07064780000291648,
+        "reconstruction_s": 0.10627399999793852,
+        "export": {
+          "source_size": [
+            128,
+            9
+          ],
+          "encoded_size": [
+            128,
+            10
+          ],
+          "frames": 480,
+          "file_fps": 120.0,
+          "codec": "FFV1",
+          "clipping": {
+            "below": 0,
+            "above": 0,
+            "total": 552960,
+            "fraction": 0.0,
+            "minimum": 0.196678027510643,
+            "maximum": 0.8087880611419678
+          },
+          "write_s": 0.3009383999997226,
+          "reread_s": 0.6560635000023467
+        }
+      },
+      {
+        "wavelength_px": 32,
+        "input_peak_px": 0.2,
+        "alpha": 5,
+        "ideal_total": 6,
+        "alpha_levels": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "ideal_levels": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "apparent_gain": 5.728854460152887,
+        "input_rms_bin_px": 0.14142132904522073,
+        "output_rms_bin_px": 0.8101822116614618,
+        "output_peak_hz": 5.0,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.1861548274755478,
+          "maximum": 0.8223171830177307
+        },
+        "luminance_change_rms": 0.028587121766637323,
+        "max_abs_change": 0.0607147216796875,
+        "pyramid_s": 0.12424339999779477,
+        "fft_s": 0.047512799999822164,
+        "reconstruction_s": 0.0604109000050812,
+        "export": {
+          "source_size": [
+            128,
+            9
+          ],
+          "encoded_size": [
+            128,
+            10
+          ],
+          "frames": 480,
+          "file_fps": 120.0,
+          "codec": "FFV1",
+          "clipping": {
+            "below": 0,
+            "above": 0,
+            "total": 552960,
+            "fraction": 0.0,
+            "minimum": 0.1861548274755478,
+            "maximum": 0.8223171830177307
+          },
+          "write_s": 0.22049780000088504,
+          "reread_s": 0.5227822000015294
+        }
+      },
+      {
+        "wavelength_px": 32,
+        "input_peak_px": 0.2,
+        "alpha": 10,
+        "ideal_total": 11,
+        "alpha_levels": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "ideal_levels": [
+          11,
+          11,
+          11,
+          11
+        ],
+        "apparent_gain": 10.180513182975192,
+        "input_rms_bin_px": 0.14142132904522073,
+        "output_rms_bin_px": 1.439741704698742,
+        "output_peak_hz": 5.0,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.1630915105342865,
+          "maximum": 0.844865620136261
+        },
+        "luminance_change_rms": 0.05717424465740832,
+        "max_abs_change": 0.12142938375473022,
+        "pyramid_s": 0.1255392999992182,
+        "fft_s": 0.05038000000058673,
+        "reconstruction_s": 0.06400290000237874,
+        "export": {
+          "source_size": [
+            128,
+            9
+          ],
+          "encoded_size": [
+            128,
+            10
+          ],
+          "frames": 480,
+          "file_fps": 120.0,
+          "codec": "FFV1",
+          "clipping": {
+            "below": 0,
+            "above": 0,
+            "total": 552960,
+            "fraction": 0.0,
+            "minimum": 0.1630915105342865,
+            "maximum": 0.844865620136261
+          },
+          "write_s": 0.2477736000000732,
+          "reread_s": 0.5771574000027613
+        }
+      }
+    ],
+    "scales": [
+      {
+        "wavelength_px": 4,
+        "input_peak_px": 0.1,
+        "alpha": 5,
+        "ideal_total": 6,
+        "alpha_levels": [
+          0,
+          2.5,
+          5
+        ],
+        "ideal_levels": [
+          1,
+          3.5,
+          6
+        ],
+        "apparent_gain": 1.0099951322635423,
+        "input_rms_bin_px": 0.0707106900583609,
+        "output_rms_bin_px": 0.07141745275794056,
+        "output_peak_hz": 5.0,
+        "linearity_at_max_active_gain": false,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.19662971794605255,
+          "maximum": 0.8415676951408386
+        },
+        "luminance_change_rms": 0.0035672738888386647,
+        "max_abs_change": 0.0452612042427063,
+        "pyramid_s": 0.09508399999685935,
+        "fft_s": 0.012964300000021467,
+        "reconstruction_s": 0.051417500002571614
+      },
+      {
+        "wavelength_px": 8,
+        "input_peak_px": 0.1,
+        "alpha": 5,
+        "ideal_total": 6,
+        "alpha_levels": [
+          0,
+          2.5,
+          5
+        ],
+        "ideal_levels": [
+          1,
+          3.5,
+          6
+        ],
+        "apparent_gain": 2.345405501171288,
+        "input_rms_bin_px": 0.07071066056834964,
+        "output_rms_bin_px": 0.16584517228846293,
+        "output_peak_hz": 5.0,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.19231687486171722,
+          "maximum": 0.8345628976821899
+        },
+        "luminance_change_rms": 0.016363833447577334,
+        "max_abs_change": 0.04702085256576538,
+        "pyramid_s": 0.1151027999985672,
+        "fft_s": 0.015016500001365785,
+        "reconstruction_s": 0.05602230000295094
+      },
+      {
+        "wavelength_px": 16,
+        "input_peak_px": 0.1,
+        "alpha": 5,
+        "ideal_total": 6,
+        "alpha_levels": [
+          0,
+          2.5,
+          5
+        ],
+        "ideal_levels": [
+          1,
+          3.5,
+          6
+        ],
+        "apparent_gain": 4.230949193371329,
+        "input_rms_bin_px": 0.07071067813711106,
+        "output_rms_bin_px": 0.29917328662694964,
+        "output_peak_hz": 5.0,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.19345833361148834,
+          "maximum": 0.8228917717933655
+        },
+        "luminance_change_rms": 0.019397953259663085,
+        "max_abs_change": 0.043414413928985596,
+        "pyramid_s": 0.09445860000050743,
+        "fft_s": 0.013659399999596644,
+        "reconstruction_s": 0.051047699995251605
+      },
+      {
+        "wavelength_px": 32,
+        "input_peak_px": 0.1,
+        "alpha": 5,
+        "ideal_total": 6,
+        "alpha_levels": [
+          0,
+          2.5,
+          5
+        ],
+        "ideal_levels": [
+          1,
+          3.5,
+          6
+        ],
+        "apparent_gain": 3.0286053851489276,
+        "input_rms_bin_px": 0.07071068031044837,
+        "output_rms_bin_px": 0.21415474717576818,
+        "output_peak_hz": 5.0,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.19972409307956696,
+          "maximum": 0.8083658218383789
+        },
+        "luminance_change_rms": 0.006300649164913231,
+        "max_abs_change": 0.013226509094238281,
+        "pyramid_s": 0.09743629999866243,
+        "fft_s": 0.014349300003232202,
+        "reconstruction_s": 0.04743589999998221
+      }
+    ],
+    "controls": {
+      "static": {
+        "wavelength_px": 32,
+        "input_peak_px": 0.0,
+        "alpha": 10,
+        "ideal_total": 11,
+        "alpha_levels": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "ideal_levels": [
+          11,
+          11,
+          11,
+          11
+        ],
+        "apparent_gain": null,
+        "input_rms_bin_px": 2.786331587046042e-31,
+        "output_rms_bin_px": 5.404878376075797e-26,
+        "output_peak_hz": null,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.19999998807907104,
+          "maximum": 0.800000011920929
+        },
+        "luminance_change_rms": 1.4439115700255357e-09,
+        "max_abs_change": 5.960464477539063e-08,
+        "pyramid_s": 0.12978149999980815,
+        "fft_s": 0.04987549999714247,
+        "reconstruction_s": 0.062254000004031695
+      },
+      "noise": {
+        "wavelength_px": 32,
+        "input_peak_px": 0.0,
+        "alpha": 10,
+        "ideal_total": 11,
+        "alpha_levels": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "ideal_levels": [
+          11,
+          11,
+          11,
+          11
+        ],
+        "apparent_gain": null,
+        "input_rms_bin_px": 0.00027654023700306646,
+        "output_rms_bin_px": 0.0027005860936059963,
+        "output_peak_hz": null,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 552960,
+          "fraction": 0.0,
+          "minimum": 0.13828907907009125,
+          "maximum": 0.8644922375679016
+        },
+        "luminance_change_rms": 0.013913138075112345,
+        "max_abs_change": 0.06663614511489868,
+        "pyramid_s": 0.12836899999820162,
+        "fft_s": 0.05069330000333139,
+        "reconstruction_s": 0.057084000000031665
+      },
+      "spatial_flicker": {
+        "wavelength_px": 32,
+        "input_peak_px": 0.0,
+        "alpha": 10,
+        "ideal_total": 11,
+        "alpha_levels": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "ideal_levels": [
+          11,
+          11,
+          11,
+          11
+        ],
+        "apparent_gain": null,
+        "input_rms_bin_px": 3.310988084387849e-16,
+        "output_rms_bin_px": 7.125949781752481,
+        "output_peak_hz": null,
+        "linearity_at_max_active_gain": true,
+        "clipping": {
+          "below": 167760,
+          "above": 164160,
+          "total": 552960,
+          "fraction": 0.6002604166666666,
+          "minimum": -1.6800364255905151,
+          "maximum": 3.210221767425537
+        },
+        "luminance_change_rms": 0.86064753672596,
+        "max_abs_change": 2.2394449710845947,
+        "pyramid_s": 0.13406750000285683,
+        "fft_s": 0.04393549999804236,
+        "reconstruction_s": 0.06201340000188793
+      },
+      "beyond_linear": {
+        "wavelength_px": 32,
+        "input_peak_px": 3.0,
+        "alpha": 10,
+        "ideal_total": 11,
+        "alpha_levels": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "ideal_levels": [
+          11,
+          11,
+          11,
+          11
+        ],
+        "apparent_gain": 2.920031605491227,
+        "input_rms_bin_px": 2.1213203157843585,
+        "output_rms_bin_px": 6.194322367460957,
+        "output_peak_hz": null,
+        "linearity_at_max_active_gain": false,
+        "clipping": {
+          "below": 167760,
+          "above": 171000,
+          "total": 552960,
+          "fraction": 0.6126302083333334,
+          "minimum": -1.434391736984253,
+          "maximum": 2.4143803119659424
+        },
+        "luminance_change_rms": 0.8211094527907228,
+        "max_abs_change": 1.7439117431640625,
+        "pyramid_s": 0.1355091999976139,
+        "fft_s": 0.04609169999821461,
+        "reconstruction_s": 0.06609490000118967
+      }
+    },
+    "pilot": [
+      {
+        "private_mib": 97.20703125,
+        "output_probe": 0.8587589859962463,
+        "pyramid_s": 0.41453890000047977,
+        "fft_s": 0.38339519999863114,
+        "reconstruction_s": 0.17579619999742135
+      },
+      {
+        "private_mib": 97.84765625,
+        "output_probe": 0.8587589859962463,
+        "pyramid_s": 0.33428489999641897,
+        "fft_s": 0.2711321999995562,
+        "reconstruction_s": 0.1168651999978465
+      },
+      {
+        "private_mib": 97.14453125,
+        "output_probe": 0.8587589859962463,
+        "pyramid_s": 0.15159980000316864,
+        "fft_s": 0.24925870000151917,
+        "reconstruction_s": 0.11534100000062608
+      },
+      {
+        "private_mib": 97.1484375,
+        "output_probe": 0.8587589859962463,
+        "pyramid_s": 0.17468470000312664,
+        "fft_s": 0.34055670000088867,
+        "reconstruction_s": 0.10563599999659345
+      }
+    ],
+    "versions": {
+      "opencv": "4.14.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    }
+  },
+  "ruler": {
+    "exploratory_export": false,
+    "quantitative": false,
+    "band": {
+      "low": 18,
+      "high": 22,
+      "transition": 2
+    },
+    "input_roi": [
+      1328,
+      590,
+      64,
+      96
+    ],
+    "excluded_border": 12,
+    "measured_gain": null,
+    "weights": [
+      0,
+      0.5
+    ],
+    "spatial_model": "broadband_edge",
+    "clips": {
+      "R7274": {
+        "full": {
+          "useful": [
+            960,
+            1440
+          ],
+          "excursion": {
+            "track_complete": true,
+            "centered_peak_px": 8.561615102836186,
+            "peak_to_peak_px": 16.597202844461663,
+            "required_lambda_strictly_above_px": {
+              "0": 132.7776227556933,
+              "1": 199.16643413353995,
+              "2": 265.5552455113866,
+              "5": 464.72167964492655,
+              "10": 796.6657365341598
+            }
+          },
+          "timing": {
+            "30": {
+              "n": 540,
+              "eligible": true,
+              "fps": 240.0,
+              "phase_rad": 0.0,
+              "start": 930,
+              "stop": 1470
+            },
+            "60": {
+              "n": 600,
+              "eligible": true,
+              "fps": 240.0,
+              "phase_rad": 0.0,
+              "start": 900,
+              "stop": 1500
+            }
+          },
+          "eligible": false,
+          "file_fps": 240.0,
+          "correction_rms": 0.005114598995796702,
+          "guard_relative_rms": 0.039005640309896776,
+          "guard_max_abs": 0.0028228759765625,
+          "guard_pass": false,
+          "limits": [
+            "no_validated_wavelength_for_edge",
+            "temporal_guard_sensitivity"
+          ]
+        },
+        "tail": {
+          "useful": [
+            1200,
+            1440
+          ],
+          "excursion": {
+            "track_complete": true,
+            "centered_peak_px": 2.3347112365746625,
+            "peak_to_peak_px": 4.398339082196458,
+            "required_lambda_strictly_above_px": {
+              "0": 35.18671265757166,
+              "1": 52.78006898635749,
+              "2": 70.37342531514332,
+              "5": 123.15349430150081,
+              "10": 211.12027594542997
+            }
+          },
+          "timing": {
+            "30": {
+              "n": 300,
+              "eligible": true,
+              "fps": 240.0,
+              "phase_rad": 0.0,
+              "start": 1170,
+              "stop": 1470
+            },
+            "60": {
+              "n": 360,
+              "eligible": true,
+              "fps": 240.0,
+              "phase_rad": 0.0,
+              "start": 1140,
+              "stop": 1500
+            }
+          },
+          "eligible": false,
+          "file_fps": 240.0,
+          "correction_rms": 0.0028542318586646303,
+          "guard_relative_rms": 0.07377187271884503,
+          "guard_max_abs": 0.003527045249938965,
+          "guard_pass": false,
+          "limits": [
+            "no_validated_wavelength_for_edge",
+            "temporal_guard_sensitivity"
+          ]
+        }
+      },
+      "R7273": {
+        "full": {
+          "useful": [
+            2640,
+            3120
+          ],
+          "excursion": {
+            "track_complete": true,
+            "centered_peak_px": 0.3408525229008319,
+            "peak_to_peak_px": 0.6676134640725877,
+            "required_lambda_strictly_above_px": {
+              "0": 5.340907712580702,
+              "1": 8.011361568871052,
+              "2": 10.681815425161403,
+              "5": 18.693176994032456,
+              "10": 32.04544627548421
+            }
+          },
+          "timing": {
+            "30": {
+              "n": 540,
+              "eligible": true,
+              "fps": 239.95548135781857,
+              "phase_rad": 0.05618729718108646,
+              "start": 2610,
+              "stop": 3150
+            },
+            "60": {
+              "n": 600,
+              "eligible": true,
+              "fps": 239.9599399098648,
+              "phase_rad": 0.05370602466236975,
+              "start": 2580,
+              "stop": 3180
+            }
+          },
+          "eligible": false,
+          "file_fps": 239.9599399098648,
+          "correction_rms": 0.00017957396741956908,
+          "guard_relative_rms": 0.094850271863877,
+          "guard_max_abs": 0.000380098819732666,
+          "guard_pass": false,
+          "limits": [
+            "no_validated_wavelength_for_edge",
+            "temporal_guard_sensitivity"
+          ]
+        },
+        "tail": {
+          "useful": [
+            2880,
+            3120
+          ],
+          "excursion": {
+            "track_complete": true,
+            "centered_peak_px": 0.35605112204279976,
+            "peak_to_peak_px": 0.6535833088845493,
+            "required_lambda_strictly_above_px": {
+              "0": 5.228666471076394,
+              "1": 7.842999706614592,
+              "2": 10.457332942152789,
+              "5": 18.30033264876738,
+              "10": 31.371998826458366
+            }
+          },
+          "timing": {
+            "30": {
+              "n": 300,
+              "eligible": true,
+              "fps": 240.0,
+              "phase_rad": 0.0,
+              "start": 2850,
+              "stop": 3150
+            },
+            "60": {
+              "n": 360,
+              "eligible": true,
+              "fps": 240.0,
+              "phase_rad": 0.0,
+              "start": 2820,
+              "stop": 3180
+            }
+          },
+          "eligible": false,
+          "file_fps": 240.0,
+          "correction_rms": 0.00018821656257363644,
+          "guard_relative_rms": 0.15298223470934558,
+          "guard_max_abs": 0.0005227923393249512,
+          "guard_pass": false,
+          "limits": [
+            "no_validated_wavelength_for_edge",
+            "temporal_guard_sensitivity"
+          ]
+        }
+      }
+    }
+  },
+  "cli": {
+    "roi": [
+      16,
+      0,
+      96,
+      8
+    ],
+    "frames_context": [
+      0,
+      480
+    ],
+    "frames_kept": [
+      120,
+      360
+    ],
+    "trim": 0,
+    "halo_bound": 12,
+    "file_fps": 120.0,
+    "maximum_timestamp_error_s": 4.440892098500626e-16,
+    "band": {
+      "low": 4.0,
+      "high": 6.0,
+      "transition": 0.5
+    },
+    "reflection_frames": 0,
+    "weights": [
+      0.0,
+      0.5
+    ],
+    "read_s": 0.2495182000020577,
+    "runs": [
+      {
+        "file": "gain_00.avi",
+        "alpha": 0.0,
+        "ideal_total": 1.0,
+        "alpha_levels": [
+          0.0,
+          0.0
+        ],
+        "source_size": [
+          96,
+          8
+        ],
+        "encoded_size": [
+          96,
+          8
+        ],
+        "frames": 240,
+        "file_fps": 120.0,
+        "codec": "FFV1",
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 184320,
+          "fraction": 0.0,
+          "minimum": 0.20000000298023224,
+          "maximum": 0.800000011920929
+        },
+        "write_s": 0.04326560000117752,
+        "reread_s": 0.18955220000134432
+      },
+      {
+        "file": "gain_01.avi",
+        "alpha": 1.0,
+        "ideal_total": 2.0,
+        "alpha_levels": [
+          0.0,
+          0.5
+        ],
+        "source_size": [
+          96,
+          8
+        ],
+        "encoded_size": [
+          96,
+          8
+        ],
+        "frames": 240,
+        "file_fps": 120.0,
+        "codec": "FFV1",
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 184320,
+          "fraction": 0.0,
+          "minimum": 0.19868217408657074,
+          "maximum": 0.800000011920929
+        },
+        "write_s": 0.0355572000007669,
+        "reread_s": 0.15921049999815295,
+        "pyramid_s": 0.06995190000088769,
+        "fft_s": 0.005678900000930298,
+        "reconstruction_s": 0.02264869999635266
+      },
+      {
+        "file": "gain_02.avi",
+        "alpha": 2.0,
+        "ideal_total": 3.0,
+        "alpha_levels": [
+          0.0,
+          1.0
+        ],
+        "source_size": [
+          96,
+          8
+        ],
+        "encoded_size": [
+          96,
+          8
+        ],
+        "frames": 240,
+        "file_fps": 120.0,
+        "codec": "FFV1",
+        "clipping": {
+          "below": 0,
+          "above": 0,
+          "total": 184320,
+          "fraction": 0.0,
+          "minimum": 0.19736433029174805,
+          "maximum": 0.800000011920929
+        },
+        "write_s": 0.03479049999805284,
+        "reread_s": 0.17644279999876744,
+        "pyramid_s": 0.06381319999854895,
+        "fft_s": 0.005539800000406103,
+        "reconstruction_s": 0.025713799997902242
+      }
+    ]
+  },
+  "memory": {
+    "synthetic": {
+      "elapsed_s": 11.95162640000126,
+      "peak_MiB": 122.1875,
+      "min_free_MiB": 1361.75,
+      "cap_MiB": 669.5244140625
+    },
+    "ruler": {
+      "elapsed_s": 4.530140400001983,
+      "peak_MiB": 145.7734375,
+      "min_free_MiB": 1575.4609375,
+      "cap_MiB": 725.9818359375
+    },
+    "cli": {
+      "elapsed_s": 1.1836226999985229,
+      "peak_MiB": 60.64453125,
+      "min_free_MiB": 1594.4765625,
+      "cap_MiB": 720.2707031250001
+    }
+  },
+  "regression": {
+    "passed": 166,
+    "baseline": 123,
+    "new": 43
+  }
+}
