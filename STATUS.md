@@ -1,6 +1,8 @@
 # Status do projeto
 
-## 2026-12-13 · CP02 · Núcleo matemático aguardando aprovação
+## 2026-12-13 · CP02 · Núcleo matemático aprovado com ressalvas
+
+**O aluno aprovou o Prompt 02 em 13/12/2026**, referente ao checkpoint `3a63549`. Permanecem as ressalvas experimentais e o bloqueio da escala física.
 
 - O [parecer e a rastreabilidade](docs/cp02.md) complementam o CP01 e os 15 documentos preservados. A publicação anterior em `d481693` já continha o planejamento. A cópia local anterior à publicação coincide com os 15 hashes do CP01.
 - G1 com ressalvas para o arquivo. G2 ampliado aprovado no domínio ensaiado. G3 exploratório com pico candidato em 20 Hz de arquivo na régua. G3 quantitativo inconclusivo e G1 físico bloqueado. Sem compensação real, EVM, RPM ou amplitudes calibradas.
