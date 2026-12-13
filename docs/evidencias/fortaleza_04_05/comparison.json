@@ -1,0 +1,16 @@
+{
+  "frames": 480,
+  "fps": 30,
+  "speed": 0.125,
+  "size": [
+    1152,
+    540
+  ],
+  "codec": "FFV1",
+  "verified": "CRC32 per decoded frame",
+  "alphas": [
+    0,
+    5,
+    10
+  ]
+}

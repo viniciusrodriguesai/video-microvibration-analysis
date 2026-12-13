@@ -1,6 +1,19 @@
 # Status do projeto
 
-## 2026-12-13 · CP03 · EVM sintética implementada, aprovação pendente
+## 2026-12-13 · CP04 e CP05 · Aguardando aprovação
+
+- [G5 ampliado](docs/cp04_05.md) aprovado no domínio ensaiado. Foram 58 resultados
+  de movimento dentro da tolerância, dez controles e dois limites de linearidade.
+- G6 bloqueado. As guardas de 120 e 240 quadros atenderam a 1% no controle.
+  A aproximação da mão comprometeu o contexto do alvo antes da convergência.
+  Permanecem os vetos físicos e de compensação do CP02.
+- Regressão completa com 174 testes aprovados. Comparação sintética lado a lado
+  e registros locais em `outputs/fortaleza_04_05/`.
+  Diagnóstico de prontidão de 74,50/100. Publicação dos CP04 e CP05 pendente.
+
+## 2026-12-13 · CP03 · Aprovado no domínio sintético inicial
+
+O aluno aprovou o CP03. A tag `v0.4-evm` aponta para `f23f96a` no GitHub.
 
 - G4 e G5 aprovados no escopo sintético inicial. A implementação usa pirâmide Laplaciana,
   FFT temporal em faixas espaciais e exportação FFV1 de luminância com releitura.

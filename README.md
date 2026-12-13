@@ -3,11 +3,13 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
-O [CP03](docs/cp03.md) implementa amplificação Euleriana linear em recortes de luminância,
-com pirâmide Laplaciana, passa-faixa temporal e exportação verificada. Os portões sintéticos
-passaram. A régua permanece exploratória, com exportação amplificada bloqueada pela sensibilidade
-às guardas temporais. A escala física permanece bloqueada. Veja os [resultados do CP02](docs/cp02.md)
-e o [estado dos portões](STATUS.md).
+O [CP03](docs/cp03.md), publicado como `v0.4-evm`, implementa amplificação Euleriana
+linear por pirâmide Laplaciana e FFT temporal. Os [CP04 e CP05](docs/cp04_05.md)
+ampliam a validação para 70 combinações sintéticas e comparam a sensibilidade da
+régua às guardas temporais. O controle converge com mais contexto. No alvo, a
+intervenção seguinte limita o contexto disponível e G6 continua bloqueado.
+Veja a [tabela de ganhos](docs/evidencias/fortaleza_04_05/gains.csv) e o
+[estado dos portões](STATUS.md).
 
 ## Executar no Windows com PowerShell
 
