@@ -1,11 +1,14 @@
 # Status do projeto
 
-## 2026-12-13 · CP08A · Local review pending
+## 2026-12-13 · CP08A · Approved within the reported scope
 
 - [Audit reconciliation, scores and gate map](docs/cp08a.md) · [Evidence index](docs/evidencias/README.md).
-  CP08A is local. Publication requires separate approval. Neither 08B nor 08C has started.
+  The student approved 78.25/100. Public GitHub main advanced by fast-forward from
+  `74d8964` through `f9c5af2`, `f45e00e`, `12ce877` and `2d04a82`. Verified remote
+  `2d04a825200c47263a92d0c36f1119df0a0d7903` and zero divergence.
+  Review found no new private media, local paths or credentials. Author metadata was already public.
 - [227 tests passed](docs/evidencias/fortaleza_08a/regression.txt) at `12ce877`.
-  Proposed diagnostic score 78.25/100, up 0.50 for test coverage. No new field claim.
+  Up 0.50 for test coverage. No new field claim.
 - G0 and file G1 retain reservations. Physical G1 and G6 remain blocked.
   G2, G4 and expanded G5 hold within the tested domain. G3 remains exploratory
   and quantitatively inconclusive. G7 and G8 are pending.
