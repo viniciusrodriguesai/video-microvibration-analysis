@@ -3,6 +3,16 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
+O [CP08](docs/cp08.md) reúne a auditoria científica e técnica, em revisão pelo
+aluno. O [pacote científico](docs/evidencias/fortaleza_08/README.md) traz
+equações, [resultados e gráficos](docs/evidencias/fortaleza_08/resultados.md)
+e roteiros para o relatório e a apresentação. A validação quantitativa da EVM
+é sintética. G1 físico e G6 permanecem bloqueados nas gravações reais.
+
+O exemplo de borda abaixo e a textura inicial do CP03 usam 5 Hz. A comparação
+nominal dos CP04 e CP07 usa uma textura de 20 Hz. O pico de 20 Hz da régua
+refere-se ao relógio do arquivo e não estabelece a frequência física.
+
 O [CP03](docs/cp03.md), publicado como `v0.4-evm`, implementa amplificação Euleriana
 linear por pirâmide Laplaciana e FFT temporal. Os [CP04 e CP05](docs/cp04_05.md)
 ampliam a validação para 70 combinações sintéticas e comparam a sensibilidade da

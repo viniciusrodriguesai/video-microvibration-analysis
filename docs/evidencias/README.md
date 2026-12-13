@@ -1,4 +1,7 @@
-# Evidências de 00A, CP01 e CP03
+# Evidências do Projeto Fortaleza
+
+- [CP08 · Pacote científico e roteiros](fortaleza_08/README.md)
+- [CP08 · Resultados e matriz de evidências dos CP01–07](fortaleza_08/resultados.md)
 
 A selecao publica inclui resultados numericos de integridade, cadencia, ROIs e intervalos, diagnosticos graficos, parametros e a regressao registrada. Os nomes e hashes das referencias visuais nos manifestos vinculam os relatorios as evidencias locais. Quadros e recortes de videos reais, originais e o selo local completo ficam no acervo local. O parecer de G1 vale para triagem. A escala fisica permanece bloqueada.
 

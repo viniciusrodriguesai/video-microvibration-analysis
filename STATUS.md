@@ -1,5 +1,21 @@
 # Status do projeto
 
+## 2026-12-13 · CP08 · Auditoria concluída, aguardando aprovação
+
+- [Parecer científico e técnico](docs/cp08.md) e [pacote para relatório e apresentação](docs/evidencias/fortaleza_08/README.md).
+  Diagnóstico interno de 77,75/100. Revisões simuladas com IA.
+- Base publicada `c0562f6`. CP06 e CP07 aprovados nos respectivos escopos.
+  O protocolo 07A permanece como trabalho futuro. Sem novas gravações.
+- Correções de clipping e linearidade em `add1b3e`, conferência de evidências
+  em `4ea6499`. [191 testes aprovados](docs/evidencias/fortaleza_08/regression.txt),
+  incluindo os 186 anteriores. CP03 sintético e 70 combinações do CP04 reproduzidos.
+  Pixels do benchmark preservados. Redução histórica de 53,9% no tempo mediano.
+- G0 e G1 de arquivo com ressalvas. G1 físico bloqueado. G2, G4 e G5 ampliado
+  aprovados no domínio ensaiado. G3 exploratório, quantitativamente inconclusivo.
+  G6 bloqueado nos dois experimentos. G7 e G8 pendentes.
+- Commits do CP08 somente locais. Push sujeito à aprovação do aluno.
+  Relatório, slides, vídeo individual e entregas pendentes. Prompt 09 não iniciado.
+
 ## 2026-12-13 · CP07 · Otimização computacional aprovada no domínio ensaiado
 
 - O aluno aprovou o CP07 (`78d5ea8`) como otimização computacional validada
@@ -10,8 +26,8 @@
   Reprodutibilidade numérica aprovada na venv local. A reprodução experimental
   depende do cache privado. [Regressão](docs/evidencias/fortaleza_06_07/regression.txt)
   com 186 testes aprovados, 174 anteriores e 12 novos.
-- CP06 e CP07 locais. GitHub em `d9bf17e`. A publicação aguarda autorização.
-  Fechamento acadêmico pendente. Prompt 08 não iniciado.
+- Registro histórico atualizado no CP08. CP06 e CP07 publicados até `c0562f6`.
+  Fechamento acadêmico pendente.
 
 ## 2026-12-13 · CP06 · Investigação experimental concluída e aprovada
 
