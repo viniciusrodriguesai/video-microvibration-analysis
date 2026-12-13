@@ -46,6 +46,14 @@ def main() -> int:
     for name in ("raw", "reference", "config", "cache", "plan", "output"):
         review.add_argument(name, type=Path)
 
+    trials = commands.add_parser("trials", help="executa controles e medições sintéticas de CP02")
+    trials.add_argument("output", type=Path)
+    pair = commands.add_parser("measure", help="mede as janelas da régua qualificadas no CP01")
+    pair.add_argument("reference", type=Path)
+    pair.add_argument("cp01", type=Path)
+    pair.add_argument("seal", help="SHA-256 de CP01.json conferido na aprovação")
+    pair.add_argument("output", type=Path)
+
     args = parser.parse_args()
     try:
         if args.command == "generate":
@@ -66,6 +74,18 @@ def main() -> int:
         elif args.command == "survey":
             from .survey import survey
             survey(args.raw, args.reference, args.config, args.cache, args.plan, args.output)
+        elif args.command == "trials":
+            from .acquisition import Monitor
+            from .trials import run_trials
+            args.output.mkdir(parents=True)
+            with (args.output/"memory.csv").open("x", newline="") as f:
+                monitor = Monitor(f)
+                report = run_trials(args.output/"synthetic", monitor)
+                monitor.record("end", True)
+            return 0 if report["passed"] else 1
+        elif args.command == "measure":
+            from .experiment import run_pair
+            run_pair(args.reference, args.cp01, args.seal, args.output)
         else:
             from .validation import validate_pair
             report = validate_pair(args.source, args.output)
