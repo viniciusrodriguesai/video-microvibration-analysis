@@ -3,7 +3,10 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
-Inspeção, validação com um par sintético e triagem de gravações por integridade, cadência e visibilidade das bordas. A escala física continua bloqueada. Consulte o [registro da etapa](STATUS.md) e o [protocolo de ingestão](docs/ingestao.md). O projeto ainda não implementa EVM.
+O [CP02](docs/cp02.md) acrescenta medição subpixel normal à borda, análise espectral,
+controles sintéticos e comparação exploratória da régua. Veja os [contratos](docs/contratos_cp02.md),
+o [estado dos portões](STATUS.md) e o [protocolo de ingestão](docs/ingestao.md).
+A escala física continua bloqueada. O projeto ainda não implementa EVM.
 
 ## Executar no Windows com PowerShell
 
@@ -13,6 +16,7 @@ python -m venv .venv
 $run = "outputs/" + [guid]::NewGuid().ToString("N")
 .\.venv\Scripts\python.exe -m src generate "$run/synthetic" --frequency-hz 5 --amplitude-px 0.7 --fps 120 --duration-s 4 --noise-std 2 --seed 0
 .\.venv\Scripts\python.exe -m src validate "$run/synthetic" "$run/validation"
+.\.venv\Scripts\python.exe -B -m src trials "$run/cp02"
 .\.venv\Scripts\python.exe -m pytest -p no:cacheprovider -o addopts= --rootdir=. -v tests
 ```
 

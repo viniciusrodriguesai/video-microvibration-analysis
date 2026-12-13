@@ -1,5 +1,12 @@
 # Status do projeto
 
+## 2026-12-13 · CP02 · Núcleo matemático aguardando aprovação
+
+- O [parecer e a rastreabilidade](docs/cp02.md) complementam o CP01 e os 15 documentos preservados. A publicação anterior em `d481693` já continha o planejamento. A cópia local anterior à publicação coincide com os 15 hashes do CP01.
+- G1 com ressalvas para o arquivo. G2 ampliado aprovado no domínio ensaiado. G3 exploratório com pico candidato em 20 Hz de arquivo na régua. G3 quantitativo inconclusivo e G1 físico bloqueado. Sem compensação real, EVM, RPM ou amplitudes calibradas.
+- 123 testes aprovados. O sintético legado foi reproduzido. Dez condições positivas e seis desafios negativos passaram na bateria ampliada. [Critérios e adendo de revisão](docs/contratos_cp02.md).
+- Evidências privadas em `outputs/fortaleza_02/`. Usar `final/` para os resultados corrigidos. A execução anterior à revisão foi preservada. Diagnóstico de prontidão de 57,75/100. Prompt 03 pendente de autorização.
+
 ## 2026-12-13 · CP01 · Ingestão e qualificação
 
 **O aluno aprovou o Prompt 01 em 13/12/2026.** O parecer técnico de G1 permanece **APROVADO COM RESSALVAS** para ingestão e triagem. A disponibilidade das gravações supera o bloqueio de aquisição descrito no histórico abaixo. A validação física permanece aberta.
