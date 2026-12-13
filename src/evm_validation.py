@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 
 from .acquisition import Monitor, memory
-from .evm import amplify, check_capacity, clipping, linearity
+from .evm import amplify_many, check_capacity, clipping, linearity
 from .evm_evidence import GAINS, _phase, _rms
 from .experiment import _save_rows
 from .spectral import band_rms, spectrum
@@ -103,8 +103,8 @@ def validate(output):
         check_capacity((960, 9, 128), len(WEIGHTS), 0, initial=monitor.initial, available=free, rss=rss)
         for case in CASES:
             video, truth = render(case)
-            for alpha in GAINS:
-                result = amplify(video, FPS, BAND, alpha, weights=WEIGHTS, progress=monitor.record)
+            for alpha, result, _ in amplify_many(video, FPS, BAND, GAINS, weights=WEIGHTS,
+                                                 progress=monitor.record):
                 row, trace = measure(case, video, result, truth, alpha)
                 rows.append(row)
                 if case.name == "nominal" and alpha in (0, 5, 10):

@@ -1,5 +1,17 @@
 # Status do projeto
 
+## 2026-12-13 · CP07 · Consolidação local, aguardando aprovação
+
+- [Comparação e rubrica](docs/cp06_07.md) com diagnóstico de 77,50/100.
+  G4 e G5 ampliado aprovados no domínio ensaiado. G6 bloqueado na régua e
+  no ventilador. Nenhum vídeo real amplificado foi publicado.
+- Desempenho aprovado no recorte sintético, 2,17× com memória equivalente.
+  Reprodutibilidade numérica aprovada na venv local. A reprodução experimental
+  depende do cache privado. [Regressão](docs/evidencias/fortaleza_06_07/regression.txt)
+  com 186 testes aprovados, 174 anteriores e 12 novos.
+- CP06 e CP07 locais. GitHub em `d9bf17e`. Pendentes aprovação, publicação
+  e fechamento acadêmico. Prompt 08 não iniciado.
+
 ## 2026-12-13 · CP06 · Investigação experimental concluída
 
 - [Resultados](docs/cp06_07.md) com 16 testes específicos aprovados. G6 bloqueado

@@ -64,3 +64,14 @@ def test_fan_contrast_cannot_certify_mechanical_motion():
     assert len(rows) == 2 and all(r["above_3x"] and r["stable"] and not r["G6"] for r in rows)
     records["V7280", "S", 240] = {}, None
     assert not next(contrast(records))["above_3x"]
+
+
+def test_report_keeps_tracking_losses_and_nonlinear_cases_separate():
+    from src.consolidation import comparison
+
+    rows = list(comparison())
+    assert [int(r["alpha"]) for r in rows] == [0, 1, 2, 5, 10]
+    assert all(r["large_status"] == "limit" for r in rows[-2:])
+    assert rows[-1]["rejected_ruler_lost"] == "58"
+    assert not rows[-1]["rejected_ruler_rms_px"]
+    assert all(float(r["synthetic_hz"]) == 20 for r in rows)

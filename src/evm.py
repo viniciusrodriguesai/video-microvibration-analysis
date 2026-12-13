@@ -51,19 +51,49 @@ def spatial_halo(depth):
 def amplify(video, fps, band, alpha, *, weights=DEFAULT_WEIGHTS, pad=0,
             batch=DEFAULT_BATCH, progress=None, timings=None):
     """Reconstruct the weighted bandpass correction, then add it to the original."""
+    _, image, stats = next(amplify_many(video, fps, band, (alpha,), weights=weights,
+                                        pad=pad, batch=batch, progress=progress))
+    if timings is not None:
+        timings.update(stats)
+    return image
+
+
+def amplify_many(video, fps, band, gains, *, weights=DEFAULT_WEIGHTS, pad=0,
+                 batch=DEFAULT_BATCH, progress=None):
+    """Yield one independent stack at a time. Charge setup to the first active gain."""
     if np.ma.is_masked(video) or video.ndim != 3 or video.dtype != np.float32:
         raise ValueError("EVM requer pilha luminosa float32 de forma (tempo, altura, largura)")
     weights = tuple(weights)
-    dimensions = configuration(video.shape, fps, band, alpha, weights, pad, batch)
+    gains = tuple(gains)
+    if not gains:
+        raise ValueError("Lista de ganhos vazia")
+    for alpha in gains:
+        dimensions = configuration(video.shape, fps, band, alpha, weights, pad, batch)
     for frame in video:
         if not (0 <= frame.min() and frame.max() <= 1):
             raise ValueError("Luminância inválida ou fora de [0, 1]")
         if progress:
             progress("input")
-    active = {i: weight for i, weight in enumerate(weights) if alpha and weight}
-    if not active:
-        return video.copy()
+    active = {i: weight for i, weight in enumerate(weights) if weight}
+    remaining = sum(bool(a) for a in gains)
+    details = None
+    for alpha in gains:
+        if not alpha or not active:
+            yield alpha, video.copy(), {}
+            continue
+        timing = dict(pyramid_s=0., fft_s=0.)
+        if details is None:
+            details = _filtered_details(video, dimensions, active, fps, band, pad,
+                                        batch, progress, timing)
+        remaining -= 1
+        begin = perf_counter()
+        image = _synthesize(video, dimensions, active, details, alpha, remaining, progress)
+        timing["reconstruction_s"] = perf_counter()-begin
+        yield alpha, image, timing
+        del image
 
+
+def _filtered_details(video, dimensions, active, fps, band, pad, batch, progress, timing):
     begin = perf_counter()
     details = {i: np.empty((len(video), *dimensions[i]), np.float32) for i in active}
     for t, frame in enumerate(video):
@@ -72,20 +102,27 @@ def amplify(video, fps, band, alpha, *, weights=DEFAULT_WEIGHTS, pad=0,
             level[t] = pyramid[i]
         if progress:
             progress("pyramid")
-    if timings is not None:
-        timings["pyramid_s"] = perf_counter()-begin
-        timings.update(fft_s=0., reconstruction_s=0.)
+    timing["pyramid_s"] = perf_counter()-begin
+    begin = perf_counter()
+    for i in reversed(active):
+        details[i] = bandpass(details.pop(i), fps, band, pad=pad, batch=batch, progress=progress)
+    timing["fft_s"] = perf_counter()-begin
+    return details
 
+
+def _synthesize(video, dimensions, active, details, alpha, remaining, progress):
+    # Keep float32 multiplication before upsampling. On the final use the
+    # filtered level itself can serve as the reconstruction buffer.
     expanded = None
     for i in range(max(active), -1, -1):
-        begin = perf_counter()
         delta = None
         if i in details:
-            delta = bandpass(details.pop(i), fps, band, pad=pad, batch=batch, progress=progress)
-            delta *= np.float32(alpha*active[i])
-        if timings is not None:
-            timings["fft_s"] += perf_counter()-begin
-        begin = perf_counter()
+            scale = np.float32(alpha*active[i])
+            if remaining:
+                delta = details[i]*scale
+            else:
+                delta = details.pop(i)
+                delta *= scale
         if expanded is not None:
             if delta is None:
                 delta = np.empty((len(video), *dimensions[i]), np.float32)
@@ -98,17 +135,12 @@ def amplify(video, fps, band, alpha, *, weights=DEFAULT_WEIGHTS, pad=0,
                 if progress:
                     progress("reconstruction")
         expanded = delta
-        if timings is not None:
-            timings["reconstruction_s"] += perf_counter()-begin
-    begin = perf_counter()
     for base, correction in zip(video, expanded):
         correction += base
         if not np.isfinite(correction).all():
             raise ValueError("Ganho produziu luminância não finita")
         if progress:
             progress("reconstruction")
-    if timings is not None:
-        timings["reconstruction_s"] += perf_counter()-begin
     return expanded
 
 
@@ -245,11 +277,10 @@ def run_video(source, output, roi, context, keep, band, gains, weights, pad, tri
         useful = slice(keep[0]-context[0], keep[1]-context[0])
         rows = slice(trim, roi[3]-trim)
         cols = slice(trim, roi[2]-trim)
-        for i, alpha in enumerate(gains):
-            name = f"gain_{i:02d}.avi"
-            timings = {}
-            video = amplify(stack, fps, band, alpha, weights=weights, pad=pad,
-                            progress=monitor.record, timings=timings)
+        results = amplify_many(stack, fps, band, gains, weights=weights, pad=pad,
+                               progress=monitor.record)
+        for alpha, video, timings in results:
+            name = f"gain_{len(runs):02d}.avi"
             monitor.record("amplified", True)
             encoded = export(output/name, video[useful, rows, cols], fps, progress=monitor.record)
             runs.append(dict(file=name, alpha=alpha, ideal_total=1+alpha,

@@ -8,8 +8,14 @@ linear por pirâmide Laplaciana e FFT temporal. Os [CP04 e CP05](docs/cp04_05.md
 ampliam a validação para 70 combinações sintéticas e comparam a sensibilidade da
 régua às guardas temporais. O controle converge com mais contexto. No alvo, a
 intervenção seguinte limita o contexto disponível e G6 continua bloqueado.
-Veja a [tabela de ganhos](docs/evidencias/fortaleza_04_05/gains.csv) e o
-[estado dos portões](STATUS.md).
+Os [CP06 e CP07](docs/cp06_07.md) registram os dois experimentos reais,
+o comparativo de desempenho e os comandos de reprodução. A EVM reutiliza
+os detalhes filtrados entre ganhos. O suporte do ventilador é rastreável,
+mas a coincidência com a modulação das pás impede atribuição mecânica.
+Veja os gráficos [sintético](docs/evidencias/fortaleza_06_07/synthetic.png)
+e [experimental](docs/evidencias/fortaleza_06_07/field.png), a
+[tabela consolidada](docs/evidencias/fortaleza_06_07/comparison.csv)
+e o [estado dos portões](STATUS.md).
 
 ## Executar no Windows com PowerShell
 
