@@ -286,11 +286,16 @@ def run_video(source, output, roi, context, keep, band, gains, weights, pad, tri
             name = f"gain_{len(runs):02d}.avi"
             monitor.record("amplified", True)
             encoded = export(output/name, video[useful, rows, cols], fps, progress=monitor.record)
-            runs.append(dict(file=name, alpha=alpha, ideal_total=1+alpha,
-                             alpha_levels=[alpha*w for w in weights], **encoded, **timings))
+            levels = [alpha*w for w in weights]
+            runs.append(dict(file=name, alpha=alpha, alpha_levels=levels,
+                             amplification_enabled=any(levels), ideal_nominal_total=1+alpha,
+                             ideal_plateau_levels=[1+level for level in levels], residual_gain=1,
+                             measured_gain=None, **encoded, **timings))
             del video
         monitor.record("end", True)
-    write_json(output/"evm.json", dict(roi=roi, frames_context=context, frames_kept=keep,
+    write_json(output/"evm.json", dict(mode="exploratory", quantitative_validation="not_performed",
+                                      frequency_unit="file_hz", alpha_role="configured_additional_gain",
+                                      roi=roi, frames_context=context, frames_kept=keep,
                                       trim=trim, halo_bound=spatial_halo(len(weights)), file_fps=fps,
                                       maximum_timestamp_error_s=jitter, band=vars(band),
                                       reflection_frames=pad, weights=weights, read_s=read_s, runs=runs))

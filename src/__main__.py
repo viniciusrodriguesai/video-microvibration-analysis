@@ -54,7 +54,7 @@ def main() -> int:
     pair.add_argument("seal", help="SHA-256 de CP01.json conferido na aprovação")
     pair.add_argument("output", type=Path)
 
-    evm = commands.add_parser("evm", help="amplifica movimento em um recorte de luminância")
+    evm = commands.add_parser("evm", help="amplificação exploratória sem validação quantitativa")
     evm.add_argument("source", type=Path)
     evm.add_argument("output", type=Path)
     evm.add_argument("--roi", nargs=4, type=int, required=True, metavar=("X", "Y", "W", "H"))

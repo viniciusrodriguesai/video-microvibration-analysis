@@ -6,7 +6,8 @@ import numpy as np
 import pytest
 
 
-def test_cli_exports_requested_roi_and_useful_frames(tmp_path, monkeypatch):
+@pytest.mark.parametrize("weights", [(0, 1), (0, 0), (.25, .5)])
+def test_cli_exports_requested_roi_and_useful_frames(tmp_path, monkeypatch, weights):
     from src import acquisition, evm
     from src.__main__ import main
 
@@ -28,7 +29,8 @@ def test_cli_exports_requested_roi_and_useful_frames(tmp_path, monkeypatch):
     output = tmp_path/"output"
     command = ["src", "evm", str(source), str(output),
                "--roi", "4", "6", "19", "15", "--frames", "2", "248", "--keep", "10", "200",
-               "--band", "4", "6", "--transition", "1", "--weights", "0", "1", "--alpha", "0", "1"]
+               "--band", "4", "6", "--transition", "1", "--weights", *map(str, weights),
+               "--alpha", "0", "1"]
     monkeypatch.setattr(sys, "argv", command)
     assert main() == 0
     report = json.loads((output/"evm.json").read_text(encoding="utf8"))
@@ -37,6 +39,24 @@ def test_cli_exports_requested_roi_and_useful_frames(tmp_path, monkeypatch):
     assert len(report["runs"]) == 2
     baseline = report["runs"][0]
     assert baseline["alpha"] == 0 and baseline["frames"] == 190
+    assert report["mode"] == "exploratory"
+    assert report["alpha_role"] == "configured_additional_gain"
+    assert report["quantitative_validation"] == "not_performed"
+    assert report["frequency_unit"] == "file_hz"
+    assert report["weights"] == list(weights)
+    assert report["trim"] == 0 and report["halo_bound"] == 12
+    assert not baseline["amplification_enabled"]
+    for run in report["runs"]:
+        assert run["measured_gain"] is None
+        assert run["ideal_nominal_total"] == 1+run["alpha"]
+        assert run["ideal_plateau_levels"] == [1+run["alpha"]*w for w in weights]
+        assert run["residual_gain"] == 1
+    active = report["runs"][1]
+    assert active["alpha"] == 1 and active["alpha_levels"] == list(weights)
+    assert active["amplification_enabled"] == any(weights)
+    if not any(weights):
+        assert active["ideal_plateau_levels"] == [1, 1]
+        assert (output/active["file"]).read_bytes() == (output/baseline["file"]).read_bytes()
     capture = cv2.VideoCapture(str(output/baseline["file"]))
     try:
         ok, frame = capture.read()
