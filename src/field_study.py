@@ -12,7 +12,7 @@ from .experiment import _inputs, _save_rows
 from .measurement import locate
 from .qualification import window
 from .ruler_study import BOXES, FPS, _correction, _track, screen, sensitivity
-from .spectral import band_rms, dominant, spectrum
+from .spectral import band_rms, dominant, matches_file_band, spectrum
 from .survey import patches
 from .video import write_json
 
@@ -96,7 +96,7 @@ def geometry(frame, source):
 
 
 def describe(trace, fps):
-    result = dict(k=None, cycles_frame=None, rms=None, peak_band_rms=None)
+    result = dict(k=None, cycles_frame=None, rms=None, peak_band_rms=None, frequency_unit="file_hz")
     if fps is None or not np.isfinite(trace).all():
         return result
     spec = spectrum(trace, fps)
@@ -142,27 +142,46 @@ def fan(folder, info, plan, pts, monitor):
         monitor.record(key, True)
 
 
+def _fan_band(records, clip, channel, size, k, fps):
+    row, spec = records.get((clip, channel, size), ({}, None))
+    unit = "gray" if channel in "LPW" else "px"
+    if (row.get("unit") != unit or row.get("frequency_unit") != "file_hz"
+            or row.get("n") != size or row.get("fps") != fps
+            or not matches_file_band(spec, size, fps, k)):
+        return None
+    return band_rms(spec, k)
+
+
 def contrast(records):
-    """Use exactly the same bins for reference, light, blades and control."""
-    for (clip, key, size), (row, spec) in records.items():
-        if clip == FANS[0] or key not in "AS" or row["k"] is None:
+    """Report the raw contrast only. Geometry and a transferable floor are unverified."""
+    for (clip, key, size), (row, _) in records.items():
+        if clip == FANS[0] or key not in ("A", "S") or row.get("k") is None:
             continue
         k = row["k"]
 
-        def at(channel, ident=clip):
-            s = records[ident, channel, size][1]
-            return band_rms(s, k) if s is not None else None
+        def peak_cycles(n):
+            other = records.get((clip, key, n), ({}, None))[0]
+            index = other.get("k")
+            if (_fan_band(records, clip, key, n, index, row.get("fps")) is not None
+                    and other.get("cycles_frame") == index/n):
+                return index/n
+            return None
 
-        bg, ctl = at("F"), at(key, FANS[0])
-        target = band_rms(spec, k)
-        tail = records[clip, key, 240][0]["cycles_frame"]
-        main = records[clip, key, 480][0]["cycles_frame"]
-        yield dict(clip=clip, channel=key, n=size, k=k, cycles_frame=k/size,
+        tail, main = peak_cycles(240), peak_cycles(480)
+        cycles = {240: tail, 480: main}.get(size)
+
+        def at(channel, ident=clip):
+            if cycles is None:
+                return None
+            return _fan_band(records, ident, channel, size, k, row["fps"])
+
+        bg, ctl, target = at("F"), at(key, FANS[0]), at(key)
+        yield dict(clip=clip, channel=key, n=size, k=k, cycles_frame=cycles,
                    target_px=target, background_px=bg, control_px=ctl,
                    light_gray=at("L"), blades_gray=at("P"), wall_gray=at("W"),
-                   above_3x=bg is not None and ctl is not None and target > 3*max(bg, ctl),
+                   above_3x=None not in (target, bg, ctl) and target > 3*max(bg, ctl),
                    stable=tail is not None and main is not None and abs(tail-main) <= 1/240+1e-12,
-                   G6=False)
+                   comparison_unit="cycles_per_frame", diagnostic_only=True, detection=False, G6=False)
 
 
 def run(output, reference, cp01, seal, study):

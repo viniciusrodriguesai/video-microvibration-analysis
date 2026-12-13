@@ -17,6 +17,7 @@ class Spectrum:
     coherent_gain: float
     rms: float
     ptp: float
+    n: int
 
 
 @dataclass(frozen=True)
@@ -48,7 +49,17 @@ def spectrum(samples, fs: float, *, linear: bool = False) -> Spectrum:
     if n % 2 == 0:
         c[-1] = 1
     return Spectrum(rfftfreq(n, 1/fs), c*mag/w.sum(), c*mag**2/(fs*(w @ w)),
-                    fs, fs/n, float(w.mean()), float(np.sqrt(x @ x/n)), float(np.ptp(x)))
+                    fs, fs/n, float(w.mean()), float(np.sqrt(x @ x/n)), float(np.ptp(x)), n)
+
+
+def matches_file_band(s, n, fs, k, upper=30):
+    """Verify the actual one-sided grid and all five bins under C1/C3."""
+    return (s is not None and s.n == n and s.fs == fs and np.isfinite(fs) and fs > 0
+            and s.df == fs/n
+            and isinstance(k, (int, np.integer)) and 5 <= k < len(s.freq)-2
+            and np.array_equal(s.freq, rfftfreq(n, 1/fs)) and s.freq[k+2] <= upper
+            and s.psd.shape == s.freq.shape and np.isfinite(s.psd[k-2:k+3]).all()
+            and (s.psd[k-2:k+3] >= 0).all())
 
 
 def band_rms(s: Spectrum, k: int) -> float:
