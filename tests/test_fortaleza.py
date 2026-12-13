@@ -2,6 +2,57 @@ import numpy as np
 import pytest
 
 
+@pytest.fixture
+def published_grid():
+    from src.consolidation import OLD, read
+
+    rows = read(OLD/"gains.csv")
+    for row in rows:
+        row["linear"] = row["linear"] == "True"
+        for key in ("alpha", "peak", "frequency", "wavelength", "gain", "frequency_hz",
+                    "max_change", "clipping"):
+            row[key] = float(row[key]) if row[key] else None
+    return rows
+
+
+def test_exact_synthetic_grid(published_grid):
+    from collections import Counter
+    from src.evm_validation import grid_failures
+
+    assert not grid_failures(published_grid)
+    assert Counter(r["status"] for r in published_grid) == {"pass": 58, "control": 10, "limit": 2}
+    for row in published_grid:
+        original = row["status"]
+        row["status"] = "limit" if original != "limit" else "pass"
+        assert grid_failures(published_grid), (row["name"], row["alpha"])
+        row["status"] = original
+
+
+def test_grid_rejects_missing_duplicate_unknown_and_swapped_controls(published_grid):
+    from src.evm_validation import grid_failures
+
+    rows = published_grid
+    assert grid_failures(rows[:-1])
+    assert grid_failures(rows + [rows[0]])
+    assert grid_failures(rows[:-1] + [rows[-2]])
+    assert grid_failures(rows[:-1] + [dict(rows[-1], name="extra")])
+    rows[0]["status"], rows[-1]["status"] = "control", "pass"
+    assert grid_failures(rows)
+
+
+@pytest.mark.parametrize("alpha,change", [
+    (5, dict(clipping=.001)), (10, dict(clipping=0)), (10, dict(clipping=1)),
+    (5, dict(gain=None)), (5, dict(gain=1)), (10, dict(frequency_hz=12)),
+    (10, dict(peak=2)), (5, dict(linear=True)), (10, dict(status="fail")),
+])
+def test_expected_limit_cannot_mask_another_failure(published_grid, alpha, change):
+    from src.evm_validation import grid_failures
+
+    row = next(r for r in published_grid if r["name"] == "large" and r["alpha"] == alpha)
+    row.update(change)
+    assert grid_failures(published_grid)
+
+
 def test_known_translation_and_frequency_are_recovered_independently():
     from src.evm_validation import Case, render, measure
 

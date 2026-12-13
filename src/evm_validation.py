@@ -1,5 +1,6 @@
 """CP04. Known translations, temporal transfer and negative controls."""
 import argparse
+from collections import Counter
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -39,6 +40,41 @@ CASES = (
     Case("large", peak=1), Case("still", peak=0),
     Case("static_noise", peak=0, noise=2/255, seed=19),
 )
+
+# Freeze the CP04 oracle independently of the cases and gains being iterated.
+MOTION = ("nominal", "lower", "upper", "off_bin", "transition", "stop", "small",
+          "fine", "near_limit", "noisy", "damped", "large")
+CONTROLS = ("still", "static_noise")
+EXPECTED = {(name, alpha): "control" if name in CONTROLS else "pass"
+            for name in MOTION + CONTROLS for alpha in (0, 1, 2, 5, 10)}
+EXPECTED["large", 5] = EXPECTED["large", 10] = "limit"
+
+
+def _expected_limit(row):
+    """Check the two recorded nonlinear signatures, never certify their gain."""
+    alpha = row["alpha"]
+    # Frozen CP04 regression count for the retained 480 x 9 x 128 samples.
+    clipping_fraction = 108360 / (480*9*128) if alpha == 10 else 0
+    return (row["peak"] == 1 and row["wavelength"] == 32 and row["frequency"] == 20
+            and row["clipping"] == clipping_fraction
+            and row["frequency_hz"] is not None and abs(row["frequency_hz"]-20) <= .25
+            and row["gain"] is not None and 1 < row["gain"] < (1-.15)*(1+alpha))
+
+
+def grid_failures(rows):
+    """Require a bijection with the expected outcomes, including negative cases."""
+    counts = Counter((r["name"], r["alpha"]) for r in rows)
+    failures = [dict(name=name, alpha=alpha, count=counts[name, alpha], expected_count=1)
+                for name, alpha in EXPECTED if counts[name, alpha] != 1]
+    for row in rows:
+        expected = EXPECTED.get((row["name"], row["alpha"]))
+        if (expected is None or row["status"] != expected
+                or row["linear"] != (expected != "limit")
+                or (row["alpha"] == 0 and row["max_change"] != 0)
+                or (expected == "limit" and not _expected_limit(row))
+                or (expected != "limit" and row["clipping"] != 0)):
+            failures.append(dict(row, expected_status=expected))
+    return failures
 
 
 def render(case):
@@ -116,11 +152,11 @@ def validate(output):
                 monitor.record(case.name, True)
             del video
         monitor.record("end", True)
-    _save_rows(output/"gains.csv", rows)
-    failures = [r for r in rows if r["status"] == "fail" or
-                ((r["status"] == "limit") != (r["name"] == "large" and r["alpha"] in (5, 10))) or
-                (r["alpha"] == 0 and r["max_change"] != 0)]
-    write_json(output/"validation.json", dict(rows=len(rows), failures=failures, fps=FPS,
+    if rows:
+        _save_rows(output/"gains.csv", rows)
+    failures = grid_failures(rows)
+    write_json(output/"validation.json", dict(rows=len(rows), counts=Counter(r["status"] for r in rows),
+                                             failures=failures, fps=FPS, mode="synthetic_validation",
                                              band=asdict(BAND), weights=WEIGHTS, passed=not failures))
     return not failures
 

@@ -25,6 +25,28 @@ def tone(values):
     return abs(2*np.mean(values*np.exp(-2j*np.pi*5*t)))
 
 
+@pytest.mark.parametrize("remaining", [0, 1])
+def test_zero_correction_through_filtered_pyramid(remaining):
+    from src.evm import _filtered_details, _synthesize, configuration
+    from src.temporal import Band
+
+    video, _ = grating()
+    original = video.copy()
+    band = Band(4, 6, .5)
+    sizes = configuration(video.shape, 120, band, 0, (0, .5, 1), 0, 128)
+    active = {1: .5, 2: 1.}
+    stages = set()
+    details = _filtered_details(video, sizes, active, 120, band, 0, 128, stages.add, {})
+    for level in active:
+        trace = details[level][:, 0, 1]
+        assert tone(trace) > 1e-5
+        assert abs(trace.mean()) < 1e-5
+    result = _synthesize(video, sizes, active, details, 0, remaining, stages.add)
+    assert {"pyramid", "fft", "reconstruction"} <= stages
+    np.testing.assert_array_equal(video, original)
+    assert np.max(np.abs(result-original)) <= 1e-5
+
+
 @pytest.mark.parametrize("alpha", [0, 1, 2, 5, 10])
 def test_uniform_linear_gain_on_known_translation(alpha):
     from src.evm import amplify, clipping
