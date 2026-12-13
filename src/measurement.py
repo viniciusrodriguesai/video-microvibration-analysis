@@ -49,6 +49,8 @@ def locate(frame, normal, polarity, origin=(0, 0)) -> Edge:
     origin = np.asarray(origin, dtype=float)
     if polarity not in (-1, 1) or origin.shape != (2,) or not np.isfinite(origin).all():
         raise ValueError("Origem ou polaridade inválida")
+    if np.ma.is_masked(frame):
+        return Edge(None, "mascara")
     raw = np.asarray(frame)
     if raw.ndim != 2 or min(raw.shape) < 6 or raw.dtype.kind not in "iuf":
         raise ValueError("Esperada ROI 2D numérica com pelo menos 6×6")
@@ -68,19 +70,20 @@ def locate(frame, normal, polarity, origin=(0, 0)) -> Edge:
     left, mid, right = [int(np.argmax(q >= level)) for level in (.1, .5, .9)]
     margin = min(mid, len(q)-mid)
     third = samples.shape[1]//3
-    halves = [samples[:, :third], samples[:, -third:]]
-    crossings = [polarity*a.mean(axis=1) >= low+contrast/2 for a in halves]
-    skew = abs(int(crossings[0].argmax())-int(crossings[1].argmax()))
+    strips = (samples[:, :third], samples[:, third:-third], samples[:, -third:])
+    crossings = [polarity*a.mean(axis=1) >= low+contrast/2 for a in strips]
+    skew = int(np.ptp([c.argmax() for c in crossings]))
     quality = (contrast, noise, margin, right-left, skew)
     if margin < 3:
         return Edge(None, "margem", *quality)
     if skew >= 3 or any(c.all() or not c.any() for c in crossings):
         return Edge(None, "orientacao", *quality)
     # Compare a reversal with the preceding rise, not with the net step.
-    highest = np.maximum.accumulate(p)
-    rise = highest-low
-    if np.any((rise >= .5*contrast) & (highest-p >= .5*rise)):
-        return Edge(None, "oposta", *quality)
+    for oriented in (p, -p[::-1]):
+        highest = np.maximum.accumulate(oriented)
+        rise = highest-oriented[:3].mean()
+        if np.any((rise >= .5*contrast) & (highest-oriented >= .5*rise)):
+            return Edge(None, "oposta", *quality)
     spans = np.lib.stride_tricks.sliding_window_view(q, 4)
     if np.any((spans.min(1) >= .25) & (spans.max(1) <= .75) & (np.ptp(spans, axis=1) <= .05)):
         return Edge(None, "concorrente", *quality)
@@ -100,6 +103,8 @@ def compensate(target, reference, normal, ref_normal, *, translation_verified=Fa
         _unit(normal), _unit(ref_normal), rtol=0, atol=1e-8
     ):
         raise ValueError("Translação comum ou normais incompatíveis")
+    if np.ma.is_masked(target) or np.ma.is_masked(reference):
+        raise ValueError("Trajetória incompleta")
     a, b = np.asarray(target, float), np.asarray(reference, float)
     if a.ndim != 1 or not a.size or a.shape != b.shape or not np.isfinite([a, b]).all():
         raise ValueError("Trajetórias incompatíveis")

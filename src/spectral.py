@@ -30,6 +30,8 @@ class Peak:
 
 def spectrum(samples, fs: float, *, linear: bool = False) -> Spectrum:
     """Remove mean or fitted line. Caller must verify cadence and continuity."""
+    if np.ma.is_masked(samples):
+        raise ValueError("Amostras ausentes")
     raw = np.asarray(samples)
     if (raw.ndim != 1 or raw.size < 8 or raw.dtype.kind not in "iuf"
             or not np.isfinite(raw).all() or not np.isfinite(fs) or fs <= 0):

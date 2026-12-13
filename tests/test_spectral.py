@@ -75,3 +75,10 @@ def test_linear_trend_and_damping():
 def test_invalid_data(x, fs):
     with pytest.raises(ValueError):
         spectrum(x, fs)
+
+
+def test_masked_gap():
+    x = np.ma.array(np.sin(np.arange(120)))
+    x[24] = np.ma.masked
+    with pytest.raises(ValueError):
+        spectrum(x, 120)

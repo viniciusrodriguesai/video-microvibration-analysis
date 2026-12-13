@@ -26,7 +26,7 @@ Para reduzir viés das rampas visíveis nos perfis de CP01, normalizar pelos tr�
 extremos de cada lado, limitar a [0,1] e fixar patamares nos extremos. Não ajustar um
 modelo de desfoque. Exigir contraste ≥20 e ≥5 desvios dos patamares, margem de três
 amostras pelo cruzamento, inclinação residual <3 px entre terços, sem reversão ≥50%
-do contraste e sem patamar intermediário separando dois degraus relevantes
+da subida principal em qualquer sentido e sem patamar intermediário separando dois degraus relevantes
 (≥25% em cada lado e variação ≤5% em três passos). Abaixo desses limites, transições
 mescladas ainda podem escapar. Guardar motivo, contraste, ruído, margem e largura.
 Centrar a posição em cada janela. Corrigir por diferença somente com normais iguais

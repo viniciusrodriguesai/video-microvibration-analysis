@@ -63,6 +63,28 @@ def test_bad_frames_and_geometry():
             locate(step(), normal, 1)
 
 
+@pytest.mark.parametrize("amount,ok", [(49, True), (50, False)])
+def test_reversal_before_main_transition(amount, ok):
+    frame = amount-step(6, amount)+step(14, 100)
+    assert locate(frame, (0, 1), 1).valid is ok
+
+
+@pytest.mark.parametrize("delta,ok", [(2, True), (3, False)])
+def test_middle_third_deformation(delta, ok):
+    f = step()
+    f[:, 6:12] = step(8+delta)[:, 6:12]
+    assert locate(f, (0, 1), 1).valid is ok
+
+
+def test_active_masks():
+    frame = np.ma.array(step())
+    frame[7, 1] = np.ma.masked
+    assert not locate(frame, (0, 1), 1).valid
+    x = np.ma.array([1., 2., 3.], mask=[0, 1, 0])
+    with pytest.raises(ValueError):
+        compensate(x, x, (0, 1), (0, 1), translation_verified=True)
+
+
 def test_common_motion_requires_verified_geometry_and_equal_directions():
     x = np.sin(np.arange(120))
     y = np.cos(np.arange(120))
