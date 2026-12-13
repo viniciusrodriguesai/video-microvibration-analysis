@@ -54,6 +54,19 @@ def main() -> int:
     pair.add_argument("seal", help="SHA-256 de CP01.json conferido na aprovação")
     pair.add_argument("output", type=Path)
 
+    evm = commands.add_parser("evm", help="amplifica movimento em um recorte de luminância")
+    evm.add_argument("source", type=Path)
+    evm.add_argument("output", type=Path)
+    evm.add_argument("--roi", nargs=4, type=int, required=True, metavar=("X", "Y", "W", "H"))
+    evm.add_argument("--frames", nargs=2, type=int, required=True, metavar=("START", "STOP"))
+    evm.add_argument("--keep", nargs=2, type=int, metavar=("START", "STOP"))
+    evm.add_argument("--band", nargs=2, type=float, required=True, metavar=("LOW", "HIGH"))
+    evm.add_argument("--transition", type=float, required=True)
+    evm.add_argument("--alpha", nargs="+", type=float, required=True)
+    evm.add_argument("--weights", nargs="+", type=float)
+    evm.add_argument("--pad", type=int, default=0)
+    evm.add_argument("--trim", type=int, default=0)
+
     args = parser.parse_args()
     try:
         if args.command == "generate":
@@ -85,12 +98,17 @@ def main() -> int:
         elif args.command == "measure":
             from .experiment import run_pair
             run_pair(args.reference, args.cp01, args.seal, args.output)
+        elif args.command == "evm":
+            from .evm import DEFAULT_WEIGHTS, Band, run_video
+            run_video(args.source, args.output, args.roi, args.frames, args.keep or args.frames,
+                      Band(*args.band, args.transition), args.alpha, args.weights or DEFAULT_WEIGHTS,
+                      args.pad, args.trim)
         else:
             from .validation import validate_pair
             report = validate_pair(args.source, args.output)
             print(json.dumps(report, indent=2))
             return 0 if report["aprovado"] else 1
-    except (OSError, ValueError, cv2.error) as error:
+    except (OSError, ValueError, MemoryError, cv2.error) as error:
         parser.exit(2, f"Erro: {error}\n")
     return 0
 
