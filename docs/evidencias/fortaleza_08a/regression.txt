@@ -1,0 +1,10 @@
+Revision 12ce877b3215d3a68a831eb74e72edd23a96d852
+Started 2026-12-13T19:27:35.5977274-03:00
+OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONUTF8=1
+.venv/Scripts/python.exe -B -m pytest -p no:cacheprovider -o addopts= --rootdir=. -q tests
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 95%]
+...........                                                              [100%]
+227 passed in 26.34s
+Exit 0

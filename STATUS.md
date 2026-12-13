@@ -1,10 +1,24 @@
 # Status do projeto
 
-## 2026-12-13 · CP08 · Auditoria concluída, aguardando aprovação
+## 2026-12-13 · CP08A · Local review pending
+
+- [Audit reconciliation, scores and gate map](docs/cp08a.md) · [Evidence index](docs/evidencias/README.md).
+  CP08A is local. Publication requires separate approval. Neither 08B nor 08C has started.
+- [227 tests passed](docs/evidencias/fortaleza_08a/regression.txt) at `12ce877`.
+  Proposed diagnostic score 78.25/100, up 0.50 for test coverage. No new field claim.
+- G0 and file G1 retain reservations. Physical G1 and G6 remain blocked.
+  G2, G4 and expanded G5 hold within the tested domain. G3 remains exploratory
+  and quantitatively inconclusive. G7 and G8 are pending.
+
+## 2026-12-13 · CP08 · Approved within its scientific and technical scope
+
+- The student approved CP08 at 77.75/100. GitHub main advanced from `c0562f6`
+  to `74d8964` by fast-forward, including only `add1b3e`, `4ea6499` and `74d8964`.
+  The remote SHA matched the approved local tip. No original media or private cache was added.
 
 - [Parecer científico e técnico](docs/cp08.md) e [pacote para relatório e apresentação](docs/evidencias/fortaleza_08/README.md).
   Diagnóstico interno de 77,75/100. Revisões simuladas com IA.
-- Base publicada `c0562f6`. CP06 e CP07 aprovados nos respectivos escopos.
+- Base anterior à publicação do CP08 em `c0562f6`. CP06 e CP07 aprovados nos respectivos escopos.
   O protocolo 07A permanece como trabalho futuro. Sem novas gravações.
 - Correções de clipping e linearidade em `add1b3e`, conferência de evidências
   em `4ea6499`. [191 testes aprovados](docs/evidencias/fortaleza_08/regression.txt),
@@ -13,8 +27,7 @@
 - G0 e G1 de arquivo com ressalvas. G1 físico bloqueado. G2, G4 e G5 ampliado
   aprovados no domínio ensaiado. G3 exploratório, quantitativamente inconclusivo.
   G6 bloqueado nos dois experimentos. G7 e G8 pendentes.
-- Commits do CP08 somente locais. Push sujeito à aprovação do aluno.
-  Relatório, slides, vídeo individual e entregas pendentes. Prompt 09 não iniciado.
+- Relatório, slides, vídeo individual e entregas pendentes. Prompt 09 não iniciado.
 
 ## 2026-12-13 · CP07 · Otimização computacional aprovada no domínio ensaiado
 

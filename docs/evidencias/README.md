@@ -1,5 +1,7 @@
 # Evidências do Projeto Fortaleza
 
+- [CP08A · Audit reconciliation and checkpoint map](../cp08a.md) · [Regression](fortaleza_08a/regression.txt)
+
 - [CP08 · Pacote científico e roteiros](fortaleza_08/README.md)
 - [CP08 · Resultados e matriz de evidências dos CP01–07](fortaleza_08/resultados.md)
 
@@ -9,5 +11,11 @@ A selecao publica inclui resultados numericos de integridade, cadencia, ROIs e i
 - [Qualificacao de CP01](fortaleza_01/qualificacao.md)
 - [Regressao registrada](fortaleza_01/logs/24_regressao_final.txt)
 - [Validacao sintetica](fortaleza_01/t00_final/validation/validacao.json)
+- [CP02 · Measurement contracts](../contratos_cp02.md) · [Assessment](../cp02.md) · Sealed trajectories remain private.
 - [CP03 · Resultados numéricos publicáveis](fortaleza_03/results.json)
 - [CP03 · Regressão completa](fortaleza_03/regression.txt)
+- CP04 · [70 synthetic outcomes](fortaleza_04_05/gains.csv) · [Validation](fortaleza_04_05/validation.json)
+- CP05 · [Ruler guards](fortaleza_04_05/guards.csv) · [Rejected stress test](fortaleza_04_05/stress.csv) · [Regression](fortaleza_04_05/regression.txt)
+- CP06 · [Boundary checks](fortaleza_06_07/boundaries.csv) · [Fan channels](fortaleza_06_07/fan.csv) · [Diagnostic contrasts](fortaleza_06_07/contrast.csv)
+- CP07 · [Gain comparison](fortaleza_06_07/comparison.csv) · [Benchmark](fortaleza_06_07/benchmark.csv) · [Regression](fortaleza_06_07/regression.txt)
+- [CP08 · Regression](fortaleza_08/regression.txt)
