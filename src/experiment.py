@@ -48,7 +48,7 @@ def analyze(values, timing):
     return summary, s
 
 
-def _inputs(ref, cp, seal):
+def _inputs(ref, cp, seal, clips=("R7274", "R7273")):
     index = read_sealed(cp/"CP01.json", seal)["files"]
 
     def verified(name):
@@ -62,7 +62,7 @@ def _inputs(ref, cp, seal):
         raise ValueError("Manifesto divergente")
     with manifest.open(encoding="utf-8-sig", newline="") as f:
         rows = {r["id"]: r for r in csv.DictReader(f)}
-    for ident in ("R7274", "R7273"):
+    for ident in clips:
         row, select = rows[ident], plan[ident]
         if select["sha256"].lower() != row["sha256"].lower():
             raise ValueError("Vídeo trocado")

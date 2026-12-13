@@ -43,10 +43,12 @@ def spatial_response():
     return response
 
 
-def screen(a, f, light, guard):
-    if not (len(a) == len(f) == len(light) and 0 < 2*guard < len(a)):
+def screen(a, f, light, guard, right=None):
+    right = guard if right is None else right
+    if not (len(a) == len(f) == len(light) and min(guard, right) > 0
+            and guard+right < len(a)):
         raise ValueError("Contexto inválido")
-    shift = np.abs(light-np.median(light[guard:-guard]))
+    shift = np.abs(light-np.median(light[guard:-right]))
     result = dict(invalid_target=int(np.sum(~np.isfinite(a))),
                   invalid_background=int(np.sum(~np.isfinite(f))),
                   light_alerts=int(np.sum((shift > 10) | ~np.isfinite(shift))))
@@ -99,11 +101,12 @@ def _context(folder, info, plan, pts, start, stop, monitor):
     return rows
 
 
-def _correction(raw, start, stop, guard, pad, fps, monitor):
-    frames = raw[start-guard:stop+guard].astype(np.float32)
+def _correction(raw, start, stop, guard, pad, fps, monitor, right=None):
+    right = guard if right is None else right
+    frames = raw[start-guard:stop+right].astype(np.float32)
     frames /= 255
     out = amplify(frames, fps, BAND, 1, weights=WEIGHTS, pad=pad, progress=monitor.record)
-    core = (slice(guard, -guard), slice(HALO, -HALO), slice(HALO, -HALO))
+    core = (slice(guard, -right), slice(HALO, -HALO), slice(HALO, -HALO))
     return out[core]-frames[core]
 
 

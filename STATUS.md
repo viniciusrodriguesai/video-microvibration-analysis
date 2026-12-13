@@ -1,6 +1,12 @@
 # Status do projeto
 
-## 2026-12-13 · CP04 e CP05 · Aguardando aprovação
+## 2026-12-13 · CP06 · Investigação experimental concluída
+
+- [Resultados](docs/cp06_07.md) com 16 testes específicos aprovados. G6 bloqueado
+  para a régua (cauda de 1,19% no melhor contraste novo) e para o ventilador
+  (suporte rastreável, coincidência com as pás e controle da carcaça inválido).
+
+## 2026-12-13 · CP04 aprovado e CP05 aceito como diagnóstico
 
 - [G5 ampliado](docs/cp04_05.md) aprovado no domínio ensaiado. Foram 58 resultados
   de movimento dentro da tolerância, dez controles e dois limites de linearidade.
@@ -9,7 +15,8 @@
   Permanecem os vetos físicos e de compensação do CP02.
 - Regressão completa com 174 testes aprovados. Comparação sintética lado a lado
   e registros locais em `outputs/fortaleza_04_05/`.
-  Diagnóstico de prontidão de 74,50/100. Publicação dos CP04 e CP05 pendente.
+  Diagnóstico de prontidão de 74,50/100. Publicados em `d9bf17e` sob as tags
+  `v0.5-g5-expanded` e `v0.5-ruler-diagnostic`, mantendo G6 bloqueado.
 
 ## 2026-12-13 · CP03 · Aprovado no domínio sintético inicial
 
