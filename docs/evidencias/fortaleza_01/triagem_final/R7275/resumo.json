@@ -1,0 +1,475 @@
+{
+  "id": "R7275",
+  "sha256": "1ceb0edae37c5b5b571809f76fa371f45dadc6508551c59a314b88a30dfaeb79",
+  "main": "tardia",
+  "timing": {
+    "n": 3710,
+    "variable": true,
+    "hist_ticks": {
+      "10": 3700,
+      "11": 6,
+      "9": 3
+    },
+    "median_ticks": 10.0,
+    "mean_ms": 4.167003684730836,
+    "sd_ms": 0.02052215873232452,
+    "percentiles_ms": [
+      3.75,
+      4.166666666666667,
+      4.166666666666667,
+      4.166666666666667,
+      4.583333333333334
+    ],
+    "alerts": {},
+    "upper_file_hz": 30,
+    "eligible": true,
+    "fps": 239.98058932952307,
+    "span_s": 15.455416666666666,
+    "grid_s": 15.4595836703514,
+    "max_ms": 0.4170036847308349,
+    "rms_ms": 0.15503830088776296,
+    "worst": 3708,
+    "phase_rad": 0.0786033427482159,
+    "phase_ceiling_hz": 38.166315771196544,
+    "start": 0,
+    "stop": 3710,
+    "first_tick": 0,
+    "last_tick": 37093
+  },
+  "windows": {
+    "inicial": {
+      "n": 480,
+      "variable": true,
+      "hist_ticks": {
+        "10": 478,
+        "11": 1
+      },
+      "median_ticks": 10.0,
+      "mean_ms": 4.167536534446764,
+      "sd_ms": 0.019018102913252826,
+      "percentiles_ms": [
+        4.166666666666667,
+        4.166666666666667,
+        4.166666666666667,
+        4.166666666666667,
+        4.583333333333334
+      ],
+      "alerts": {},
+      "upper_file_hz": 30,
+      "eligible": true,
+      "fps": 239.94990607388854,
+      "span_s": 1.99625,
+      "grid_s": 2.0004175365344468,
+      "max_ms": 0.25400139178844816,
+      "rms_ms": 0.12867962798273347,
+      "worst": 187,
+      "phase_rad": 0.04787813438665029,
+      "phase_ceiling_hz": 62.65908307480922,
+      "start": 348,
+      "stop": 828,
+      "first_tick": 3480,
+      "last_tick": 8271,
+      "id": "R7275-348-828",
+      "purpose": "primeira soltura",
+      "start_s": 1.45,
+      "candidate": false
+    },
+    "tardia": {
+      "n": 396,
+      "variable": false,
+      "hist_ticks": {
+        "10": 395
+      },
+      "median_ticks": 10.0,
+      "mean_ms": 4.166666666666667,
+      "sd_ms": 0.0,
+      "percentiles_ms": [
+        4.166666666666667,
+        4.166666666666667,
+        4.166666666666667,
+        4.166666666666667,
+        4.166666666666667
+      ],
+      "alerts": {},
+      "upper_file_hz": 30,
+      "eligible": true,
+      "fps": 240.0,
+      "span_s": 1.6458333333333333,
+      "grid_s": 1.65,
+      "max_ms": 0.0,
+      "rms_ms": 0.0,
+      "worst": 0,
+      "phase_rad": 0.0,
+      "phase_ceiling_hz": null,
+      "start": 684,
+      "stop": 1080,
+      "first_tick": 6841,
+      "last_tick": 10791,
+      "id": "R7275-684-1080",
+      "purpose": "cauda curta antes de nova intervenção",
+      "start_s": 2.850416666666667,
+      "candidate": false
+    }
+  },
+  "rois": {
+    "A": {
+      "id": "R7275-A",
+      "source": "R7275",
+      "box": [
+        1328,
+        626,
+        64,
+        30
+      ],
+      "axis": "y",
+      "sign": -1,
+      "purpose": "face inferior junto à ponta",
+      "limitation": "gradiente interno e saída na flexão, projeção vertical",
+      "windows": {
+        "inicial": {
+          "mean_range": [
+            45.741145833333334,
+            175.8828125
+          ],
+          "spatial_sd_range": [
+            6.705323126865482,
+            68.21555807152781
+          ],
+          "failures": 120,
+          "causes": {
+            "contraste": 44,
+            "contraste|oposta|margem": 43,
+            "contraste|oposta": 17,
+            "contraste|margem": 11,
+            "contraste|oposta|margem|inclinacao": 3,
+            "oposta": 2
+          },
+          "min_margin": 0,
+          "min_contrast": -102.49479166666667,
+          "max_skew": 28,
+          "index_range": [
+            629.0,
+            652.0
+          ]
+        },
+        "tardia": {
+          "mean_range": [
+            86.95364583333334,
+            135.9265625
+          ],
+          "spatial_sd_range": [
+            59.48633804321151,
+            68.21555807152781
+          ],
+          "failures": 0,
+          "causes": {},
+          "min_margin": 7,
+          "min_contrast": 128.46875,
+          "max_skew": 2,
+          "index_range": [
+            633.0,
+            645.0
+          ]
+        }
+      },
+      "evidence": [
+        "R7275/rois.png",
+        "R7275/inspecao.png"
+      ],
+      "status": "candidata geométrica",
+      "validity": "R7275-684-1080",
+      "total": {
+        "mean_range": [
+          45.741145833333334,
+          175.8828125
+        ],
+        "spatial_sd_range": [
+          6.705323126865482,
+          69.77548665058804
+        ],
+        "failures": 305,
+        "causes": {
+          "oposta": 9,
+          "contraste|oposta": 24,
+          "contraste|oposta|margem": 193,
+          "contraste|oposta|margem|inclinacao": 12,
+          "contraste": 52,
+          "contraste|margem": 15
+        },
+        "min_margin": 0,
+        "min_contrast": -108.92708333333334,
+        "max_skew": 28,
+        "index_range": [
+          629.0,
+          652.0
+        ]
+      }
+    },
+    "F": {
+      "id": "R7275-F",
+      "source": "R7275",
+      "box": [
+        1640,
+        300,
+        38,
+        26
+      ],
+      "axis": "y",
+      "sign": -1,
+      "purpose": "topo da faixa escura ao fundo",
+      "limitation": "desfoque, oclusão pela mão e paralaxe, sem certificação de imobilidade",
+      "windows": {
+        "inicial": {
+          "mean_range": [
+            129.7327935222672,
+            152.55465587044534
+          ],
+          "spatial_sd_range": [
+            34.51476680061579,
+            44.77745015211264
+          ],
+          "failures": 0,
+          "causes": {},
+          "min_margin": 9,
+          "min_contrast": 83.10526315789474,
+          "max_skew": 2,
+          "index_range": [
+            313.0,
+            317.0
+          ]
+        },
+        "tardia": {
+          "mean_range": [
+            83.92105263157895,
+            133.1174089068826
+          ],
+          "spatial_sd_range": [
+            4.810280040846533,
+            39.86848868313049
+          ],
+          "failures": 99,
+          "causes": {
+            "contraste": 50,
+            "contraste|inclinacao": 17,
+            "contraste|oposta|inclinacao": 2,
+            "contraste|oposta|margem|inclinacao": 8,
+            "contraste|oposta|margem": 22
+          },
+          "min_margin": 0,
+          "min_contrast": -20.254385964912274,
+          "max_skew": 24,
+          "index_range": [
+            315.0,
+            315.0
+          ]
+        }
+      },
+      "evidence": [
+        "R7275/rois.png",
+        "R7275/inspecao.png"
+      ],
+      "status": "reprovada no trecho",
+      "validity": "R7275-684-1080",
+      "total": {
+        "mean_range": [
+          77.78238866396761,
+          152.55465587044534
+        ],
+        "spatial_sd_range": [
+          0.6511079400586626,
+          44.77745015211264
+        ],
+        "failures": 913,
+        "causes": {
+          "inclinacao": 4,
+          "contraste|inclinacao": 399,
+          "contraste": 205,
+          "contraste|oposta": 24,
+          "contraste|oposta|margem": 163,
+          "contraste|oposta|inclinacao": 56,
+          "contraste|oposta|margem|inclinacao": 61,
+          "contraste|margem": 1
+        },
+        "min_margin": 0,
+        "min_contrast": -22.58771929824563,
+        "max_skew": 25,
+        "index_range": [
+          304.0,
+          318.0
+        ]
+      }
+    },
+    "L": {
+      "id": "R7275-L",
+      "source": "R7275",
+      "box": [
+        1716,
+        378,
+        32,
+        32
+      ],
+      "axis": null,
+      "sign": null,
+      "purpose": "intensidade de fundo",
+      "limitation": "sombra e exposição, sem correção geométrica",
+      "windows": {
+        "inicial": {
+          "mean_range": [
+            105.4306640625,
+            193.931640625
+          ],
+          "spatial_sd_range": [
+            2.260191617623706,
+            31.06589518668342
+          ]
+        },
+        "tardia": {
+          "mean_range": [
+            69.767578125,
+            164.888671875
+          ],
+          "spatial_sd_range": [
+            0.629451160236089,
+            21.43505836573192
+          ]
+        }
+      },
+      "evidence": [
+        "R7275/rois.png",
+        "R7275/inspecao.png"
+      ],
+      "status": "somente intensidade",
+      "validity": "R7275-684-1080",
+      "total": {
+        "mean_range": [
+          62.939453125,
+          193.931640625
+        ],
+        "spatial_sd_range": [
+          0.629451160236089,
+          44.50673657764554
+        ]
+      }
+    },
+    "A0": {
+      "id": "R7275-A0",
+      "source": "R7275",
+      "box": [
+        1328,
+        620,
+        64,
+        36
+      ],
+      "axis": "y",
+      "sign": -1,
+      "purpose": "janela de 00A",
+      "limitation": "tentativa histórica, possível rampa interna",
+      "windows": {
+        "inicial": {
+          "mean_range": [
+            46.03949652777778,
+            170.45182291666666
+          ],
+          "spatial_sd_range": [
+            7.616399865795525,
+            68.23550225037631
+          ],
+          "failures": 129,
+          "causes": {
+            "contraste": 24,
+            "contraste|oposta|margem": 48,
+            "contraste|oposta": 12,
+            "contraste|margem": 8,
+            "oposta": 37
+          },
+          "min_margin": 0,
+          "min_contrast": -135.31770833333334,
+          "max_skew": 2,
+          "index_range": [
+            623.0,
+            652.0
+          ]
+        },
+        "tardia": {
+          "mean_range": [
+            104.29079861111111,
+            141.74739583333334
+          ],
+          "spatial_sd_range": [
+            59.89548544962378,
+            68.23550225037631
+          ],
+          "failures": 0,
+          "causes": {},
+          "min_margin": 11,
+          "min_contrast": 113.15625,
+          "max_skew": 2,
+          "index_range": [
+            634.0,
+            645.0
+          ]
+        }
+      },
+      "evidence": [
+        "R7275/rois.png",
+        "R7275/inspecao.png"
+      ],
+      "status": "candidata geométrica",
+      "validity": "R7275-684-1080",
+      "total": {
+        "mean_range": [
+          46.03949652777778,
+          170.65364583333334
+        ],
+        "spatial_sd_range": [
+          7.616399865795525,
+          69.55066180253861
+        ],
+        "failures": 401,
+        "causes": {
+          "oposta": 143,
+          "contraste|oposta": 19,
+          "contraste|oposta|margem": 204,
+          "contraste": 24,
+          "contraste|margem": 8,
+          "contraste|oposta|margem|inclinacao": 3
+        },
+        "min_margin": 0,
+        "min_contrast": -135.31770833333334,
+        "max_skew": 25,
+        "index_range": [
+          623.0,
+          652.0
+        ]
+      }
+    }
+  },
+  "inspected": [
+    0,
+    2,
+    3,
+    326,
+    335,
+    351,
+    371,
+    684,
+    685,
+    691,
+    882,
+    1079,
+    1144,
+    1855,
+    3684,
+    3685,
+    3709
+  ],
+  "mad_limits": [
+    0.5649918300653595,
+    3.0348039215686273
+  ],
+  "mad_extrema": [
+    3,
+    3685
+  ],
+  "mad_median": 0.9225490196078432
+}

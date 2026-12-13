@@ -1,0 +1,35 @@
+# 04 · Matriz de riscos
+
+**12/12/2026 · avaliação qualitativa após a coleta.** A prioridade combina gravidade, evidência disponível e possibilidade de recuperação até 14/12. P0 bloqueia a alegação indicada ou a entrega. P1 compromete abrangência ou confiança. A probabilidade é julgamento para triagem, sem frequências observadas de falha. “Incerta” indica falta de evidência. Os testes G estão em [06](06_CRITERIOS_DE_APROVACAO.md).
+
+| ID | Risco e prioridade | Probabilidade / impacto | Sinal a conferir | Prevenção e ação se ocorrer |
+|---|---|---|---|---|
+| K01 | P0 · usar variante de câmera lenta | Alta / crítico | Seis variantes locais a 30 FPS, duração diferente, raiz do Drive com nomes conflitantes | G1. Usar diretório, nome, tamanho e SHA-256. Preservar todas as versões. Sem procedência, bloquear Hz físicos. |
+| K02 | P0 · confundir aquisição e reprodução | Incerta / crítico | FPS médio próximo do nominal e intenção de reprodução no MOV não demonstram o mapa físico | G1. Registrar modo, exportação, edição e base temporal. Sem correspondência confirmada, relatar ciclos/quadro. Não multiplicar por 4 ou 8. |
+| K03 | P0 · perdas, cadência variável, repetição ou interpolação | Incerta / alto | PTS, saltos, quadros quase idênticos, divergência de contagens | Verificar conteúdo e timestamps. Isolar segmento íntegro ou marcar inconclusivo. Diferenciar duplicação de arquivo e de quadro. |
+| K04 | P0 · aliasing e harmônicos | Incerta / crítico | Pico perto de Nyquist, múltiplos ou inconsistência entre taxas | G2–G3. Restringir banda, analisar aliases plausíveis, descrever harmônicos. Não inferir fundamental única sem sustentação. |
+| K05 | P0 · rótulos ou controle errados | Alta / crítico | Tomadas sem condição individual confirmada, 7269 fora do conjunto principal | Pedir confirmação e revisar visualmente antes de selecionar o par. Não atribuir repouso pelo menor RMS nem velocidade pela ordem do nome. |
+| K06 | P0 · medir câmera, mesa ou estabilização digital | Incerta / alto | Pico ou deslocamento comum ao fundo e ao alvo | G3. Referência fixa com estrutura visível, comparar séries bruta e relativa. Sem separação, relatar movimento aparente. |
+| K07 | P0 · iluminação, foco ou exposição | Incerta / alto | Brilho oscilante em área lisa, sombras das pás, mudança de nitidez global | G2–G3. Examinar intensidade em separado e controle de cintilação. Conservar ambiguidade se coincidir com o pico. |
+| K08 | P0 · orientação, polaridade ou dupla borda da régua | Alta / alto | Estimador atual só aceita contraste positivo em x, ROI com duas transições | Testar S1–S2, usar normal correta, uma transição e contraste verificável. Excluir segmento com perda da borda. |
+| K09 | P1 · perspectiva, fora do plano, obturador rolante | Incerta / alto | Variação de largura, foco, escala ou fase entre linhas | Comparar faixas próximas e condições. Limitar a conclusão à projeção local em px. Não converter para deslocamento mecânico absoluto. |
+| K10 | P0 · confundir pás, eixo e carcaça | Alta / crítico | Movimento aparente em grade, sombra ou pá | G6. Usar carcaça rígida, comparar com desligado e fundo, identificar possíveis aliases. Sem evidência independente, não declarar RPM. |
+| K11 | P1 · compressão HEVC e recodificação | Média / alto | Blocos, tremulação em bordas, alteração mesmo com ganho zero | G5. Medir original, comparar flutuante antes do codec com saída reaberta e controle. Não atribuir ruído de codec a movimento. |
+| K12 | P0 · EVM fora da aproximação linear | Alta / alto | Halos, borda dupla, saturação ou ganho efetivo decrescente | G5. Atenuar níveis finos, fixar escalas por comparação e relatar clipping. Mostrar limite do ganho 10 se houver falha. |
+| K13 | P0 · efeito de borda temporal | Média / alto | Vibração artificial junto à soltura, à emenda circular ou ao fim do recorte | G4. Transições suaves, extensão e inspeção das margens. Não usar faixa contaminada nem filtrar um trecho curto demais. |
+| K14 | P0 · escolha oportunista de ROI, intervalo ou banda | Alta / alto | Só o melhor recorte é mostrado, o mesmo pico serve para selecionar e validar | G3–G6. Registrar todas as escolhas pós-coleta, congelar o par, medir antes de amplificar e preservar resultados negativos. |
+| K15 | P0 · falsa precisão e falta de referência | Alta / crítico | Tratar Δf como intervalo de confiança ou frames como amostras independentes | Usar teste sintético, condições comparáveis e sensibilidade. Sem sensor independente confirmado, não declarar exatidão física. |
+| K16 | P0 · memória ou tempo insuficiente | Alta / alto | Pouca RAM livre, pilha completa, paginação intensa, muitas decodificações | Começar com ROI e trecho curto, medir custo, reutilizar recortes locais autorizados. Processar um ganho por vez. Cortar P2 e P1 antes de reduzir testes. |
+| K17 | P0 · perda, sobrescrita ou vazamento | Média / crítico | `--basetemp` apontando para pasta anterior, mídia fora das exclusões, manifesto público | Criar destinos inéditos. Conferir hash e `git status -uall`. Não adicionar vídeos, credenciais ou manifesto privado ao Git. Sem push, upload ou envio. |
+| K18 | P0 · reprodução dependente da máquina | Alta / alto | `pyproject.toml` externo, versões abertas, ausência de ffprobe no PATH | Especificar testes e opções, registrar versões, verificar backend e execução em destino novo. Não instalar nada sem aprovação. |
+| K19 | P0 · atualização de formato e anexos | Alta / crítico | Cronograma antigo prevê apresentação presencial ou síncrona, aviso mais recente requer vídeo | G7–G8. Usar atualização de 12/12. Confirmar impresso e anexos, fechar material em 14/12, conferir limite de 600 s e envio autorizado antes das 10h de 17/12. |
+| K20 | P0 · atraso ou divulgação excessiva na apresentação | Média / alto | Sem pacote congelado em 14/12, telas com dados privados, áudio ruim | Ensaio e teste local. Recortar a demonstração ao objeto. Se o clipe expuser terceiros ou dados sensíveis, não incluí-lo sem autorização. Gravar novamente no dia 16. |
+
+## Capacidade e ordem de decisão
+
+O maior arquivo por contagem de pacotes de vídeo, 7282, tem 4.158 pacotes. Se cada um corresponder a um quadro 1920×1080, uma pilha RGB float32 exigiria 4.158 × 1.920 × 1.080 × 3 × 4 bytes, cerca de **96,4 GiB** antes da pirâmide. O computador tem cerca de 15,7 GiB visíveis ao sistema e menos de 1 GiB livre na primeira consulta. Uma ROI de 192×128, 480 quadros e um canal float32 ocuparia 45 MiB antes das cópias, espectro e margens. É uma estimativa de dimensionamento. Medir o pico real no piloto.
+
+1. **Antes da medição**, o aluno resolve o que souber de K01, K02, K05 e K19. As incertezas remanescentes ficam registradas. O executor qualifica os arquivos.
+2. **Antes de atribuir frequência**, verificar K03–K10, K14 e K15. Sinais ambíguos entram na discussão como limites.
+3. **Antes da demonstração**, verificar K11–K13, K16 e K20. Antes de qualquer entrega, revisar K17–K19.
+4. **Se o prazo apertar**, suprimir extensões de taxa e do ventilador, mantendo inventário, validação sintética, teste de identidade, controle disponível e falhas expostas. Ver [07](07_CRONOGRAMA.md).

@@ -1,0 +1,47 @@
+id,classe_aparente,inicio_quadro,fim_exclusivo,nota
+R7270,repouso,0,96,antes da primeira intervenção aparente
+R7270,flexao,110,191,primeira manipulação menor sem isolar soltura
+R7270,flexao,239,279,contato e flexão
+R7270,retorno_amortecido,279,516,a referência sofre oclusão antes do próximo contato
+R7270,flexao,550,600,segunda soltura evidente
+R7270,retorno_amortecido,600,840,cauda de menor excursão
+R7270,flexao,980,1010,intervenção
+R7270,retorno_amortecido,1010,1250,cauda
+R7270,flexao,1338,1402,intervenção
+R7270,retorno_amortecido,1402,1680,cauda
+R7270,repouso_aparente,1740,1926,movimento residual não excluído
+R7271,repouso_aparente,0,60,curto
+R7271,flexao,70,138,grande
+R7271,retorno_amortecido,138,576,perda da borda no início
+R7271,flexao,699,768,grande
+R7271,retorno_amortecido,768,1080,cauda
+R7271,flexao,1385,1450,grande
+R7271,retorno_amortecido,1450,1800,maior mudança entre quadros em 1452
+R7271,repouso_aparente,1800,1922,final
+R7272,controle_candidato,60,300,sem intervenção manual evidente
+R7272,deriva,829,1498,sem soltura ou amortecimento identificado
+R7272,deriva,1649,1810,referência desfocada e oblíqua
+R7273,perturbacao,288,384,desvio do alvo e do fundo
+R7273,controle_central,1638,2118,válido para sensibilidade com deslocamento aparente comum
+R7273,perturbacao,2160,2400,mudanças bruscas incluindo 2218 e mudança de brilho
+R7273,controle_tardio,2640,3120,repouso local provável sem soltura evidente
+R7274,repouso_aparente,0,240,antes da mão
+R7274,flexao,466,574,grande
+R7274,retorno_amortecido,574,1500,preservar 960 a 1439 como janela útil
+R7274,flexao,1644,1690,segunda intervenção
+R7274,retorno_amortecido,1690,2340,perturbação na referência
+R7274,flexao,2611,2667,menor
+R7274,retorno_amortecido,2667,2880,curto
+R7274,flexao,2916,2956,grande
+R7274,retorno_amortecido,2956,3680,cauda
+R7274,perturbacao,3720,3765,final excluído
+R7275,repouso_aparente,0,240,antes da flexão
+R7275,flexao,283,346,grande
+R7275,retorno_amortecido,346,1080,comprometimento do fundo
+R7275,flexao,1195,1241,menor
+R7275,retorno_amortecido,1241,1680,cauda
+R7275,flexao,1844,1876,contato visível no quadro 1855
+R7275,retorno_amortecido,1876,2400,cauda
+R7275,flexao,2819,2868,intervenção
+R7275,retorno_amortecido,2868,3480,cauda
+R7275,perturbacao,3680,3710,final instável

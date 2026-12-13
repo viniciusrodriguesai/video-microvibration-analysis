@@ -2,7 +2,7 @@
 
 ## 2026-12-13 · CP01 · Ingestão e qualificação
 
-**Parecer técnico APROVADO COM RESSALVAS, aguardando aprovação do aluno.** A disponibilidade das gravações supera o bloqueio de aquisição descrito no histórico abaixo. A validação física permanece aberta.
+**O aluno aprovou o Prompt 01 em 13/12/2026.** O parecer técnico de G1 permanece **APROVADO COM RESSALVAS** para ingestão e triagem. A disponibilidade das gravações supera o bloqueio de aquisição descrito no histórico abaixo. A validação física permanece aberta.
 
 - Base local `814576a`. Quinze documentos anteriores mantidos fora do índice. [Adendo de rastreabilidade e portões](docs/cp01.md) e [protocolo executável](docs/ingestao.md).
 - T00 e T01 com Python 3.11.0, OpenCV 4.14.0, NumPy 2.4.6, SciPy 1.17.1, Matplotlib 3.11.2 e pytest 9.2.0. Todos os 65 testes passaram, incluindo os nove originais. A réplica sintética recuperou 5 Hz e RMS de 0,496762 e 0,051144 px.

@@ -1,0 +1,8 @@
+{
+  "frequency_hz": 5.0,
+  "amplitude_px": 0.7,
+  "fps": 120.0,
+  "duration_s": 4.0,
+  "noise_std": 2.0,
+  "seed": 0
+}

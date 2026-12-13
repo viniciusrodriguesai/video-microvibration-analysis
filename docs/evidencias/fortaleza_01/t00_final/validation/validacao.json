@@ -1,0 +1,12 @@
+{
+  "tipo": "validacao_sintetica",
+  "fps_sintetico": 120.0,
+  "frequencia_configurada_hz": 5.0,
+  "frequencia_recuperada_hz": 5.0,
+  "passo_espectral_hz": 0.25,
+  "vibracao_rms_px": 0.49676199601386656,
+  "controle_rms_px": 0.05114359068474663,
+  "frequencia_aprovada": true,
+  "controle_aprovado": true,
+  "aprovado": true
+}

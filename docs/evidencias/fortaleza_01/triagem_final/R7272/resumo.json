@@ -1,0 +1,434 @@
+{
+  "id": "R7272",
+  "sha256": "0e72b8c41952cabe95854fb8d95908fab957f23342dc8b978c4d6833b72f59f2",
+  "main": "central",
+  "timing": {
+    "n": 1898,
+    "variable": true,
+    "hist_ticks": {
+      "20": 1871,
+      "21": 26
+    },
+    "median_ticks": 20.0,
+    "mean_ms": 8.339044104726762,
+    "sd_ms": 0.048444557699364885,
+    "percentiles_ms": [
+      8.333333333333334,
+      8.333333333333334,
+      8.333333333333334,
+      8.333333333333334,
+      8.75
+    ],
+    "alerts": {},
+    "upper_file_hz": 30,
+    "eligible": true,
+    "fps": 119.91782120844965,
+    "span_s": 15.819166666666666,
+    "grid_s": 15.827505710771394,
+    "max_ms": 0.22359866455807417,
+    "rms_ms": 0.1205915555900287,
+    "worst": 1566,
+    "phase_rad": 0.04214735531568805,
+    "phase_ceiling_hz": 71.17884331127516,
+    "start": 0,
+    "stop": 1898,
+    "first_tick": 0,
+    "last_tick": 37966
+  },
+  "windows": {
+    "central": {
+      "n": 240,
+      "variable": true,
+      "hist_ticks": {
+        "20": 235,
+        "21": 4
+      },
+      "median_ticks": 20.0,
+      "mean_ms": 8.340306834030685,
+      "sd_ms": 0.05345087069998567,
+      "percentiles_ms": [
+        8.333333333333334,
+        8.333333333333334,
+        8.333333333333334,
+        8.333333333333334,
+        8.75
+      ],
+      "alerts": {},
+      "upper_file_hz": 30,
+      "eligible": true,
+      "fps": 119.89966555183946,
+      "span_s": 1.9933333333333334,
+      "grid_s": 2.001673640167364,
+      "max_ms": 0.3399581589958159,
+      "rms_ms": 0.15341305307422992,
+      "worst": 11,
+      "phase_rad": 0.06408060328974996,
+      "phase_ceiling_hz": 46.81603864487752,
+      "start": 829,
+      "stop": 1069,
+      "first_tick": 16591,
+      "last_tick": 21375,
+      "id": "R7272-829-1069",
+      "purpose": "centro com deriva",
+      "start_s": 6.912916666666667,
+      "candidate": false
+    },
+    "alternativa": {
+      "n": 240,
+      "variable": true,
+      "hist_ticks": {
+        "20": 236,
+        "21": 3
+      },
+      "median_ticks": 20.0,
+      "mean_ms": 8.338563458856346,
+      "sd_ms": 0.04638819628887751,
+      "percentiles_ms": [
+        8.333333333333334,
+        8.333333333333334,
+        8.333333333333334,
+        8.333333333333334,
+        8.75
+      ],
+      "alerts": {},
+      "upper_file_hz": 30,
+      "eligible": true,
+      "fps": 119.92473343090111,
+      "span_s": 1.9929166666666667,
+      "grid_s": 2.001255230125523,
+      "max_ms": 0.2562761506276151,
+      "rms_ms": 0.12467997154519056,
+      "worst": 49,
+      "phase_rad": 0.048306916326119206,
+      "phase_ceiling_hz": 62.10290840647018,
+      "start": 60,
+      "stop": 300,
+      "first_tick": 1201,
+      "last_tick": 5984,
+      "id": "R7272-60-300",
+      "purpose": "repouso aparente inicial",
+      "start_s": 0.5004166666666666,
+      "candidate": false
+    }
+  },
+  "rois": {
+    "A": {
+      "id": "R7272-A",
+      "source": "R7272",
+      "box": [
+        1328,
+        534,
+        64,
+        30
+      ],
+      "axis": "y",
+      "sign": -1,
+      "purpose": "face inferior junto à ponta",
+      "limitation": "gradiente interno e saída na flexão, projeção vertical",
+      "windows": {
+        "central": {
+          "mean_range": [
+            123.4875,
+            150.84375
+          ],
+          "spatial_sd_range": [
+            65.16943112076525,
+            70.762433565581
+          ],
+          "failures": 0,
+          "causes": {},
+          "min_margin": 11,
+          "min_contrast": 125.953125,
+          "max_skew": 1,
+          "index_range": [
+            545.0,
+            553.0
+          ]
+        },
+        "alternativa": {
+          "mean_range": [
+            97.61770833333334,
+            105.63177083333333
+          ],
+          "spatial_sd_range": [
+            56.4201481319783,
+            59.97383397322105
+          ],
+          "failures": 0,
+          "causes": {},
+          "min_margin": 7,
+          "min_contrast": 136.859375,
+          "max_skew": 1,
+          "index_range": [
+            541.0,
+            542.0
+          ]
+        }
+      },
+      "evidence": [
+        "R7272/rois.png",
+        "R7272/inspecao.png"
+      ],
+      "status": "candidata geométrica",
+      "validity": "R7272-829-1069",
+      "total": {
+        "mean_range": [
+          94.44739583333333,
+          156.15364583333334
+        ],
+        "spatial_sd_range": [
+          55.39720885050663,
+          71.67358608039132
+        ],
+        "failures": 0,
+        "causes": {},
+        "min_margin": 6,
+        "min_contrast": 123.94791666666666,
+        "max_skew": 1,
+        "index_range": [
+          540.0,
+          555.0
+        ]
+      }
+    },
+    "F": {
+      "id": "R7272-F",
+      "source": "R7272",
+      "box": [
+        1680,
+        213,
+        36,
+        28
+      ],
+      "axis": "y",
+      "sign": -1,
+      "purpose": "topo da faixa escura ao fundo",
+      "limitation": "desfoque, oclusão pela mão e paralaxe, sem certificação de imobilidade",
+      "windows": {
+        "central": {
+          "mean_range": [
+            184.36805555555554,
+            193.50892857142858
+          ],
+          "spatial_sd_range": [
+            18.974029861089107,
+            25.984385130703945
+          ],
+          "failures": 240,
+          "causes": {
+            "inclinacao": 240
+          },
+          "min_margin": 8,
+          "min_contrast": 54.75,
+          "max_skew": 6,
+          "index_range": null
+        },
+        "alternativa": {
+          "mean_range": [
+            165.40178571428572,
+            170.20634920634922
+          ],
+          "spatial_sd_range": [
+            29.636276903328987,
+            31.437300234237256
+          ],
+          "failures": 239,
+          "causes": {
+            "inclinacao": 239
+          },
+          "min_margin": 12,
+          "min_contrast": 84.90740740740743,
+          "max_skew": 3,
+          "index_range": [
+            229.0,
+            229.0
+          ]
+        }
+      },
+      "evidence": [
+        "R7272/rois.png",
+        "R7272/inspecao.png"
+      ],
+      "status": "reprovada no trecho",
+      "validity": "R7272-829-1069",
+      "total": {
+        "mean_range": [
+          162.43948412698413,
+          195.7956349206349
+        ],
+        "spatial_sd_range": [
+          17.603347251790503,
+          31.862141832220857
+        ],
+        "failures": 1877,
+        "causes": {
+          "inclinacao": 1877
+        },
+        "min_margin": 8,
+        "min_contrast": 50.40740740740739,
+        "max_skew": 6,
+        "index_range": [
+          228.0,
+          230.0
+        ]
+      }
+    },
+    "L": {
+      "id": "R7272-L",
+      "source": "R7272",
+      "box": [
+        1756,
+        300,
+        32,
+        32
+      ],
+      "axis": null,
+      "sign": null,
+      "purpose": "intensidade de fundo",
+      "limitation": "sombra e exposição, sem correção geométrica",
+      "windows": {
+        "central": {
+          "mean_range": [
+            204.5009765625,
+            211.314453125
+          ],
+          "spatial_sd_range": [
+            3.072962735795203,
+            4.087481409433067
+          ]
+        },
+        "alternativa": {
+          "mean_range": [
+            206.26171875,
+            208.1572265625
+          ],
+          "spatial_sd_range": [
+            2.9030939829373574,
+            3.5408793453160667
+          ]
+        }
+      },
+      "evidence": [
+        "R7272/rois.png",
+        "R7272/inspecao.png"
+      ],
+      "status": "somente intensidade",
+      "validity": "R7272-829-1069",
+      "total": {
+        "mean_range": [
+          204.1435546875,
+          211.314453125
+        ],
+        "spatial_sd_range": [
+          1.946798346956083,
+          4.087481409433067
+        ]
+      }
+    },
+    "A0": {
+      "id": "R7272-A0",
+      "source": "R7272",
+      "box": [
+        1328,
+        522,
+        64,
+        36
+      ],
+      "axis": "y",
+      "sign": -1,
+      "purpose": "janela de 00A",
+      "limitation": "tentativa histórica, possível rampa interna",
+      "windows": {
+        "central": {
+          "mean_range": [
+            155.58723958333334,
+            168.66927083333334
+          ],
+          "spatial_sd_range": [
+            44.198799162250815,
+            63.02473632832667
+          ],
+          "failures": 240,
+          "causes": {
+            "oposta": 240
+          },
+          "min_margin": 5,
+          "min_contrast": 91.59895833333333,
+          "max_skew": 1,
+          "index_range": null
+        },
+        "alternativa": {
+          "mean_range": [
+            134.91189236111111,
+            141.92230902777777
+          ],
+          "spatial_sd_range": [
+            64.35367638131665,
+            65.45019325088438
+          ],
+          "failures": 0,
+          "causes": {},
+          "min_margin": 16,
+          "min_contrast": 119.23437499999999,
+          "max_skew": 1,
+          "index_range": [
+            541.0,
+            542.0
+          ]
+        }
+      },
+      "evidence": [
+        "R7272/rois.png",
+        "R7272/inspecao.png"
+      ],
+      "status": "reprovada no trecho",
+      "validity": "R7272-829-1069",
+      "total": {
+        "mean_range": [
+          131.64366319444446,
+          172.76345486111111
+        ],
+        "spatial_sd_range": [
+          39.524287556057665,
+          69.22638663332548
+        ],
+        "failures": 1441,
+        "causes": {
+          "oposta": 1441
+        },
+        "min_margin": 3,
+        "min_contrast": 91.59895833333333,
+        "max_skew": 1,
+        "index_range": [
+          540.0,
+          544.0
+        ]
+      }
+    }
+  },
+  "inspected": [
+    0,
+    349,
+    350,
+    491,
+    492,
+    829,
+    867,
+    949,
+    1058,
+    1068,
+    1082,
+    1145,
+    1367,
+    1897
+  ],
+  "mad_limits": [
+    0.8937908496732027,
+    1.3695669934640522
+  ],
+  "mad_extrema": [
+    350,
+    492
+  ],
+  "mad_median": 1.1045343137254902
+}

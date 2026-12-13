@@ -1,0 +1,492 @@
+{
+  "id": "V7280",
+  "sha256": "54739bc91ed116ff960aa85083fe7247b80e834ad71ed823b9867603f90b9f13",
+  "main": "central",
+  "timing": {
+    "n": 3808,
+    "variable": true,
+    "hist_ticks": {
+      "10": 3795,
+      "11": 8,
+      "9": 4
+    },
+    "median_ticks": 10.0,
+    "mean_ms": 4.167104456702566,
+    "sd_ms": 0.023389012051772226,
+    "percentiles_ms": [
+      3.75,
+      4.166666666666667,
+      4.166666666666667,
+      4.166666666666667,
+      4.583333333333334
+    ],
+    "alerts": {},
+    "upper_file_hz": 30,
+    "eligible": true,
+    "fps": 239.97478594316334,
+    "span_s": 15.864166666666666,
+    "grid_s": 15.868333771123368,
+    "max_ms": 0.3829568339024604,
+    "rms_ms": 0.1649050145148125,
+    "worst": 3730,
+    "phase_rad": 0.07218566256179856,
+    "phase_ceiling_hz": 41.55949940102971,
+    "start": 0,
+    "stop": 3808,
+    "first_tick": 0,
+    "last_tick": 38074
+  },
+  "windows": {
+    "central": {
+      "n": 480,
+      "variable": false,
+      "hist_ticks": {
+        "10": 479
+      },
+      "median_ticks": 10.0,
+      "mean_ms": 4.166666666666667,
+      "sd_ms": 0.0,
+      "percentiles_ms": [
+        4.166666666666667,
+        4.166666666666667,
+        4.166666666666667,
+        4.166666666666667,
+        4.166666666666667
+      ],
+      "alerts": {},
+      "upper_file_hz": 30,
+      "eligible": true,
+      "fps": 240.0,
+      "span_s": 1.9958333333333333,
+      "grid_s": 2.0,
+      "max_ms": 0.0,
+      "rms_ms": 0.0,
+      "worst": 0,
+      "phase_rad": 0.0,
+      "phase_ceiling_hz": null,
+      "start": 1664,
+      "stop": 2144,
+      "first_tick": 16642,
+      "last_tick": 21432,
+      "id": "V7280-1664-2144",
+      "purpose": "centro temporal, estabilidade operacional não confirmada",
+      "start_s": 6.934166666666667,
+      "candidate": true
+    }
+  },
+  "rois": {
+    "A": {
+      "id": "V7280-A",
+      "source": "V7280",
+      "box": [
+        1252,
+        388,
+        54,
+        14
+      ],
+      "axis": "x",
+      "sign": 1,
+      "purpose": "silhueta no trecho mais vertical",
+      "limitation": "região próxima à curvatura e reflexos internos, verificar unicidade",
+      "windows": {
+        "central": {
+          "mean_range": [
+            139.28571428571428,
+            140.48544973544975
+          ],
+          "spatial_sd_range": [
+            62.3894188032652,
+            63.04153777255811
+          ],
+          "failures": 0,
+          "causes": {},
+          "min_margin": 17,
+          "min_contrast": 152.73809523809524,
+          "max_skew": 1,
+          "index_range": [
+            1269.0,
+            1269.0
+          ]
+        }
+      },
+      "evidence": [
+        "V7280/rois.png",
+        "V7280/inspecao.png"
+      ],
+      "status": "candidata geométrica",
+      "validity": "V7280-1664-2144",
+      "total": {
+        "mean_range": [
+          135.9404761904762,
+          166.1058201058201
+        ],
+        "spatial_sd_range": [
+          59.74974561632017,
+          69.9663803830513
+        ],
+        "failures": 300,
+        "causes": {
+          "inclinacao": 81,
+          "oposta": 219
+        },
+        "min_margin": 17,
+        "min_contrast": 141.0,
+        "max_skew": 4,
+        "index_range": [
+          1269.0,
+          1277.0
+        ]
+      }
+    },
+    "S": {
+      "id": "V7280-S",
+      "source": "V7280",
+      "box": [
+        1190,
+        708,
+        130,
+        32
+      ],
+      "axis": "x",
+      "sign": 1,
+      "purpose": "suporte inclinado",
+      "limitation": "apenas inspeção se oblíquo, sem validar normal",
+      "windows": {
+        "central": {
+          "mean_range": [
+            144.953125,
+            145.94302884615385
+          ],
+          "spatial_sd_range": [
+            63.07836734273413,
+            63.73661230698153
+          ],
+          "failures": 480,
+          "causes": {
+            "inclinacao": 480
+          },
+          "min_margin": 43,
+          "min_contrast": 143.47916666666669,
+          "max_skew": 8,
+          "index_range": null
+        }
+      },
+      "evidence": [
+        "V7280/rois.png",
+        "V7280/inspecao.png"
+      ],
+      "status": "reprovada no trecho",
+      "validity": "V7280-1664-2144",
+      "total": {
+        "mean_range": [
+          134.54663461538462,
+          161.18341346153846
+        ],
+        "spatial_sd_range": [
+          57.75205360695849,
+          72.70956136457605
+        ],
+        "failures": 3808,
+        "causes": {
+          "inclinacao": 3808
+        },
+        "min_margin": 41,
+        "min_contrast": 130.44791666666666,
+        "max_skew": 10,
+        "index_range": null
+      }
+    },
+    "P": {
+      "id": "V7280-P",
+      "source": "V7280",
+      "box": [
+        432,
+        380,
+        104,
+        104
+      ],
+      "axis": null,
+      "sign": null,
+      "purpose": "modulação visual das pás",
+      "limitation": "grade e sombras, não identifica eixo, RPM ou carcaça",
+      "windows": {
+        "central": {
+          "mean_range": [
+            31.574889053254438,
+            32.15273668639053
+          ],
+          "spatial_sd_range": [
+            23.636459125687896,
+            24.24658030083151
+          ]
+        }
+      },
+      "evidence": [
+        "V7280/rois.png",
+        "V7280/inspecao.png"
+      ],
+      "status": "somente intensidade",
+      "validity": "V7280-1664-2144",
+      "total": {
+        "mean_range": [
+          29.350221893491124,
+          42.49620931952663
+        ],
+        "spatial_sd_range": [
+          18.447084923779897,
+          32.784673558528944
+        ]
+      }
+    },
+    "F": {
+      "id": "V7280-F",
+      "source": "V7280",
+      "box": [
+        1672,
+        344,
+        76,
+        48
+      ],
+      "axis": "x",
+      "sign": -1,
+      "purpose": "batente vertical",
+      "limitation": "foco e paralaxe, imobilidade não aferida",
+      "windows": {
+        "central": {
+          "mean_range": [
+            167.53015350877192,
+            169.01233552631578
+          ],
+          "spatial_sd_range": [
+            51.64533107334854,
+            52.153330526099715
+          ],
+          "failures": 0,
+          "causes": {},
+          "min_margin": 32,
+          "min_contrast": 93.79861111111111,
+          "max_skew": 1,
+          "index_range": [
+            1704.0,
+            1704.0
+          ]
+        }
+      },
+      "evidence": [
+        "V7280/rois.png",
+        "V7280/inspecao.png"
+      ],
+      "status": "candidata geométrica",
+      "validity": "V7280-1664-2144",
+      "total": {
+        "mean_range": [
+          143.5485197368421,
+          186.78974780701753
+        ],
+        "spatial_sd_range": [
+          43.398721925666784,
+          52.761904878151164
+        ],
+        "failures": 0,
+        "causes": {},
+        "min_margin": 32,
+        "min_contrast": 81.45833333333334,
+        "max_skew": 1,
+        "index_range": [
+          1704.0,
+          1706.0
+        ]
+      }
+    },
+    "L": {
+      "id": "V7280-L",
+      "source": "V7280",
+      "box": [
+        1480,
+        340,
+        60,
+        60
+      ],
+      "axis": null,
+      "sign": null,
+      "purpose": "brilho da parede",
+      "limitation": "sombra e exposição, não mede posição",
+      "windows": {
+        "central": {
+          "mean_range": [
+            222.16555555555556,
+            223.13083333333333
+          ],
+          "spatial_sd_range": [
+            0.9740254705519515,
+            1.396861451103955
+          ]
+        }
+      },
+      "evidence": [
+        "V7280/rois.png",
+        "V7280/inspecao.png"
+      ],
+      "status": "somente intensidade",
+      "validity": "V7280-1664-2144",
+      "total": {
+        "mean_range": [
+          200.03416666666666,
+          241.85222222222222
+        ],
+        "spatial_sd_range": [
+          0.0,
+          3.2977686058572666
+        ]
+      }
+    },
+    "A0": {
+      "id": "V7280-A0",
+      "source": "V7280",
+      "box": [
+        1240,
+        352,
+        70,
+        32
+      ],
+      "axis": "x",
+      "sign": 1,
+      "purpose": "silhueta em 00A",
+      "limitation": "curvatura e fendas na carcaça",
+      "windows": {
+        "central": {
+          "mean_range": [
+            131.053125,
+            132.10892857142858
+          ],
+          "spatial_sd_range": [
+            64.69161465119149,
+            65.28591642223856
+          ],
+          "failures": 480,
+          "causes": {
+            "inclinacao": 480
+          },
+          "min_margin": 29,
+          "min_contrast": 151.125,
+          "max_skew": 3,
+          "index_range": null
+        }
+      },
+      "evidence": [
+        "V7280/rois.png",
+        "V7280/inspecao.png"
+      ],
+      "status": "reprovada no trecho",
+      "validity": "V7280-1664-2144",
+      "total": {
+        "mean_range": [
+          126.70401785714286,
+          151.85625
+        ],
+        "spatial_sd_range": [
+          64.18802442878386,
+          75.50777189052879
+        ],
+        "failures": 2264,
+        "causes": {
+          "inclinacao": 2264
+        },
+        "min_margin": 29,
+        "min_contrast": 149.32291666666666,
+        "max_skew": 4,
+        "index_range": [
+          1269.0,
+          1272.0
+        ]
+      }
+    },
+    "A1": {
+      "id": "V7280-A1",
+      "source": "V7280",
+      "box": [
+        1264,
+        370,
+        40,
+        14
+      ],
+      "axis": "x",
+      "sign": 1,
+      "purpose": "silhueta direita da carcaça",
+      "limitation": "curvatura, reflexos, sombras e proximidade das ranhuras",
+      "windows": {
+        "central": {
+          "mean_range": [
+            163.4232142857143,
+            164.6017857142857
+          ],
+          "spatial_sd_range": [
+            44.62353238883205,
+            45.47512884808574
+          ],
+          "failures": 0,
+          "causes": {},
+          "min_margin": 6,
+          "min_contrast": 135.95238095238096,
+          "max_skew": 2,
+          "index_range": [
+            1270.0,
+            1270.0
+          ]
+        }
+      },
+      "evidence": [
+        "V7280/rois.png",
+        "V7280/inspecao.png"
+      ],
+      "status": "candidata geométrica",
+      "validity": "V7280-1664-2144",
+      "total": {
+        "mean_range": [
+          158.43928571428572,
+          187.61607142857142
+        ],
+        "spatial_sd_range": [
+          43.777888924358486,
+          56.80932977055434
+        ],
+        "failures": 1,
+        "causes": {
+          "inclinacao": 1
+        },
+        "min_margin": 5,
+        "min_contrast": 133.02380952380952,
+        "max_skew": 3,
+        "index_range": [
+          1269.0,
+          1277.0
+        ]
+      }
+    }
+  },
+  "inspected": [
+    0,
+    1417,
+    1664,
+    1904,
+    2143,
+    3018,
+    3309,
+    3310,
+    3361,
+    3787,
+    3799,
+    3804,
+    3805,
+    3807
+  ],
+  "mad_limits": [
+    0.7211192810457516,
+    2.1209150326797386
+  ],
+  "mad_extrema": [
+    3310,
+    3805
+  ],
+  "mad_median": 1.0853349673202615
+}

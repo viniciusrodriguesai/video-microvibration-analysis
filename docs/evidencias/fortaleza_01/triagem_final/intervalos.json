@@ -1,0 +1,974 @@
+{
+  "R7270": {
+    "sha256": "31E673A90E7ECF0B41D7A8D6E46224F0F1CB75C1CF8525C05B041AE5DACD9B10",
+    "decision": "exploratório curto, enquadramento do controle diferente",
+    "control": "R7272",
+    "rois": {
+      "A": [
+        "target",
+        [
+          1328,
+          538,
+          64,
+          30
+        ],
+        "y",
+        -1,
+        "face inferior junto à ponta",
+        "gradiente interno e saída na flexão, projeção vertical"
+      ],
+      "F": [
+        "ref",
+        [
+          1748,
+          192,
+          36,
+          30
+        ],
+        "y",
+        -1,
+        "topo da faixa escura ao fundo",
+        "desfoque, oclusão pela mão e paralaxe, sem certificação de imobilidade"
+      ],
+      "L": [
+        "light",
+        [
+          1816,
+          300,
+          32,
+          32
+        ],
+        null,
+        null,
+        "intensidade de fundo",
+        "sombra e exposição, sem correção geométrica"
+      ],
+      "A0": [
+        "target",
+        [
+          1328,
+          532,
+          64,
+          36
+        ],
+        "y",
+        -1,
+        "janela de 00A",
+        "tentativa histórica, possível rampa interna"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "inicial": [
+        280,
+        520,
+        "retorno inicial, grande excursão"
+      ],
+      "tardia": [
+        420,
+        516,
+        "antes da próxima flexão, curto e exploratório"
+      ]
+    },
+    "main": "tardia",
+    "pts_sha256": "cffe55e482badf5a25127e6c861891240c7e0832d0946aa8936e60bf65aacc9c",
+    "visual_sha256": "c648474cb5dcc0daa31b06477dcacb25bb523bb25c185b209fae5faacf6915b1"
+  },
+  "R7271": {
+    "sha256": "DF99E6D22EB0577DC92397D0D38220906E87BE08092C1F1712C442039FDABCB0",
+    "decision": "grandes flexões excluídas da janela estreita, cauda exploratória",
+    "control": "R7272",
+    "rois": {
+      "A": [
+        "target",
+        [
+          1328,
+          538,
+          64,
+          30
+        ],
+        "y",
+        -1,
+        "face inferior junto à ponta",
+        "gradiente interno e saída na flexão, projeção vertical"
+      ],
+      "F": [
+        "ref",
+        [
+          1748,
+          192,
+          36,
+          30
+        ],
+        "y",
+        -1,
+        "topo da faixa escura ao fundo",
+        "desfoque, oclusão pela mão e paralaxe, sem certificação de imobilidade"
+      ],
+      "L": [
+        "light",
+        [
+          1816,
+          300,
+          32,
+          32
+        ],
+        null,
+        null,
+        "intensidade de fundo",
+        "sombra e exposição, sem correção geométrica"
+      ],
+      "A0": [
+        "target",
+        [
+          1328,
+          532,
+          64,
+          36
+        ],
+        "y",
+        -1,
+        "janela de 00A",
+        "tentativa histórica, possível rampa interna"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "inicial": [
+        138,
+        378,
+        "primeira soltura de grande excursão"
+      ],
+      "tardia": [
+        336,
+        576,
+        "cauda após excursão ampla"
+      ]
+    },
+    "main": "tardia",
+    "pts_sha256": "559823a1503cf79f5d41a4dc8384677e9d706f6742d45b7409bec589590bc969",
+    "visual_sha256": "baba915af04b7c72ebb98b67acfc8f115eb5f21ef615b424149e1d6d917a532d"
+  },
+  "R7272": {
+    "sha256": "0E72B8C41952CABE95854FB8D95908FAB957F23342DC8B978C4D6833B72F59F2",
+    "decision": "deriva, sem controle integral ou pareamento automático",
+    "control": "R7272",
+    "rois": {
+      "A": [
+        "target",
+        [
+          1328,
+          534,
+          64,
+          30
+        ],
+        "y",
+        -1,
+        "face inferior junto à ponta",
+        "gradiente interno e saída na flexão, projeção vertical"
+      ],
+      "F": [
+        "ref",
+        [
+          1680,
+          213,
+          36,
+          28
+        ],
+        "y",
+        -1,
+        "topo da faixa escura ao fundo",
+        "desfoque, oclusão pela mão e paralaxe, sem certificação de imobilidade"
+      ],
+      "L": [
+        "light",
+        [
+          1756,
+          300,
+          32,
+          32
+        ],
+        null,
+        null,
+        "intensidade de fundo",
+        "sombra e exposição, sem correção geométrica"
+      ],
+      "A0": [
+        "target",
+        [
+          1328,
+          522,
+          64,
+          36
+        ],
+        "y",
+        -1,
+        "janela de 00A",
+        "tentativa histórica, possível rampa interna"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "central": [
+        829,
+        1069,
+        "centro com deriva"
+      ],
+      "alternativa": [
+        60,
+        300,
+        "repouso aparente inicial"
+      ]
+    },
+    "main": "central",
+    "pts_sha256": "9e28425789d02dda8aac8b8b9758ba59a9159912f6c287e8300623d88644e388",
+    "visual_sha256": "ab4a1d6536e3503699a722ad0365af33d02a9642de8c206a1fed241a04611e85"
+  },
+  "R7273": {
+    "sha256": "F9D6C14A488E58D7C099135C389A42C3B633BC8D6E71D29626CC37B4B3120BAA",
+    "decision": "controle local provável, compromisso de comparar também o centro",
+    "control": "R7273",
+    "rois": {
+      "A": [
+        "target",
+        [
+          1328,
+          626,
+          64,
+          30
+        ],
+        "y",
+        -1,
+        "face inferior junto à ponta",
+        "gradiente interno e saída na flexão, projeção vertical"
+      ],
+      "F": [
+        "ref",
+        [
+          1640,
+          300,
+          38,
+          26
+        ],
+        "y",
+        -1,
+        "topo da faixa escura ao fundo",
+        "desfoque, oclusão pela mão e paralaxe, sem certificação de imobilidade"
+      ],
+      "L": [
+        "light",
+        [
+          1716,
+          378,
+          16,
+          32
+        ],
+        null,
+        null,
+        "brilho local sem a faixa direita",
+        "exposição e sombra, sem equivalência com posição"
+      ],
+      "A0": [
+        "target",
+        [
+          1328,
+          620,
+          64,
+          36
+        ],
+        "y",
+        -1,
+        "janela de 00A",
+        "tentativa histórica, possível rampa interna"
+      ],
+      "L0": [
+        "light",
+        [
+          1716,
+          378,
+          32,
+          32
+        ],
+        null,
+        null,
+        "intensidade de fundo",
+        "sombra e exposição, sem correção geométrica"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "central": [
+        1638,
+        2118,
+        "controle central original de 05"
+      ],
+      "tardia": [
+        2640,
+        3120,
+        "alternativa 11–13 s prevista em 09 após mudança do fundo"
+      ],
+      "contexto": [
+        2580,
+        3180,
+        "60 quadros de guarda de cada lado"
+      ],
+      "cauda": [
+        2880,
+        3120,
+        "segundo final, candidato a pequena excursão, sem validação de ganho"
+      ],
+      "guarda_cauda": [
+        2820,
+        3180,
+        "60 quadros de contexto em cada lado da cauda"
+      ]
+    },
+    "main": "tardia",
+    "pts_sha256": "52a786c73a9e1eed2040244c08db0735c374b63d2ff65938d632be0ce349e7f4",
+    "visual_sha256": "ba7bacb50770ad75d976581c511424d8ba44031c30fb2edaf7bb71082b96b0b0"
+  },
+  "R7274": {
+    "sha256": "39751CB5DA8794F2BA12E4FA49136D87A94752E52EC00AB62731DF7EC71F0F8D",
+    "decision": "alvo pós-coleta pelo enquadramento comum com R7273, sem liberação física",
+    "control": "R7273",
+    "rois": {
+      "A": [
+        "target",
+        [
+          1328,
+          626,
+          64,
+          30
+        ],
+        "y",
+        -1,
+        "face inferior junto à ponta",
+        "gradiente interno e saída na flexão, projeção vertical"
+      ],
+      "F": [
+        "ref",
+        [
+          1640,
+          300,
+          38,
+          26
+        ],
+        "y",
+        -1,
+        "topo da faixa escura ao fundo",
+        "desfoque, oclusão pela mão e paralaxe, sem certificação de imobilidade"
+      ],
+      "L": [
+        "light",
+        [
+          1716,
+          378,
+          16,
+          32
+        ],
+        null,
+        null,
+        "brilho local sem a faixa direita",
+        "exposição e sombra, sem equivalência com posição"
+      ],
+      "A0": [
+        "target",
+        [
+          1328,
+          620,
+          64,
+          36
+        ],
+        "y",
+        -1,
+        "janela de 00A",
+        "tentativa histórica, possível rampa interna"
+      ],
+      "L0": [
+        "light",
+        [
+          1716,
+          378,
+          32,
+          32
+        ],
+        null,
+        null,
+        "intensidade de fundo",
+        "sombra e exposição, sem correção geométrica"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "inicial": [
+        576,
+        1056,
+        "primeiro retorno, cerca de 2,4 s"
+      ],
+      "tardia": [
+        960,
+        1440,
+        "cauda do primeiro evento, após grande excursão e antes da mão"
+      ],
+      "contexto": [
+        900,
+        1500,
+        "60 quadros de guarda de cada lado"
+      ],
+      "cauda": [
+        1200,
+        1440,
+        "segundo final, candidato a pequena excursão, sem validação de ganho"
+      ],
+      "guarda_cauda": [
+        1140,
+        1500,
+        "60 quadros de contexto em cada lado da cauda"
+      ]
+    },
+    "main": "tardia",
+    "pts_sha256": "c9a2d01212ed6ab1e88bb8fd1aab9c88c1eaf65c34b1317180baaf41f60fda7a",
+    "visual_sha256": "8d93c189763fc6884e551014d6b24a4ae797df0d8e66f47f0101c63a40514be5"
+  },
+  "R7275": {
+    "sha256": "1CEB0EDAE37C5B5B571809F76FA371F45DADC6508551C59A314B88A30DFAEB79",
+    "decision": "alternativa já vista, sem validação independente",
+    "control": "R7273",
+    "rois": {
+      "A": [
+        "target",
+        [
+          1328,
+          626,
+          64,
+          30
+        ],
+        "y",
+        -1,
+        "face inferior junto à ponta",
+        "gradiente interno e saída na flexão, projeção vertical"
+      ],
+      "F": [
+        "ref",
+        [
+          1640,
+          300,
+          38,
+          26
+        ],
+        "y",
+        -1,
+        "topo da faixa escura ao fundo",
+        "desfoque, oclusão pela mão e paralaxe, sem certificação de imobilidade"
+      ],
+      "L": [
+        "light",
+        [
+          1716,
+          378,
+          32,
+          32
+        ],
+        null,
+        null,
+        "intensidade de fundo",
+        "sombra e exposição, sem correção geométrica"
+      ],
+      "A0": [
+        "target",
+        [
+          1328,
+          620,
+          64,
+          36
+        ],
+        "y",
+        -1,
+        "janela de 00A",
+        "tentativa histórica, possível rampa interna"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "inicial": [
+        348,
+        828,
+        "primeira soltura"
+      ],
+      "tardia": [
+        684,
+        1080,
+        "cauda curta antes de nova intervenção"
+      ]
+    },
+    "main": "tardia",
+    "pts_sha256": "32013ef54800345ba45ae22bc1eebe333e4417c7e719ed6a2c78f3ef414ec627",
+    "visual_sha256": "e3795299d42e4de96a6a7dc2959ac61e7392ed4842c5c62a730c989b4046dc33"
+  },
+  "V7280": {
+    "sha256": "54739BC91ED116FF960AA85083FE7247B80E834AD71ED823B9867603F90B9F13",
+    "decision": "controle visual condicional das pás, sem comprovar desligamento",
+    "control": "V7280",
+    "rois": {
+      "A": [
+        "housing",
+        [
+          1252,
+          388,
+          54,
+          14
+        ],
+        "x",
+        1,
+        "silhueta no trecho mais vertical",
+        "região próxima à curvatura e reflexos internos, verificar unicidade"
+      ],
+      "S": [
+        "post",
+        [
+          1190,
+          708,
+          130,
+          32
+        ],
+        "x",
+        1,
+        "suporte inclinado",
+        "apenas inspeção se oblíquo, sem validar normal"
+      ],
+      "P": [
+        "blades",
+        [
+          432,
+          380,
+          104,
+          104
+        ],
+        null,
+        null,
+        "modulação visual das pás",
+        "grade e sombras, não identifica eixo, RPM ou carcaça"
+      ],
+      "F": [
+        "ref",
+        [
+          1672,
+          344,
+          76,
+          48
+        ],
+        "x",
+        -1,
+        "batente vertical",
+        "foco e paralaxe, imobilidade não aferida"
+      ],
+      "L": [
+        "light",
+        [
+          1480,
+          340,
+          60,
+          60
+        ],
+        null,
+        null,
+        "brilho da parede",
+        "sombra e exposição, não mede posição"
+      ],
+      "A0": [
+        "housing",
+        [
+          1240,
+          352,
+          70,
+          32
+        ],
+        "x",
+        1,
+        "silhueta em 00A",
+        "curvatura e fendas na carcaça"
+      ],
+      "A1": [
+        "housing",
+        [
+          1264,
+          370,
+          40,
+          14
+        ],
+        "x",
+        1,
+        "silhueta direita da carcaça",
+        "curvatura, reflexos, sombras e proximidade das ranhuras"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "central": [
+        1664,
+        2144,
+        "centro temporal, estabilidade operacional não confirmada"
+      ]
+    },
+    "main": "central",
+    "pts_sha256": "37faf5eb917ba27251b72653249c2ed1f2fca5e8841681bf866d70c9ec0df133",
+    "visual_sha256": "023de34b542d6eec2010f768dcd7bebdca9ec72ff7d229ccc981b282b74d188d"
+  },
+  "V7281": {
+    "sha256": "1436CC3CAE35A1686A34B12C1B7651084202ED112F5D388085E4860BF575A84D",
+    "decision": "triagem separada de carcaça, suporte e pás",
+    "control": "V7280",
+    "rois": {
+      "A": [
+        "housing",
+        [
+          1252,
+          388,
+          54,
+          14
+        ],
+        "x",
+        1,
+        "silhueta no trecho mais vertical",
+        "região próxima à curvatura e reflexos internos, verificar unicidade"
+      ],
+      "S": [
+        "post",
+        [
+          1190,
+          708,
+          130,
+          32
+        ],
+        "x",
+        1,
+        "suporte inclinado",
+        "apenas inspeção se oblíquo, sem validar normal"
+      ],
+      "P": [
+        "blades",
+        [
+          432,
+          380,
+          104,
+          104
+        ],
+        null,
+        null,
+        "modulação visual das pás",
+        "grade e sombras, não identifica eixo, RPM ou carcaça"
+      ],
+      "F": [
+        "ref",
+        [
+          1672,
+          344,
+          76,
+          48
+        ],
+        "x",
+        -1,
+        "batente vertical",
+        "foco e paralaxe, imobilidade não aferida"
+      ],
+      "L": [
+        "light",
+        [
+          1480,
+          340,
+          60,
+          60
+        ],
+        null,
+        null,
+        "brilho da parede",
+        "sombra e exposição, não mede posição"
+      ],
+      "A0": [
+        "housing",
+        [
+          1240,
+          352,
+          70,
+          32
+        ],
+        "x",
+        1,
+        "silhueta em 00A",
+        "curvatura e fendas na carcaça"
+      ],
+      "A1": [
+        "housing",
+        [
+          1264,
+          370,
+          40,
+          14
+        ],
+        "x",
+        1,
+        "silhueta direita da carcaça",
+        "curvatura, reflexos, sombras e proximidade das ranhuras"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "central": [
+        1661,
+        2141,
+        "centro temporal, estabilidade operacional não confirmada"
+      ]
+    },
+    "main": "central",
+    "pts_sha256": "07c165fc6e82a6966ee404dad72ae2b5501479be0fb9059162d5809010f21f71",
+    "visual_sha256": "cbe4b18d8f1c7018870379e0f6af36f7d3a8a3d91b22a1f1e201a67315c829c9"
+  },
+  "V7282": {
+    "sha256": "973763966BFA4C517CD02C98191918356771967BB4968CC234184F1AC3836156",
+    "decision": "triagem separada de carcaça, suporte e pás",
+    "control": "V7280",
+    "rois": {
+      "A": [
+        "housing",
+        [
+          1252,
+          388,
+          54,
+          14
+        ],
+        "x",
+        1,
+        "silhueta no trecho mais vertical",
+        "região próxima à curvatura e reflexos internos, verificar unicidade"
+      ],
+      "S": [
+        "post",
+        [
+          1190,
+          708,
+          130,
+          32
+        ],
+        "x",
+        1,
+        "suporte inclinado",
+        "apenas inspeção se oblíquo, sem validar normal"
+      ],
+      "P": [
+        "blades",
+        [
+          432,
+          380,
+          104,
+          104
+        ],
+        null,
+        null,
+        "modulação visual das pás",
+        "grade e sombras, não identifica eixo, RPM ou carcaça"
+      ],
+      "F": [
+        "ref",
+        [
+          1672,
+          344,
+          76,
+          48
+        ],
+        "x",
+        -1,
+        "batente vertical",
+        "foco e paralaxe, imobilidade não aferida"
+      ],
+      "L": [
+        "light",
+        [
+          1480,
+          340,
+          60,
+          60
+        ],
+        null,
+        null,
+        "brilho da parede",
+        "sombra e exposição, não mede posição"
+      ],
+      "A0": [
+        "housing",
+        [
+          1240,
+          352,
+          70,
+          32
+        ],
+        "x",
+        1,
+        "silhueta em 00A",
+        "curvatura e fendas na carcaça"
+      ],
+      "A1": [
+        "housing",
+        [
+          1264,
+          370,
+          40,
+          14
+        ],
+        "x",
+        1,
+        "silhueta direita da carcaça",
+        "curvatura, reflexos, sombras e proximidade das ranhuras"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "central": [
+        1839,
+        2319,
+        "centro temporal, estabilidade operacional não confirmada"
+      ]
+    },
+    "main": "central",
+    "pts_sha256": "09190d5cd1165f6290b564fe2c7e717cc61060fc68e4803641ac7be2657e2aa9",
+    "visual_sha256": "adf6edbdaaf6b8b75e81939d3511c63007ba280a30e2065cce0f76e100fb4e05"
+  },
+  "V7283": {
+    "sha256": "B1A9DC23E1B16CBE9E3A289D7B69DF5CE62855E5202CE46FC73205F65758F836",
+    "decision": "triagem separada de carcaça, suporte e pás",
+    "control": "V7280",
+    "rois": {
+      "A": [
+        "housing",
+        [
+          1252,
+          388,
+          54,
+          14
+        ],
+        "x",
+        1,
+        "silhueta no trecho mais vertical",
+        "região próxima à curvatura e reflexos internos, verificar unicidade"
+      ],
+      "S": [
+        "post",
+        [
+          1190,
+          708,
+          130,
+          32
+        ],
+        "x",
+        1,
+        "suporte inclinado",
+        "apenas inspeção se oblíquo, sem validar normal"
+      ],
+      "P": [
+        "blades",
+        [
+          432,
+          380,
+          104,
+          104
+        ],
+        null,
+        null,
+        "modulação visual das pás",
+        "grade e sombras, não identifica eixo, RPM ou carcaça"
+      ],
+      "F": [
+        "ref",
+        [
+          1672,
+          344,
+          76,
+          48
+        ],
+        "x",
+        -1,
+        "batente vertical",
+        "foco e paralaxe, imobilidade não aferida"
+      ],
+      "L": [
+        "light",
+        [
+          1480,
+          340,
+          60,
+          60
+        ],
+        null,
+        null,
+        "brilho da parede",
+        "sombra e exposição, não mede posição"
+      ],
+      "A0": [
+        "housing",
+        [
+          1240,
+          352,
+          70,
+          32
+        ],
+        "x",
+        1,
+        "silhueta em 00A",
+        "curvatura e fendas na carcaça"
+      ],
+      "A1": [
+        "housing",
+        [
+          1264,
+          370,
+          40,
+          14
+        ],
+        "x",
+        1,
+        "silhueta direita da carcaça",
+        "curvatura, reflexos, sombras e proximidade das ranhuras"
+      ]
+    },
+    "required": [
+      "A",
+      "F"
+    ],
+    "windows": {
+      "central": [
+        1654,
+        2134,
+        "centro temporal, estabilidade operacional não confirmada"
+      ]
+    },
+    "main": "central",
+    "pts_sha256": "b296555efa1bdbcfe9f19839e0fc482fcf96f31de3258f858b8c1c46b6789307",
+    "visual_sha256": "836808e92d21fc0cbd5d2799976324f9d92e30fc25578cc41d29cf1a1a28c9c6"
+  }
+}
