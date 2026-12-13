@@ -34,6 +34,19 @@ def test_large_motion_cannot_pass_even_with_zero_gain_error():
     assert row["status"] == "limit"
 
 
+def test_clipping_inside_linear_bound_is_a_failure_even_for_large_case():
+    from src.evm_validation import Case, measure, render
+
+    case = Case("large", peak=1)
+    frames, truth = render(case)
+    output, _ = render(Case("ideal", peak=2))
+    output[240, 0, 0] = 1.01
+    row, _ = measure(case, frames, output, truth, 1)
+    assert row["linear"] and row["clipping"] > 0
+    assert row["gain"] == pytest.approx(2, abs=1e-3)
+    assert row["status"] == "fail"
+
+
 def test_temporal_comparison_includes_entire_useful_interval():
     from src.ruler_study import sensitivity
 

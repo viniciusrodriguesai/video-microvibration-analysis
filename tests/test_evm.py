@@ -92,6 +92,14 @@ def test_linearity_uses_peak_and_strict_boundary():
     assert not linearity([.5], 7, 32)
 
 
+def test_linearity_handles_signed_minimum_without_overflow():
+    from src.evm import linearity
+
+    assert not linearity(np.array([-128, 0], dtype=np.int8), 10, 32)
+    with pytest.raises(ValueError):
+        linearity([.1j], 1, 32)
+
+
 def test_large_translation_gain_departs_from_nominal():
     from src.evm import amplify, linearity
     from src.temporal import Band

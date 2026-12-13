@@ -147,10 +147,13 @@ def _synthesize(video, dimensions, active, details, alpha, remaining, progress):
 def linearity(displacement, alpha, wavelength):
     """Wu's approximate bound for a known sinusoidal spatial component."""
     d = np.asarray(displacement)
-    if (np.ma.is_masked(displacement) or not d.size or not np.isfinite(d).all()
+    if (np.ma.is_masked(displacement) or not d.size or d.dtype.kind not in "iuf"
+            or not np.isfinite(d).all()
             or not (isfinite(alpha) and alpha >= 0 and isfinite(wavelength) and wavelength > 0)):
         raise ValueError("Excursão, ganho ou comprimento de onda inválido")
-    return float(np.max(np.abs(d))) < wavelength/(8*(1+alpha))
+    # Take the absolute value after conversion, including the signed integer minimum.
+    peak = float(np.max(np.abs(d.astype(np.float64, copy=False))))
+    return peak < wavelength/(8*(1+alpha))
 
 
 def clipping(video):

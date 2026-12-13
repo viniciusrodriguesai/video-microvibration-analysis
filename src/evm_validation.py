@@ -78,8 +78,10 @@ def measure(case, video, result, truth, alpha):
     # Ideal translated luminance, before quantization, including harmonic distortion.
     model = .5+.3*np.cos(2*np.pi*(np.arange(128)-reference[:, None])/case.wavelength)
     error = _rms(output-model[:, None, :])
-    if not bounded or clipped:
+    if not bounded:
         status = "limit"
+    elif clipped:
+        status = "fail"
     elif not case.peak:
         status = "control" if (out_rms <= .01 and (case.noise or change <= 1e-5)) else "fail"
     elif gain is None or abs(gain/expected-1) > .15 or abs(peak-case.frequency) > target.df/2:
@@ -116,7 +118,7 @@ def validate(output):
         monitor.record("end", True)
     _save_rows(output/"gains.csv", rows)
     failures = [r for r in rows if r["status"] == "fail" or
-                (r["status"] == "limit" and r["name"] != "large") or
+                ((r["status"] == "limit") != (r["name"] == "large" and r["alpha"] in (5, 10))) or
                 (r["alpha"] == 0 and r["max_change"] != 0)]
     write_json(output/"validation.json", dict(rows=len(rows), failures=failures, fps=FPS,
                                              band=asdict(BAND), weights=WEIGHTS, passed=not failures))
