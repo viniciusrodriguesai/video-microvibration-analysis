@@ -1,20 +1,22 @@
 # Status do projeto
 
-## 2026-12-13 · CP07 · Consolidação local, aguardando aprovação
+## 2026-12-13 · CP07 · Otimização computacional aprovada no domínio ensaiado
 
-- [Comparação e rubrica](docs/cp06_07.md) com diagnóstico de 77,50/100.
+- O aluno aprovou o CP07 (`78d5ea8`) como otimização computacional validada
+  no domínio ensaiado. [Comparação e rubrica](docs/cp06_07.md) com diagnóstico de 77,50/100.
   G4 e G5 ampliado aprovados no domínio ensaiado. G6 bloqueado na régua e
   no ventilador. Nenhum vídeo real amplificado foi publicado.
 - Desempenho aprovado no recorte sintético, 2,17× com memória equivalente.
   Reprodutibilidade numérica aprovada na venv local. A reprodução experimental
   depende do cache privado. [Regressão](docs/evidencias/fortaleza_06_07/regression.txt)
   com 186 testes aprovados, 174 anteriores e 12 novos.
-- CP06 e CP07 locais. GitHub em `d9bf17e`. Pendentes aprovação, publicação
-  e fechamento acadêmico. Prompt 08 não iniciado.
+- CP06 e CP07 locais. GitHub em `d9bf17e`. A publicação aguarda autorização.
+  Fechamento acadêmico pendente. Prompt 08 não iniciado.
 
-## 2026-12-13 · CP06 · Investigação experimental concluída
+## 2026-12-13 · CP06 · Investigação experimental concluída e aprovada
 
-- [Resultados](docs/cp06_07.md) com 16 testes específicos aprovados. G6 bloqueado
+- O aluno aprovou o CP06 (`7e02710`) como investigação experimental concluída.
+  [Resultados](docs/cp06_07.md) com 16 testes específicos aprovados. G6 bloqueado
   para a régua (cauda de 1,19% no melhor contraste novo) e para o ventilador
   (suporte rastreável, coincidência com as pás e controle da carcaça inválido).
 
