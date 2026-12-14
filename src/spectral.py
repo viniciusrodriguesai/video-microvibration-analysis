@@ -37,7 +37,18 @@ def spectrum(samples, fs: float, *, linear: bool = False) -> Spectrum:
     if (raw.ndim != 1 or raw.size < 8 or raw.dtype.kind not in "iuf"
             or not np.isfinite(raw).all() or not np.isfinite(fs) or fs <= 0):
         raise ValueError("Série real completa e taxa positiva finita necessárias")
-    x = raw.astype(float)
+    try:
+        with np.errstate(over="raise", invalid="raise", divide="raise"):
+            result = _estimate(raw.astype(float), fs, linear)
+    except (FloatingPointError, OverflowError) as exc:
+        raise ValueError("Espectro fora da faixa numérica") from exc
+    if not (np.isfinite(result.freq).all() and np.isfinite(result.amplitude).all()
+            and np.isfinite(result.psd).all() and np.isfinite([result.rms, result.ptp]).all()):
+        raise ValueError("Espectro não finito")
+    return result
+
+
+def _estimate(x, fs, linear):
     n = x.size
     x -= x.mean()
     if linear:

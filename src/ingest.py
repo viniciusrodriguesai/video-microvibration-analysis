@@ -42,6 +42,8 @@ def crop(frame, box):
 
 def cadence(pts, upper):
     """Return integrity alarms separately from band-dependent usability."""
+    if np.ma.is_masked(pts):
+        raise ValueError("PTS ausentes")
     ticks = np.asarray(pts)
     if (ticks.ndim != 1 or ticks.size < 2 or ticks.dtype.kind not in "iu"
             or not math.isfinite(upper) or upper <= 0):

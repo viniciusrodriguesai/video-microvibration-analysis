@@ -20,8 +20,15 @@ class Edge:
         return self.position is not None
 
 
+def _coordinates(values):
+    """Check before conversion, which would discard masks or imaginary parts."""
+    if np.ma.is_masked(values) or np.asarray(values).dtype.kind not in "iuf":
+        raise ValueError("Coordenadas reais completas necessárias")
+    return np.asarray(values, dtype=float)
+
+
 def _unit(normal):
-    n = np.asarray(normal, dtype=float)
+    n = _coordinates(normal)
     if n.shape != (2,) or not np.isclose(n @ n, 1, rtol=0, atol=1e-8):
         raise ValueError("Normal unitária (x,y) necessária")
     return n
@@ -46,7 +53,7 @@ def _profiles(frame, n):
 def locate(frame, normal, polarity, origin=(0, 0)) -> Edge:
     """Gradient centroid of one edge. Invalid frames retain a reason and no position."""
     n = _unit(normal)
-    origin = np.asarray(origin, dtype=float)
+    origin = _coordinates(origin)
     if polarity not in (-1, 1) or origin.shape != (2,) or not np.isfinite(origin).all():
         raise ValueError("Origem ou polaridade inválida")
     if np.ma.is_masked(frame):
@@ -103,9 +110,7 @@ def compensate(target, reference, normal, ref_normal, *, translation_verified=Fa
         _unit(normal), _unit(ref_normal), rtol=0, atol=1e-8
     ):
         raise ValueError("Translação comum ou normais incompatíveis")
-    if np.ma.is_masked(target) or np.ma.is_masked(reference):
-        raise ValueError("Trajetória incompleta")
-    a, b = np.asarray(target, float), np.asarray(reference, float)
+    a, b = _coordinates(target), _coordinates(reference)
     if a.ndim != 1 or not a.size or a.shape != b.shape or not np.isfinite([a, b]).all():
         raise ValueError("Trajetórias incompatíveis")
     return a-b
