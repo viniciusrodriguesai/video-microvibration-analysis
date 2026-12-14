@@ -1,0 +1,25 @@
+{
+  "cp01": "3d4d19ee8de283e2a1f86208d98f00745de25a89172e1edc109d3c1f073f257e",
+  "cp02": "deffa8ca660b7f69d2b083aabd601d1410c94d8e2ee1bfcfe2f23246f9709d86",
+  "cp06": "4fc2377d2442e1f75bcf85544308852f1cc9c2956b1098ab4491334b013a1a09",
+  "readback_sha256": "a6bd29975442168b1fa612eef74f7393e72f73cb33bbc3b11d10b1d25efb20ac",
+  "source_sha256": "1f65152daf0f4036fe24895878caa298550ae39c393dec9e21b53b51e58469a8",
+  "rows": {
+    "edges": 102,
+    "light": 68,
+    "transfer": 14,
+    "points": 147,
+    "common": 13
+  },
+  "tables": {
+    "edges": "386c542b6f8ad1767a08250be6aeb2aed33d9047de808182dc1994c788fcb42e",
+    "light": "93a08bbb1443864f43c20c9dd8549f7ffc9746240cb804437ddfd1598932a1bf",
+    "transfer": "866395c43da96504919488f8b5a01f7f62a5a6d7361bf001400bbe61a3573395",
+    "points": "f826bb2011206eab6b0888801f2ea012f0ed6db6ca771f333e73dd7fd27d4b0a",
+    "common": "dfdff36b98fcec0d377fcb5aa65a458c8b95eaf80f231b0ed164df8660be9dd0"
+  },
+  "physical_scale": null,
+  "floor_transfer": null,
+  "compensated": false,
+  "field_evm": false
+}

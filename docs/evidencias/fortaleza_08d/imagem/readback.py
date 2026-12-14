@@ -209,6 +209,29 @@ def recover(previous, tag, dest, start, stop, pts, regions):
                 tracks_sha256=INTERRUPTED[tag])
 
 
+def reuse_closed(previous, tag, dest, start, stop, pts, regions):
+    """Resume after a technical stop. Require the per-window receipt as well as CP01."""
+    clip = tag.split("_")[0]
+    log = [r["id"] for r in rows(previous/"memory.csv")]
+    require(log.count(tag) == 1 and log.index(clip+"_sealed") < log.index(tag),
+            "Janela não fechada")
+    receipt = json.loads((previous/(tag+".json")).read_text(encoding="utf8"))
+    path = previous/dest.name
+    expected = (stop-start)*sum(b[2]*b[3] for b, *_ in regions.values())
+    require((receipt["start"], receipt["stop"], receipt["frames"], receipt["pixels_equal"])
+            == (start, stop, 480, expected) and sha256(path) == receipt["tracks_sha256"],
+            "Selo de janela divergente")
+    if tag in INTERRUPTED and receipt["first_grab"] is None:
+        require(receipt["tracks_sha256"] == INTERRUPTED[tag], "Janela inicial divergente")
+    else:
+        require(0 <= receipt["first_grab"] <= start and
+                0 <= receipt["max_pts_error_ticks"] <= 1e-6, "Âncora PTS inválida")
+    validate_tracks(path, clip, start, stop, pts)
+    shutil.copyfile(path, dest)
+    require(sha256(dest) == receipt["tracks_sha256"], "Cópia alterada")
+    return dict(receipt, resumed=True)
+
+
 def run(raw, syn, out, previous=None):
     cv2.setNumThreads(1)
     out.mkdir(parents=True)
@@ -250,7 +273,9 @@ def run(raw, syn, out, previous=None):
                 regions = edges(folder, info, plan, start, stop, history)
                 tag = clip+"_"+name
                 dest = out/(tag+".csv")
-                if previous is not None and tag in INTERRUPTED:
+                if previous is not None and (previous/(tag+".json")).is_file():
+                    audit[tag] = reuse_closed(previous, tag, dest, start, stop, pts, regions)
+                elif previous is not None and tag in INTERRUPTED:
                     audit[tag] = recover(previous, tag, dest, start, stop, pts, regions)
                 else:
                     audit[tag] = read_window(path, info, pts, start, stop, regions, monitor, dest)

@@ -1,0 +1,11 @@
+clip,cp01,interval,cp01_screen,samples,pts,read_windows
+R7270,"exploratório curto, enquadramento do controle diferente",R7270-420-516,False,0 963 1925,1926,0
+R7271,"grandes flexões excluídas da janela estreita, cauda exploratória",R7271-336-576,False,0 961 1921,1922,0
+R7272,"deriva, sem controle integral ou pareamento automático",R7272-829-1069,False,0 949 1897,1898,0
+R7273,"controle local provável, compromisso de comparar também o centro",R7273-2640-3120,True,0 1878 3755,3756,2
+R7274,"alvo pós-coleta pelo enquadramento comum com R7273, sem liberação física",R7274-960-1440,True,0 1882 3764,3765,1
+R7275,"alternativa já vista, sem validação independente",R7275-684-1080,False,0 1855 3709,3710,0
+V7280,"controle visual condicional das pás, sem comprovar desligamento",V7280-1664-2144,True,0 1904 3807,3808,1
+V7281,"triagem separada de carcaça, suporte e pás",V7281-1661-2141,False,0 1901 3801,3802,1
+V7282,"triagem separada de carcaça, suporte e pás",V7282-1839-2319,False,0 2079 4157,4158,1
+V7283,"triagem separada de carcaça, suporte e pás",V7283-1654-2134,False,0 1894 3787,3788,1
