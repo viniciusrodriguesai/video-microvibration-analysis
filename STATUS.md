@@ -1,5 +1,17 @@
 # Status do projeto
 
+## 2026-12-14 · CP08B · Local review pending
+
+- [Results, rubric and gates](docs/cp08b.md) · [Protocol](docs/cp08b-protocol.md)
+  · [Public reproduction](docs/cp08b-reproduction.md) · [Future design only](docs/cp08c-proposal.md).
+- [253 tests passed](docs/evidencias/fortaleza_08b/regression.txt) on the clean
+  tracked tree at `fa6c3e9`. GitHub Actions has not run. Proposed 79.75/100.
+- Spatial and precision checks passed in scope. Local illumination can mimic
+  motion. Ten edge challenges failed. No field promotion. G0 and file G1 retain
+  reservations, physical G1 and G6 remain blocked, G3 is inconclusive, G2/G4/G5
+  hold within their validated domains and G7/G8 remain pending.
+- CP08B is local pending explicit approval. No CP08C trial was started.
+
 ## 2026-12-13 · CP08A · Approved within the reported scope
 
 - [Audit reconciliation, scores and gate map](docs/cp08a.md) · [Evidence index](docs/evidencias/README.md).

@@ -1,5 +1,10 @@
 # Evidências do Projeto Fortaleza
 
+- [CP08B · Focused synthetic checks](../cp08b.md) · [Protocol](../cp08b-protocol.md) · [Regression](fortaleza_08b/regression.txt)
+  · [Edges](fortaleza_08b/synthetic/edges.csv) · [Textures](fortaleza_08b/synthetic/spatial.csv)
+  · [Spectra](fortaleza_08b/synthetic/tones.csv) · [Precision](fortaleza_08b/synthetic/precision.csv)
+  · [Timing](fortaleza_08b/pilot/trials.csv) · [Reproduction](../cp08b-reproduction.md)
+
 - [CP08A · Audit reconciliation and checkpoint map](../cp08a.md) · [Regression](fortaleza_08a/regression.txt)
 
 - [CP08 · Pacote científico e roteiros](fortaleza_08/README.md)

@@ -1,0 +1,11 @@
+Revision fa6c3e945c8987b89fe75e623e1fcaf6c90538e4
+Clean git archive, 181 tracked files, existing project venv
+Started 2026-12-14T09:06:01.2815312-03:00
+OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONUTF8=1 MPLBACKEND=Agg
+python -B -m pytest -p no:cacheprovider -o addopts= --rootdir=. -q tests
+........................................................................ [ 28%]
+........................................................................ [ 56%]
+........................................................................ [ 85%]
+.....................................                                    [100%]
+253 passed in 69.44s (0:01:09)
+Exit 0

@@ -3,8 +3,12 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
-O [CP08](docs/cp08.md) reúne a auditoria científica e técnica, em revisão pelo
-aluno. O [pacote científico](docs/evidencias/fortaleza_08/README.md) traz
+O [CP08A](docs/cp08a.md) foi aprovado no escopo reportado. O [CP08B](docs/cp08b.md)
+aguarda aprovação. Consulte os [comandos de reprodução sintética no Windows](docs/cp08b-reproduction.md)
+e o [manifesto de versões](requirements-win311.lock). A execução no GitHub Actions está pendente.
+
+O [CP08](docs/cp08.md) reúne a auditoria científica e técnica.
+O [pacote científico](docs/evidencias/fortaleza_08/README.md) traz
 equações, [resultados e gráficos](docs/evidencias/fortaleza_08/resultados.md)
 e roteiros para o relatório e a apresentação. A validação quantitativa da EVM
 é sintética. G1 físico e G6 permanecem bloqueados nas gravações reais.

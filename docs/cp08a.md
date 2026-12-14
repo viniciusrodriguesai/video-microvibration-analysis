@@ -1,5 +1,9 @@
 # Fortaleza CP08A · Audit reconciliation
 
+**Approved at 78.25/100 in the reported scope.** Published through `2d04a82`.
+See the [approval record](../STATUS.md) and [CP08B follow-up](cp08b.md).
+The original assessment below records the review state at handoff.
+
 13 December 2026 · Local checkpoint for student review. The independent audit covered CP07 at `c0562f6` (audit SHA-256 `021658122f7901417e0f08ba6100782f5e1222a99838747a3d3701a55d7fb49c`). The student approved [CP08](cp08.md) within its scientific and technical scope. GitHub main advanced by fast-forward through `add1b3e`, `4ea6499` and `74d8964` only. The remote tip matched `74d8964da22cf1ba3abfaa8c4f52e8e64b114774`. The outgoing changes contained source, tests and public documentation. The author identity was already public. No original footage, cache, private paths or credentials were added.
 
 ## Diagnostic score
