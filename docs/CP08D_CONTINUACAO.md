@@ -1,5 +1,8 @@
 # Fortaleza · CP08D interrompido em 14/12/2026
 
+> Registro histórico da interrupção. A retomada e a decisão final local
+> estão no [parecer CP08D](cp08d.md). Publicação pendente de aprovação.
+
 **Progresso estimado de 50% da investigação.** O objetivo é recuperar evidências
 das dez gravações e buscar a maior nota defensável na rubrica original, sem
 alterar os critérios. A última avaliação concluída é [CP08C](cp08c.md),

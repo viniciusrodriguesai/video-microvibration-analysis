@@ -1,0 +1,71 @@
+{
+  "commit": "78cd0e852d560baeab556c135d9ecfac01310767",
+  "platform": "Windows x64",
+  "python": "3.11.0",
+  "lock_sha256": "960ecc6abc7e941bd5087901761681a8761c082ec26b7cdf863eb73b5cab8830",
+  "pinned": 18,
+  "pip_check": 0,
+  "pytest_passed": 274,
+  "pytest_seconds": 27.22,
+  "full_runs": 1,
+  "ci_reference": "63a389402308e1eeebf1d73296c18f8a0732b9ad",
+  "ci_reference_passed": 255,
+  "t00": {
+    "tipo": "validacao_sintetica",
+    "fps_sintetico": 120.0,
+    "frequencia_configurada_hz": 5.0,
+    "frequencia_recuperada_hz": 5.0,
+    "passo_espectral_hz": 0.25,
+    "vibracao_rms_px": 0.49676199601386656,
+    "controle_rms_px": 0.05114359068474663,
+    "frequencia_aprovada": true,
+    "controle_aprovado": true,
+    "aprovado": true
+  },
+  "t00_frames": {
+    "vibracao": 480,
+    "controle": 480
+  },
+  "identical_to_cp01": {
+    "synthetic/config.json": "baa48d6aec95185dc2aa578f97fd308a857888e3eb2d66699e29c4404fdb5150",
+    "synthetic/controle.avi": "6ea38f6f4d583e8e09a1b14a6b546dc25a28278acb5c4f7deec500b3e8567342",
+    "synthetic/vibracao.avi": "ab9537a0b70cbea841466a383c51f4f3e963911a7059b3b8b5fa2e2b66ddce6d",
+    "validation/validacao.json": "7daf44d0d58514f564dde9f2e5628a95d31e029bad6b7bbeaf7e775bf01fea7e",
+    "validation/controle/frame_000000.png": "4e8079bda347923038b3766b6499459a751bb69b25e14ff89c91de6b76a715ce",
+    "validation/controle/frame_000240.png": "654be4a7c3f73cb478bad26e3fbda926a2015e93cdd050dd7218e33b1e6678f4",
+    "validation/controle/frame_000479.png": "6f63d952a2ccbef365e7b905ce118ebffffed07d014fd2db8f7f3f3f94fb8930",
+    "validation/controle/inspecao.json": "411a99b5d61c874050372fd1c33dd4c471ca0739caa4a7599b3a1ef337aa3169",
+    "validation/controle/rois.png": "1fd250ec23bc7bae0cdb1b084b1dea3aa91046fc78bbd4353c363763e143f98d",
+    "validation/vibracao/frame_000000.png": "4e8079bda347923038b3766b6499459a751bb69b25e14ff89c91de6b76a715ce",
+    "validation/vibracao/frame_000240.png": "654be4a7c3f73cb478bad26e3fbda926a2015e93cdd050dd7218e33b1e6678f4",
+    "validation/vibracao/frame_000479.png": "cdc7ceee00e0cd4311ca378727df091a02c0ec2b9b43b3db2f59a1ab50a7acf6",
+    "validation/vibracao/inspecao.json": "411a99b5d61c874050372fd1c33dd4c471ca0739caa4a7599b3a1ef337aa3169",
+    "validation/vibracao/rois.png": "1fd250ec23bc7bae0cdb1b084b1dea3aa91046fc78bbd4353c363763e143f98d"
+  },
+  "telemetry": {
+    "readback": {
+      "peak_MiB": 174.26953125,
+      "min_free_MiB": 1395.25390625,
+      "limit_MiB": 725.818359375,
+      "last": "R7273_tardia"
+    },
+    "readback02": {
+      "peak_MiB": 181.1484375,
+      "min_free_MiB": 384.328125,
+      "limit_MiB": 768.0,
+      "last": "V7282"
+    },
+    "readback03": {
+      "peak_MiB": 182.1171875,
+      "min_free_MiB": 1258.40625,
+      "limit_MiB": 590.7287109375001,
+      "last": "end"
+    },
+    "compare01": {
+      "peak_MiB": 141.1328125,
+      "min_free_MiB": 929.6875,
+      "limit_MiB": 607.5826171875,
+      "last": "end"
+    }
+  }
+}
