@@ -227,3 +227,12 @@ __marimo__/
 !/data/raw/manifest.csv
 /outputs/*
 !/outputs/.gitkeep
+
+# Guard against misplaced footage and crop caches on case-sensitive hosts too.
+*.[mM][oO][vV]
+*.[mM][pP]4
+*.[mM]4[vV]
+*.[aA][vV][iI]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+*.[bB][iI][nN]
