@@ -2,7 +2,6 @@
 
 import json
 import math
-import os
 from pathlib import Path
 
 import cv2
@@ -10,7 +9,7 @@ import numpy as np
 from scipy.signal import periodogram
 
 from .synthetic import CONTROL_VIDEO, MOVING_VIDEO, SyntheticConfig
-from .video import inspection_output, manifest_row, open_video, write_json, write_manifest
+from .video import default_origin, inspection_output, manifest_row, open_video, write_json, write_manifest
 
 
 def edge_trace(path: Path, roi: tuple[int, int, int, int]) -> np.ndarray:
@@ -68,12 +67,12 @@ def validate_pair(source: Path, output: Path) -> dict:
     rows = [
         manifest_row(
             "sintetico-vibracao", "sintetico_vibracao", moving_info,
-            Path(os.path.relpath(moving_path)).as_posix(),
+            default_origin(moving_path),
             f"Gerado a {config.frequency_hz:g} Hz e amplitude de {config.amplitude_px:g} px. {common_notes}",
         ),
         manifest_row(
             "sintetico-controle", "sintetico_controle", control_info,
-            Path(os.path.relpath(control_path)).as_posix(),
+            default_origin(control_path),
             f"Amplitude de 0 px; controle estático. {common_notes}",
         ),
     ]

@@ -2,13 +2,12 @@
 
 import argparse
 import json
-import os
 from pathlib import Path
 
 import cv2
 
 from .synthetic import SyntheticConfig, generate_pair
-from .video import inspection_output, manifest_row, positive_metadata, write_manifest
+from .video import default_origin, inspection_output, manifest_row, positive_metadata, write_manifest
 
 
 def main() -> int:
@@ -78,7 +77,7 @@ def main() -> int:
             if args.capture_fps is not None and positive_metadata(args.capture_fps) is None:
                 raise ValueError("O FPS de captura informado deve ser positivo e finito.")
             info, _ = inspection_output(args.video, args.output)
-            origin = args.origin or Path(os.path.relpath(args.video)).as_posix()
+            origin = args.origin or default_origin(args.video)
             row = manifest_row(args.id, args.condition, info, origin, args.notes, args.capture_fps)
             write_manifest(args.output / "manifest.csv", [row])
         elif args.command == "ingest":

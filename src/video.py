@@ -3,6 +3,7 @@
 import csv
 import json
 import math
+import os
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -165,6 +166,15 @@ def save_png(path: Path, frame: np.ndarray) -> None:
     if not ok:
         raise OSError(f"Não foi possível codificar o PNG: {path}")
     path.write_bytes(encoded.tobytes())
+
+
+def default_origin(path: Path) -> str:
+    """Use a relative origin without exposing absolute paths across Windows drives."""
+    try:
+        return Path(os.path.relpath(path)).as_posix()
+    except ValueError:
+        # Windows cannot express a path relative to a different drive or share.
+        return path.name
 
 
 def manifest_row(

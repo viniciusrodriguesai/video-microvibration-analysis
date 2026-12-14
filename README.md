@@ -3,9 +3,10 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
-O [CP08A](docs/cp08a.md) foi aprovado no escopo reportado. O [CP08B](docs/cp08b.md)
-aguarda aprovação. Consulte os [comandos de reprodução sintética no Windows](docs/cp08b-reproduction.md)
-e o [manifesto de versões](requirements-win311.lock). A execução no GitHub Actions está pendente.
+O [CP08B](docs/cp08b.md) foi aprovado e publicado no escopo reportado.
+Consulte o [registro da primeira execução da CI](STATUS.md),
+os [comandos de reprodução sintética no Windows](docs/cp08b-reproduction.md)
+e o [manifesto de versões](requirements-win311.lock).
 
 O [CP08](docs/cp08.md) reúne a auditoria científica e técnica.
 O [pacote científico](docs/evidencias/fortaleza_08/README.md) traz

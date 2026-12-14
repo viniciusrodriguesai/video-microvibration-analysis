@@ -1,5 +1,7 @@
 import csv
 import json
+import ntpath
+import os
 
 import cv2
 import numpy as np
@@ -96,6 +98,30 @@ def test_control_is_pixel_static_without_noise(tmp_path):
     assert not np.array_equal(moving[0], moving[max(moving)])
     with pytest.raises(FileExistsError):
         generate_pair(source, config)
+
+
+@pytest.mark.parametrize("command", ["inspect", "validate"])
+def test_cross_drive_manifest_omits_private_directories(short_pair, tmp_path, monkeypatch, command):
+    source, _ = short_pair
+    output = tmp_path / command
+    video = source / MOVING_VIDEO
+    args = (["inspect", str(video), str(output), "--id", "sample", "--condition", "synthetic"]
+            if command == "inspect" else ["validate", str(source), str(output)])
+    relpath = os.path.relpath
+    windows_relpath = ntpath.relpath
+
+    def other_drive(path, *args, **kwargs):
+        if path in (video, source / CONTROL_VIDEO):
+            return windows_relpath("C:/private/" + path.name, "D:/project")
+        return relpath(path, *args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os.path, "relpath", other_drive)
+        patch.setattr("sys.argv", ["src", *args])
+        assert main() == 0
+    with (output / "manifest.csv").open(encoding="utf-8", newline="") as handle:
+        names = [row["origem"] for row in csv.DictReader(handle)]
+    assert names == ([MOVING_VIDEO] if command == "inspect" else [MOVING_VIDEO, CONTROL_VIDEO])
 
 
 @pytest.mark.parametrize("kwargs", [{"fps": 0}, {"frequency_hz": 60}, {"noise_std": -1}])

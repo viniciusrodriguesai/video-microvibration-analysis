@@ -10,6 +10,11 @@
 
 `fps_arquivo` vem dos metadados que o OpenCV lê. Em câmera lenta, esse valor pode indicar a cadência de reprodução. Deixe `fps_captura_informado` vazio se a taxa física ainda estiver pendente e confirme a relação entre a captura e os frames do arquivo antes de estimar uma frequência física. Cortes, duplicação de frames, transcodificação e variação da cadência podem afetar essa relação.
 
+Em `inspect` e `validate`, a origem padrão é relativa ao diretório de execução.
+Se o vídeo estiver em outra unidade do Windows, o manifesto guarda apenas o nome
+do arquivo. Em `inspect`, use `--origin` para distinguir arquivos homônimos com
+identificadores que não exponham diretórios privados.
+
 ## Validação inicial com vídeos sintéticos
 
 `generate` cria dois arquivos AVI com codec FFV1, resolução de 192×128 e `config.json`. A borda se move horizontalmente com deslocamento senoidal no vídeo de vibração. A amplitude é o deslocamento de pico em pixels e pode ser fracionária. O controle tem deslocamento zero. Ambos recebem ruído gaussiano com o desvio padrão informado em níveis de intensidade, antes do arredondamento para 8 bits. A semente controla a repetibilidade. O número de frames é o inteiro mais próximo de FPS × duração.

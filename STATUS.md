@@ -1,16 +1,27 @@
 # Status do projeto
 
-## 2026-12-14 · CP08B · Local review pending
+## 2026-12-14 · CP08B · Approved within the reported scope
 
 - [Results, rubric and gates](docs/cp08b.md) · [Protocol](docs/cp08b-protocol.md)
   · [Public reproduction](docs/cp08b-reproduction.md) · [Future design only](docs/cp08c-proposal.md).
 - [253 tests passed](docs/evidencias/fortaleza_08b/regression.txt) on the clean
-  tracked tree at `fa6c3e9`. GitHub Actions has not run. Proposed 79.75/100.
+  tracked tree at `fa6c3e9`. Approved score 79.75/100. Verified the public
+  fast-forward from `2d04a82` through `409f48b`, `057775a`, `6f174a8`, `fa6c3e9`
+  and `e9f6c749c59be67207bb2444ab95f1220b37daca` after reviewing 27 paths.
 - Spatial and precision checks passed in scope. Local illumination can mimic
   motion. Ten edge challenges failed. No field promotion. G0 and file G1 retain
   reservations, physical G1 and G6 remain blocked, G3 is inconclusive, G2/G4/G5
   hold within their validated domains and G7/G8 remain pending.
-- CP08B is local pending explicit approval. No CP08C trial was started.
+- The [first Windows CI run](https://github.com/viniciusrodriguesai/video-microvibration-analysis/actions/runs/49284223873)
+  installed the lock and passed pip check. At `e9f6c74` 250 tests passed and
+  three failed in test_video.py. The checkout and temporary videos were on
+  different drives. Both inspect cases and synthetic validation failed during
+  manifest generation. The CP08B reports describe the earlier pre-push state.
+- Follow-up fix preserves relative paths on the same drive and uses the file
+  name across drives. Explicit inspection origins still take precedence.
+  The two new cases reproduced the failure before the fix. All 11 tests in
+  test_video.py passed locally after the fix. A new CI run is needed to verify
+  the fix on the runner. No CP08C trial was started.
 
 ## 2026-12-13 · CP08A · Approved within the reported scope
 
