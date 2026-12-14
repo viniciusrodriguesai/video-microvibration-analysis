@@ -1,0 +1,5 @@
+clip,variant,model,playback_intent,movie_s,media_ticks,timescale,samples,sample_rate_file,edits,start_tick,rate,same_date_tag,capture_fps,playback_fps,edited_record,physical_s
+R7274,selected,iPhone 14 Pro,0,15.688333333333333,37654,2400,3765,239.9745047006958,1,0,1.0,True,,,,
+R7274,E_metadata_only,iPhone 14 Pro,0,89.5,214800,2400,2685,30.0,1,0,1.0,True,,,,
+R7273,selected,iPhone 14 Pro,0,15.65,37564,2400,3756,239.9744436162283,1,0,1.0,True,,,,
+R7273,E_metadata_only,iPhone 14 Pro,0,89.3,214320,2400,2679,30.0,1,0,1.0,True,,,,

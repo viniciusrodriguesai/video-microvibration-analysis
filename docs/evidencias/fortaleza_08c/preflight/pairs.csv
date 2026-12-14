@@ -1,0 +1,6 @@
+pair,same_file_grid,ratio_without_floor,above_3x_without_floor,synthetic_only_px,applicable_floor_px,separated
+tardia_tardia,False,56.64449169893282,True,0.02182718984415539,,False
+tardia_central,True,15.02373916297153,True,0.02182718984415539,,False
+cauda_cauda,True,20.173532024817487,True,0.02182718984415539,,False
+contexto_contexto,False,56.580161329753125,True,0.02182718984415539,,False
+guarda_cauda_guarda_cauda,True,27.269222155377527,True,0.02182718984415539,,False
