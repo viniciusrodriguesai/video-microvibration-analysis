@@ -1,0 +1,6 @@
+{
+  "analytic_checks": true,
+  "primary_passed": true,
+  "real_evm": false,
+  "scope": "synthetic_only"
+}

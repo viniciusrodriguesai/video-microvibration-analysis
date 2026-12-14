@@ -1,0 +1,27 @@
+{
+  "periodogram_err": 1.1102230246251565e-16,
+  "parseval_err": 1.1102230246251565e-16,
+  "welch_err": 5.551115123125783e-17,
+  "phase_err_rad": 4.884981308350689e-15,
+  "coherence_err": 2.220446049250313e-16,
+  "alternating_coherence": 2.533034076474279e-30,
+  "alias_err": 3.2085445411667024e-13,
+  "acf_err": 1.1102230246251565e-16,
+  "acf_max_lag": 12,
+  "dc_peak": null,
+  "mixture_peak": 20.0,
+  "pure_interpolation_error_bins": 2.523169229107225e-08,
+  "common_tone_coherence": 0.9999999999999998,
+  "common_tone_phase_rad": 1.0471975511966025,
+  "damped": {
+    "damped": true,
+    "solver_ok": true,
+    "evals": 6,
+    "fit_file_hz": 20.19999999999956,
+    "beta_per_file_s": 1.2000000000156616,
+    "bound_1e_5": false,
+    "amplitude_start_px": 1.0000000000062095,
+    "residual_px": 1.919179334620317e-12,
+    "line_residual_px": 0.32302575025454444
+  }
+}

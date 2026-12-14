@@ -1,0 +1,19 @@
+{
+  "protocol": "69425f88c3e61083dda4736e4fff9f02ace66e3539bf4078fedb054ce8a05233",
+  "cp01": "3d4d19ee8de283e2a1f86208d98f00745de25a89172e1edc109d3c1f073f257e",
+  "cp02": "deffa8ca660b7f69d2b083aabd601d1410c94d8e2ee1bfcfe2f23246f9709d86",
+  "cp06": "4fc2377d2442e1f75bcf85544308852f1cc9c2956b1098ab4491334b013a1a09",
+  "records": {
+    "screen": 75,
+    "spectra": 3583,
+    "fit": 18,
+    "stft": 1168,
+    "metrics": 73,
+    "blocks": 406,
+    "cross": 132
+  },
+  "blocked": 2,
+  "physical_hz": null,
+  "mechanical_detection": null,
+  "real_evm": false
+}

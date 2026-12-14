@@ -3,6 +3,10 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
+O [CP08D está interrompido](docs/CP08D_CONTINUACAO.md). O checkpoint parcial
+registra as evidências disponíveis e o ponto de retomada. A última avaliação
+concluída continua sendo a do CP08C.
+
 O [CP08C](docs/cp08c.md) aguarda aprovação. Na régua, o pico candidato
 permanece em 20 Hz de arquivo. O par não cumpriu os pré-requisitos da EVM
 real. O erro B/C de 2,7695% é do ensaio sintético em movimento.

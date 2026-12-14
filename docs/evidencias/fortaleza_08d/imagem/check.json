@@ -1,0 +1,16 @@
+{
+  "permit": {
+    "ZNCC_horizontal": true,
+    "ZNCC_oblique": true,
+    "ZNCC_vertical": true,
+    "LK_x": true,
+    "LK_y": true,
+    "similarity": true
+  },
+  "model_errors_px": [
+    2.7755575615628914e-17,
+    2.7755575615628914e-17
+  ],
+  "synthetic_sha256": "e7c5ec43e01e85b8745e34940f20a13a242bd4391cd6a4832d71dc0787f81697",
+  "source_sha256": "81262b1cd36d020233114b27d2d42954f9e020101fcdb9e063c07f83e15318ae"
+}
