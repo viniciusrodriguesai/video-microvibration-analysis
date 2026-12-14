@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import math
+import shutil
 import sys
 from pathlib import Path
 
@@ -26,6 +27,12 @@ SEAL = "3d4d19ee8de283e2a1f86208d98f00745de25a89172e1edc109d3c1f073f257e"
 RULERS = tuple(f"R727{i}" for i in range(6))
 STUDY = {"R7274": ("tardia",), "R7273": ("central", "tardia"),
          **{i: ("central",) for i in FANS}}
+# Pinned on resumption, not at acquisition. No original end-of-run seal exists.
+INTERRUPTED = {
+    "R7273_central": "f982c95dd7bbc6203e5608e6b0868cad62c33afbe12ae6610c069044378f0738",
+    "R7273_tardia": "3b5a2ac50536e2923b7408aa499db781d8d60048d4bc73272c8a03fbb3558cde",
+}
+LOG_HASH = "84826a3bb0ee2692290a67fd8bd0d0e8a55d7befb8769bd2ad7d8c56b2c1a636"
 POINTS = {
     "R": dict(ponta=(1400, 540, 180, 180), fixacao=(615, 420, 230, 145),
               canto=(50, 700, 210, 200), detalhe=(1640, 260, 120, 140),
@@ -167,7 +174,42 @@ def read_window(path, info, pts, start, stop, regions, monitor, dest):
                 points={key: len(t.points) for key, t in trackers.items()})
 
 
-def run(raw, syn, out):
+def validate_tracks(path, clip, start, stop, pts):
+    records = rows(path)
+    require(len(records) == stop-start == 480, "Extensão incompleta")
+    for i, row in enumerate(records, start):
+        require((int(row["frame"]), int(row["pts2400"])) == (i, pts[i]), "Grade CP01")
+        for key in ("AF" if clip in RULERS else "ASF"):
+            value = row[key+"_shift"]
+            require((value == "" and bool(row[key+"_reason"])) or
+                    (not row[key+"_reason"] and math.isfinite(float(value))), "Validade C2")
+        for key in POINTS[clip[0]]:
+            count = int(row[key+"_valid"])
+            v = [float(row[key+suffix]) for suffix in ("_x", "_y")]
+            require(0 <= count <= 20 and all((math.isfinite if count >= 2 else math.isnan)(x)
+                                             for x in v), "Validade LK")
+    return records
+
+
+def recover(previous, tag, dest, start, stop, pts, regions):
+    log = previous/"memory.csv"
+    path = previous/dest.name
+    require(sha256(log) == LOG_HASH and sha256(path) == INTERRUPTED[tag], "Tentativa alterada")
+    markers = [r["id"] for r in rows(log)]
+    require(markers.count(tag) == 1 and markers.index("R7273_sealed") < markers.index(tag),
+            "Sem registro de fechamento")
+    validate_tracks(path, "R7273", start, stop, pts)
+    shutil.copyfile(path, dest)
+    require(sha256(dest) == INTERRUPTED[tag], "Cópia alterada")
+    # read_window only wrote the CSV after all PTS and pixel comparisons.
+    # Neither the pre-roll nor the maximum sub-tick error was persisted.
+    return dict(start=start, stop=stop, frames=stop-start, first_grab=None,
+                max_pts_error_ticks=None, points=None, resumed=True,
+                pixels_equal=(stop-start)*sum(b[2]*b[3] for b, *_ in regions.values()),
+                tracks_sha256=INTERRUPTED[tag])
+
+
+def run(raw, syn, out, previous=None):
     cv2.setNumThreads(1)
     out.mkdir(parents=True)
     with (out/"memory.csv").open("x", newline="") as stream:
@@ -207,7 +249,14 @@ def run(raw, syn, out):
                     require(plan["windows"]["cauda"][:2] == [stop-240, stop], "Cauda CP02")
                 regions = edges(folder, info, plan, start, stop, history)
                 tag = clip+"_"+name
-                audit[tag] = read_window(path, info, pts, start, stop, regions, monitor, out/(tag+".csv"))
+                dest = out/(tag+".csv")
+                if previous is not None and tag in INTERRUPTED:
+                    audit[tag] = recover(previous, tag, dest, start, stop, pts, regions)
+                else:
+                    audit[tag] = read_window(path, info, pts, start, stop, regions, monitor, dest)
+                    validate_tracks(dest, clip, start, stop, pts)
+                    audit[tag]["resumed"] = False
+                write_json(out/(tag+".json"), audit[tag])
                 monitor.record(tag, True)
                 stream.flush()
                 print(tag, len(regions), "ok", flush=True)
