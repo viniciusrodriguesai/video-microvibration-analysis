@@ -1,5 +1,9 @@
 # Evidências do Projeto Fortaleza
 
+- [CP08C · Parecer da régua](../cp08c.md) · [Suportes reais](fortaleza_08c/preflight/support.csv)
+  · [Espectros](fortaleza_08c/preflight/spectra.csv) · [Cabeçalhos MOV](fortaleza_08c/preflight/headers.csv)
+  · [Contrastes sintéticos](fortaleza_08c/synthetic/contrasts.csv) · [Verificação](fortaleza_08c/verify.py)
+
 - [CP08B · Focused synthetic checks](../cp08b.md) · [Protocol](../cp08b-protocol.md) · [Regression](fortaleza_08b/regression.txt)
   · [Edges](fortaleza_08b/synthetic/edges.csv) · [Textures](fortaleza_08b/synthetic/spatial.csv)
   · [Spectra](fortaleza_08b/synthetic/tones.csv) · [Precision](fortaleza_08b/synthetic/precision.csv)

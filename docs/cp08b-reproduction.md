@@ -62,7 +62,9 @@ credentials, no field assets and no artifact upload. It runs the regression
 including FFV1 tests, small synthetic controls and evidence checks. The longer
 experiment matrix and timing pilot are manual. Local YAML parsing used the
 already installed system PyYAML 6.0.3 separately from project execution.
-GitHub Actions and a fresh dependency installation remain unverified.
+At the time of the original report, GitHub Actions and a fresh installation
+were unverified. The [two subsequent runs](cp08c.md) verified installation,
+exposed a cross-drive bug and confirmed the follow-up fix with 255 passes.
 
 ## Private boundary
 

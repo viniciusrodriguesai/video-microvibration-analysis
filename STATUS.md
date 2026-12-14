@@ -1,6 +1,17 @@
 # Status do projeto
 
-## 2026-12-14 · CP08C · Abertura local
+## 2026-12-14 · CP08C · Aguardando aprovação local
+
+- [Parecer, resultados, rubrica e reprodução](docs/cp08c.md). **79,75/100,
+  recuperação 0,00**. G1 físico e G6 bloqueados, G3 inconclusivo.
+  Os dois suportes passaram em tempo de arquivo e rastreio. Faltam piso
+  transferível, geometria e controle de confundidores. Linearidade do alvo
+  sem suporte. B/C sintético em movimento falhou com 2,7695%. B/C real e
+  ganhos reais interrompidos antes da filtragem. Preservados 1,1890% e
+  4,7388% históricos. Verificadas as tabelas e as diferenças assinadas.
+  Sem alteração de produção, publicação de CP08C ou início do Prompt 09.
+
+### Abertura, aprovação anterior e CI
 
 - O aluno aprovou CP08B no escopo matemático e computacional, 79,75/100,
   com 253 testes na base informada. Na abertura, HEAD, origin/main e

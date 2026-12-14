@@ -3,8 +3,12 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
+O [CP08C](docs/cp08c.md) aguarda aprovação. Na régua, o pico candidato
+permanece em 20 Hz de arquivo. O par não cumpriu os pré-requisitos da EVM
+real. O erro B/C de 2,7695% é do ensaio sintético em movimento.
+
 O [CP08B](docs/cp08b.md) foi aprovado e publicado no escopo reportado.
-Consulte o [registro da primeira execução da CI](STATUS.md),
+Consulte o [registro das duas execuções da CI](STATUS.md),
 os [comandos de reprodução sintética no Windows](docs/cp08b-reproduction.md)
 e o [manifesto de versões](requirements-win311.lock).
 
