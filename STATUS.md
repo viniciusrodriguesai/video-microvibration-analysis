@@ -1,5 +1,33 @@
 # Status do projeto
 
+## 2026-12-14 · CP08C · Abertura local
+
+- O aluno aprovou CP08B no escopo matemático e computacional, 79,75/100,
+  com 253 testes na base informada. Na abertura, HEAD, origin/main e
+  main consultado no GitHub público já coincidiam em
+  `63a389402308e1eeebf1d73296c18f8a0732b9ad`, divergência 0/0.
+  Conferida a cadeia linear `2d04a82 → 409f48b → 057775a → 6f174a8 →
+  fa6c3e9 → e9f6c74 → 63a3894`. Os cinco commits autorizados e a correção
+  seguinte já estavam publicados. Nenhum novo push ou alteração remota.
+  Nos diffs revisados não encontrei mídia, caches, caminhos pessoais
+  ou credenciais expostas. A busca por padrões tem cobertura limitada.
+- [Primeira CI](https://github.com/viniciusrodriguesai/video-microvibration-analysis/actions/runs/49284223873/job/151634559977)
+  em `e9f6c74` com 250 aprovações e 3 falhas. O runner usou duas unidades.
+  O código supôs que havia um caminho relativo entre elas ao criar o manifesto.
+  [Segunda CI](https://github.com/viniciusrodriguesai/video-microvibration-analysis/actions/runs/49285246205/job/151638092235)
+  em `63a3894` com **255 aprovações em 12,77 s**, incluindo os dois testes
+  adicionais. Ambiente, instalação e pip check passaram nas duas execuções.
+- CP08C segue o [protocolo congelado](docs/cp08c-proposal.md) de CP08B,
+  blob `03e90135883da4f773b11b8692a753b39a8fc42c`. Sem busca de janelas.
+  Primeiro conferir as nove configurações sintéticas A/B/C e auxiliares
+  com textura nominal de CP04 (20 Hz, 0,2 px de pico, λ 32 px), controle
+  imóvel, tons periódicos 20/40 Hz e DC, projeção direta e erros G4/T08.
+  Usar o caminho por subtração, direto e de referência. Depois verificar
+  o par selado. A falta de piso aplicável, referência, controle de confundidores
+  ou linearidade no suporte inteiro interrompe o ramo antes da EVM real,
+  inclusive os diagnósticos de fronteira. A autorização de publicação termina
+  em CP08B.
+
 ## 2026-12-14 · CP08B · Approved within the reported scope
 
 - [Results, rubric and gates](docs/cp08b.md) · [Protocol](docs/cp08b-protocol.md)
