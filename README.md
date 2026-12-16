@@ -3,13 +3,22 @@ Computer vision and digital signal processing project for contactless microvibra
 
 ## Etapa atual
 
-O [CP08D está interrompido](docs/CP08D_CONTINUACAO.md). O checkpoint parcial
-registra as evidências disponíveis e o ponto de retomada. A última avaliação
-concluída continua sendo a do CP08C.
+O desenvolvimento científico e computacional foi encerrado com a aprovação
+do [CP11](STATUS.md) em 16/12/2026. A rubrica diagnóstica interna ficou em
+**83,00/100**. G3 permanece quantitativamente inconclusivo. A impressão
+(G7), os ensaios, a gravação, a conferência e a entrega (G8) seguem pendentes.
 
-O [CP08C](docs/cp08c.md) aguarda aprovação. Na régua, o pico candidato
-permanece em 20 Hz de arquivo. O par não cumpriu os pré-requisitos da EVM
-real. O erro B/C de 2,7695% é do ensaio sintético em movimento.
+O [CP08D](docs/cp08d.md) foi concluído e publicado em
+[`6e54e8d`](https://github.com/viniciusrodriguesai/video-microvibration-analysis/commit/6e54e8d2e96b7159addece911fef29dd17f6f20e).
+O [histórico de encerramento](STATUS.md) registra a conclusão após a retomada.
+Na régua, o pico de 20 Hz no tempo do arquivo permanece sem confirmação
+da frequência fundamental mecânica. No ventilador, a modulação do brilho
+das pás limita a interpretação do movimento do suporte. G1 físico e G6
+continuam bloqueados nas duas cenas.
+
+No ensaio sintético com contexto ampliado, a discrepância máxima entre
+correções foi de 0,2083%. O resultado de 2,7695% do [CP08C](docs/cp08c.md)
+permanece válido para a configuração sintética original em movimento.
 
 O [CP08B](docs/cp08b.md) foi aprovado e publicado no escopo reportado.
 Consulte o [registro das duas execuções da CI](STATUS.md),

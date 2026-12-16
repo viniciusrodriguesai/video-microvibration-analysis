@@ -1,6 +1,105 @@
 # Status do projeto
 
-## 2026-12-14 · CP08C · Aguardando aprovação local
+## 2026-12-16 · CP11 aprovado · Desenvolvimento encerrado
+
+O aluno aprovou o CP11 e a rubrica diagnóstica interna de **83,00/100**.
+O desenvolvimento científico e computacional está encerrado. A referência
+científica permanece em `6e54e8d`. Os materiais acadêmicos seguem privados.
+
+CP09, CP09A e CP10 aprovados pelo aluno após revisão independente.
+Auditoria de entrega concluída nos nove itens de conferência. A entrega
+e a gravação individual continuam pendentes. Prazo do vídeo em 17/12/2026
+às 10h de Brasília, com limite de 600 s, incluindo abertura e créditos.
+
+- Relatório definitivo conferido pelo SHA-256 de CP09A, com 17 páginas A4,
+  seis seções, 11 figuras, seis tabelas e nove referências. PDFs abertos e
+  renderizados localmente. Conferidos os resultados centrais, a distinção
+  entre tempo de arquivo e tempo físico e os limites da validação sintética.
+- PDF principal idêntico na renderização às 13 primeiras páginas da versão
+  com cinco apoios. PowerPoint percorreu os 13 slides nas duas versões,
+  sem diferenças visuais nas exportações. O original mantém também quatro
+  recursos ocultos. A cópia principal exclui notas pessoais e o salto para
+  o recurso oculto. MP4 separado conferido integralmente, 180 quadros a
+  30 fps em 6 s. O ZIP anterior é de trabalho e ficou fora da entrega.
+- Roteiro revisto nos slides 05 (FFT e filtro), 09 (ensaio sintético de
+  20 Hz a 1/8 da velocidade) e 11 (ferramentas e testes). Estimativa de
+  9min30s, já com demonstração e transições. Falta cronometrar.
+- Pacote local privado separado por destinatário. Fontes, testes, licença
+  e configuração comparados com a revisão pública `6e54e8d`. Instruções
+  de reprodução incluídas. Nenhum material privado identificado no índice.
+  [CI Windows](https://github.com/viniciusrodriguesai/video-microvibration-analysis/actions/runs/49353042172)
+  confirmada com sucesso. Mantidas as evidências de 274 testes locais
+  em `78cd0e8` e 274 na CI em `6e54e8d`. Sem mudança de produção,
+  novos experimentos ou reexecução da suíte.
+
+### Diagnóstico interno de prontidão
+
+Base aprovada informada de **82,00/100**. A tabela disponível do CP09
+registra 81,75. Para conciliar os 0,25 já aprovados, adota-se como hipótese
+um passo de 95 para 100 em documentação, único peso de 5%. O CP11 acrescenta
+um passo em atendimento ao professor pelos slides principais conferidos
+(parte documental de R09) e pela preparação do código com instruções (R07).
+Sem crédito por impressão, ensaios, exposição gravada ou envio. As avaliações
+qualitativas não entram no cálculo. Esta estimativa não é a nota da disciplina.
+
+| Dimensão | Peso (%) | Base reconstruída | CP11 | Parcela |
+| --- | ---: | ---: | ---: | ---: |
+| Atendimento ao professor | 20 | 65 | 70 | 14,00 |
+| Correção matemática | 15 | 90 | 90 | 13,50 |
+| Implementação computacional | 15 | 95 | 95 | 14,25 |
+| Validação experimental | 15 | 55 | 55 | 8,25 |
+| Qualidade e cobertura dos testes | 10 | 95 | 95 | 9,50 |
+| Reprodutibilidade | 10 | 95 | 95 | 9,50 |
+| Evidências e resultados | 10 | 90 | 90 | 9,00 |
+| Documentação | 5 | 100 | 100 | 5,00 |
+| **Total ponderado** | **100** | **82,00** | **83,00** | **83,00** |
+
+### Portões e requisitos
+
+- G0 com ressalvas. G1 de arquivo com ressalvas e G1 físico bloqueado.
+  G2 aprovado no domínio ensaiado. G3 exploratório e quantitativamente
+  inconclusivo. G4 e G5 aprovados no domínio ensaiado. G6 bloqueado nas
+  duas cenas. R02 e R05 permanecem limitados ao alcance demonstrado.
+- G7 parcial. Identificação, método, contribuição, ferramentas, dificuldades
+  e melhorias documentados (R01, R03, R04 e R06). Código e slides prontos.
+  R08 tem PDF completo e via impressa pendente, salvo dispensa expressa.
+  Confirmar a logística dos anexos e da impressão. O aviso do vídeo não
+  confirma a substituição da via impressa.
+- G8 pendente. Faltam dois ensaios cronometrados, gravação individual,
+  reprodução integral para conferir áudio, tela e duração, entrega e
+  comprovantes (R07 a R10). Nenhum material acadêmico foi enviado ou publicado.
+
+## 2026-12-14 · CP09 · Versão inicial aprovada e posteriormente revisada no CP09A
+
+- Relatório acadêmico individual compilado em A4, com as seis seções
+  solicitadas, 15 páginas, 10 figuras, 6 tabelas e 5 referências. Conferência
+  das evidências, revisão simulada por IA e inspeção das 15 páginas concluídas.
+  Manuscrito e materiais auxiliares permanecem privados e fora do Git.
+- Diagnóstico interno proposto de **81,75/100**, avanço de 1,25 sobre CP08D.
+  Atendimento ao professor de 60 para 65 pelo conteúdo do relatório (+1,00)
+  e documentação de 90 para 95 pela rastreabilidade e revisão (+0,25).
+  Demais notas e pesos mantidos. Não é nota oficial da disciplina.
+- G0 e G1 de arquivo mantêm ressalvas. G2, G4 e G5 permanecem válidos nos
+  domínios ensaiados. G1 físico e G6 bloqueados. G3 somente exploratório,
+  sem aprovação quantitativa. G7 parcial, com impressão, slides e conferência
+  final do pacote pendentes. G8 pendente, sem ensaios, gravação ou entrega
+  aprovados. Nenhum novo experimento, alteração de produção ou reexecução
+  da suíte nesta etapa.
+
+## 2026-12-14 · CP08D · Concluído e publicado
+
+- [Parecer final](docs/cp08d.md) com **80,50/100** na rubrica interna.
+  A conclusão em `6e54e8d2e96b7159addece911fef29dd17f6f20e`, conferida em
+  `origin/main` e no GitHub, sucede o registro de interrupção em `f5faef4`.
+  O contexto ampliado teve discrepância máxima de 0,2083% no sintético.
+  Preservadas as reprovações anteriores no par real e no sintético original.
+- [Regressão local limpa](docs/evidencias/fortaleza_08d/regressao.json)
+  em `78cd0e8` com 274 testes aprovados em 27,22 s. Na
+  [CI Windows de 6e54e8d](https://github.com/viniciusrodriguesai/video-microvibration-analysis/actions/runs/49353042172),
+  274 testes aprovados em 13,70 s. Registros distintos, sem comparação
+  de desempenho entre ambientes.
+
+## 2026-12-14 · CP08C · Concluído e publicado
 
 - [Parecer, resultados, rubrica e reprodução](docs/cp08c.md). **79,75/100,
   recuperação 0,00**. G1 físico e G6 bloqueados, G3 inconclusivo.
@@ -9,7 +108,9 @@
   sem suporte. B/C sintético em movimento falhou com 2,7695%. B/C real e
   ganhos reais interrompidos antes da filtragem. Preservados 1,1890% e
   4,7388% históricos. Verificadas as tabelas e as diferenças assinadas.
-  Sem alteração de produção, publicação de CP08C ou início do Prompt 09.
+  Sem alteração de produção. O fechamento em `cb4e225` integra a história
+  publicada de `main`. As notas de abertura abaixo registram a situação
+  anterior à publicação.
 
 ### Abertura, aprovação anterior e CI
 
